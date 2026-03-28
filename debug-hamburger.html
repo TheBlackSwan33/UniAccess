@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug Hamburger</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: monospace;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    
+    .debug-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 2px solid #ddd;
+    }
+    
+    .debug-box h3 {
+      margin-top: 0;
+      color: #1B4F8A;
+    }
+    
+    .code {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+      word-break: break-all;
+    }
+    
+    .status-ok {
+      color: #00a800;
+      font-weight: bold;
+    }
+    
+    .status-error {
+      color: #d32f2f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Debug Hamburger Menu</h1>
+  
+  <div class="debug-box">
+    <h3>Test d'Affichage</h3>
+    <p>Vérifiez les DevTools (F12) > Console pour les logs détaillés</p>
+  </div>
+  
+  <div class="debug-box">
+    <h3>Hamburger Button</h3>
+    <button class="hamburger-btn" id="testBtn" style="background: #ddd !important;">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <div id="diagnostics"></div>
+  </div>
+  
+  <script>
+    function diagnoseHamburger() {
+      const btn = document.getElementById('testBtn');
+      const lines = document.querySelectorAll('.hamburger-line');
+      const diagnostics = document.getElementById('diagnostics');
+      
+      let html = '<div class="code">';
+      
+      // Check button
+      const btnStyle = window.getComputedStyle(btn);
+      html += `<strong>Button:</strong><br>`;
+      html += `display: <span class="${btnStyle.display === 'flex' ? 'status-ok' : 'status-error'}">${btnStyle.display}</span><br>`;
+      html += `width: ${btnStyle.width}<br>`;
+      html += `height: ${btnStyle.height}<br>`;
+      html += `visibility: ${btnStyle.visibility}<br>`;
+      html += `opacity: ${btnStyle.opacity}<br>`;
+      html += `<br>`;
+      
+      // Check first line
+      if (lines.length > 0) {
+        const lineStyle = window.getComputedStyle(lines[0]);
+        html += `<strong>Line 1:</strong><br>`;
+        html += `display: ${lineStyle.display}<br>`;
+        html += `width: ${lineStyle.width}<br>`;
+        html += `height: ${lineStyle.height}<br>`;
+        html += `background: <span class="${lineStyle.backgroundColor === 'rgb(27, 79, 138)' || lineStyle.backgroundColor.includes('27') ? 'status-ok' : 'status-error'}">${lineStyle.backgroundColor}</span><br>`;
+        html += `visibility: ${lineStyle.visibility}<br>`;
+        html += `opacity: ${lineStyle.opacity}<br>`;
+      }
+      
+      html += '</div>';
+      diagnostics.innerHTML = html;
+      
+      // Log to console
+      console.log('=== HAMBURGER DEBUG ===');
+      console.log('Button computed style:', btnStyle);
+      console.log('Button display:', btnStyle.display);
+      console.log('Button width:', btnStyle.width);
+      console.log('Button height:', btnStyle.height);
+      console.log('First line style:', window.getComputedStyle(lines[0]));
+      console.log('First line background:', window.getComputedStyle(lines[0]).backgroundColor);
+    }
+    
+    window.addEventListener('load', diagnoseHamburger);
+    setTimeout(diagnoseHamburger, 500);
+  </script>
+</body>
+</html>

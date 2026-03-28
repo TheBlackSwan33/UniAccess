@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Pédagogie inclusive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION - Prevents layout jumps -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      
+      if (darkMode) {
+        document.body.classList.add("dark-mode");
+      }
+      
+      if (falcMode) {
+        document.body.classList.add("falc-mode");
+      }
+      
+      if (fontFamily !== "default") {
+        document.body.classList.add("font-" + fontFamily);
+      }
+    })();
+  </script>
+  
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+      
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Français</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HAMBURGER MENU BUTTON -->
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+    
+    <div class="mobile-menu-content">
+      <!-- Navigation Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="navigation">Navigation</h3>
+        <a href="index.html" class="mobile-menu-link" data-i18n="home" onclick="closeMobileMenu()">Accueil & actu</a>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="pedagogy">Pédagogie inclusive</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="#powerpoint" data-i18n="pedagogy_ppt" onclick="closeMobileMenu()">PowerPoint</a>
+            <a href="#regles" data-i18n="pedagogy_rules" onclick="closeMobileMenu()">Règles du cours</a>
+            <a href="#contenu" data-i18n="pedagogy_content" onclick="closeMobileMenu()">Contenu du cours</a>
+            <a href="#moodle" data-i18n="pedagogy_moodle" onclick="closeMobileMenu()">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="engagement">Engager vos étudiants</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification" onclick="closeMobileMenu()">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz" onclick="closeMobileMenu()">Quiz</a>
+          </div>
+        </div>
+        
+        <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps" onclick="closeMobileMenu()">Applications numériques</a>
+        <a href="ia.html" class="mobile-menu-link" data-i18n="ia" onclick="closeMobileMenu()">Intelligence artificielle</a>
+      </div>
+      
+      <!-- Language Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="language">Langue</h3>
+        <select id="langSelectorMobile" class="mobile-menu-select" onchange="changeLanguage(this.value)">
+          <option value="fr" data-i18n="lang_fr">Français</option>
+          <option value="en" data-i18n="lang_en">English</option>
+          <option value="es" data-i18n="lang_es">Español</option>
+        </select>
+      </div>
+      
+      <!-- Accessibility Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="accessibility">Accessibilité</h3>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_size">Taille police</label>
+          <div class="mobile-font-size-controls">
+            <button onclick="decreaseFontSize()" title="Réduire">−</button>
+            <span class="font-size-value" id="fontSizeValueMobile">100%</span>
+            <button onclick="increaseFontSize()" title="Augmenter">+</button>
+          </div>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_family">Police</label>
+          <select onchange="changeFontFamily(this.value)">
+            <option value="default" data-i18n="font_default">Défaut</option>
+            <option value="dyslexia" data-i18n="font_dyslexia">Dyslexie-friendly</option>
+            <option value="sans-serif" data-i18n="font_sans">Sans-serif</option>
+            <option value="serif" data-i18n="font_serif">Serif</option>
+          </select>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+            <span data-i18n="dark_mode">Mode nuit</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleFALC(this.checked)">
+            <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+            <span data-i18n="reading_ruler">Règle de lecture</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="line_spacing">Espacement des lignes</label>
+          <div class="mobile-spacing-controls">
+            <button onclick="decreaseSpacing()">−</button>
+            <span class="spacing-value" id="spacingValueMobile">Normal</span>
+            <button onclick="increaseSpacing()">+</button>
+          </div>
+        </div>
+        
+        <button class="mobile-reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" id="breadcrumbNav">
+    <div class="breadcrumb-container">
+      <a href="index.html" class="breadcrumb-item" data-i18n="breadcrumb_home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-item active" data-i18n="pedagogy">Pédagogie inclusive</span>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- PowerPoint Section -->
+      <section class="content-section" id="powerpoint">
+        <h1 class="section-title" data-i18n="pedagogy_ppt">PowerPoint</h1>
+        <p class="section-description" data-i18n="pedagogy_ppt_desc">Créer des présentations PowerPoint accessibles</p>
+        
+        <div class="advice-container">
+          <!-- LEFT COLUMN - ADVICE LIST -->
+          <div class="advice-list">
+            <button class="advice-btn active" onclick="selectAdvice('pagenum', this)" data-i18n="ppt_advice_pagenum">
+              1. Insérer le numéro de page
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('breadcrumb', this)" data-i18n="ppt_advice_breadcrumb">
+              2. Insérer un fil d'Ariane
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('image', this)" data-i18n="ppt_advice_image">
+              3. Insérer une seule image par slide
+            </button>
+          </div>
+          
+          <!-- RIGHT COLUMN - ADVICE CONTENT -->
+          <div class="advice-content">
+            <!-- Advice 1: Page Number -->
+            <div id="advice-pagenum" class="advice-item active">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_pagenum_title">Numéro de page</h3>
+                <p data-i18n="ppt_pagenum_text">Insérer un numéro de page à chaque slide aide les étudiants à savoir où ils en sont dans la présentation. Cela est particulièrement utile pour les personnes ayant des troubles de l'attention ou de la mémoire de travail.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="60" font-size="24" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Slide Title</text>
+                  <circle cx="175" cy="125" r="8" fill="#1B4F8A" class="page-number-pulse"/>
+                  <text x="175" y="128" font-size="10" fill="white" text-anchor="middle">1</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Advice 2: Breadcrumb -->
+            <div id="advice-breadcrumb" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_breadcrumb_title">Fil d'Ariane</h3>
+                <p data-i18n="ppt_breadcrumb_text">Un fil d'Ariane (ex: "Section 3 > Sous-section 2") permet de toujours savoir où on est dans la structure de la présentation. Cela réduit la charge cognitive et aide à la navigation.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="30" y="45" font-size="11" fill="#1B4F8A" class="breadcrumb-path">Section 1 > Slide 3</text>
+                  <line x1="30" y1="55" x2="170" y2="55" stroke="#ddd" stroke-width="1"/>
+                  <text x="100" y="80" font-size="18" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Contenu</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Advice 3: One Image Per Slide -->
+            <div id="advice-image" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_image_title">Une image par slide</h3>
+                <p data-i18n="ppt_image_text">Limiter le nombre d'images à une par slide évite la surcharge visuelle et améliore la compréhension. Les images doivent être pertinentes et avoir une description textuelle.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="40" y="35" width="120" height="70" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" stroke-dasharray="5,5" rx="2" class="image-fade"/>
+                  <circle cx="100" cy="65" r="15" fill="#1B4F8A" class="image-icon"/>
+                  <text x="100" y="70" font-size="20" fill="white" text-anchor="middle">🖼</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Règles du cours Section -->
+      <section class="content-section" id="regles">
+        <h1 class="section-title" data-i18n="pedagogy_rules">Règles du cours</h1>
+        <p class="section-description" data-i18n="pedagogy_rules_desc">Établir des règles inclusives et transparentes</p>
+        
+        <div class="advice-container">
+          <!-- LEFT COLUMN - RULES LIST -->
+          <div class="advice-list">
+            <button class="advice-btn active" onclick="selectAdvice('rules-leave', this)" data-i18n="rules_advice_leave">
+              1. Sortir de cours sans le demander
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('rules-headphones', this)" data-i18n="rules_advice_headphones">
+              2. Porter un casque audio de protection
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('rules-vouvoiement', this)" data-i18n="rules_advice_vouvoiement">
+              3. Préciser vouvoiement/tutoiement
+            </button>
+          </div>
+          
+          <!-- RIGHT COLUMN - RULES CONTENT -->
+          <div class="advice-content">
+            <!-- Rule 1: Leave without asking -->
+            <div id="advice-rules-leave" class="advice-item active">
+              <div class="advice-text">
+                <h3 data-i18n="rules_leave_title">Liberté de mouvement</h3>
+                <p data-i18n="rules_leave_text">Permettre aux étudiants de sortir sans demander réduit l'anxiété et facilite la gestion de besoins sensoriels ou médicaux. C'est une accommodation importante pour les personnes avec troubles de l'attention ou autisme.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="40" width="50" height="70" fill="#1B4F8A" stroke="#1B4F8A" stroke-width="2" rx="2"/>
+                  <circle cx="55" cy="80" r="3" fill="#f0f0f0"/>
+                  <rect x="40" y="50" width="30" height="40" fill="#e8f0f8" rx="2"/>
+                  <circle cx="100" cy="70" r="12" fill="#1B4F8A" class="person-pulse"/>
+                  <rect x="95" y="85" width="10" height="30" fill="#1B4F8A"/>
+                  <rect x="105" y="85" width="10" height="30" fill="#1B4F8A"/>
+                  <path d="M 110 75 L 125 70 M 110 75 L 120 85" stroke="#1B4F8A" stroke-width="2" fill="none" class="person-arrow"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Rule 2: Protection headphones -->
+            <div id="advice-rules-headphones" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_headphones_title">Casque de protection auditive</h3>
+                <p data-i18n="rules_headphones_text">Autoriser l'usage d'un casque audio ou de bouchons auditifs aide les personnes sensibles aux bruits à mieux se concentrer. C'est une stratégie d'adaptation sensorielle essentielle pour les neurodivergents.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="60" r="18" fill="#1B4F8A" class="head-circle"/>
+                  <path d="M 75 60 Q 75 35 100 35 Q 125 35 125 60" stroke="#2D6A4F" stroke-width="4" fill="none" class="headphones-arc"/>
+                  <rect x="70" y="55" width="12" height="18" fill="#2D6A4F" rx="2"/>
+                  <rect x="118" y="55" width="12" height="18" fill="#2D6A4F" rx="2"/>
+                  <text x="100" y="65" font-size="16" fill="white" text-anchor="middle">🎧</text>
+                  <path d="M 50 90 L 150 90" stroke="#1B4F8A" stroke-width="2" stroke-dasharray="3,3" class="sound-wave"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Rule 3: Formal/Casual address -->
+            <div id="advice-rules-vouvoiement" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_vouvoiement_title">Clarifier le ton</h3>
+                <p data-i18n="rules_vouvoiement_text">Clarifier dès le début si on vouvoie ou on tutoie réduit l'ambiguïté sociale. Cette clarification est bénéfique pour les personnes ayant des difficultés avec les codes sociaux implicites.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="60" cy="70" r="15" fill="#1B4F8A"/>
+                  <rect x="50" y="90" width="20" height="25" fill="#1B4F8A"/>
+                  <circle cx="140" cy="70" r="15" fill="#2D6A4F"/>
+                  <rect x="130" y="90" width="20" height="25" fill="#2D6A4F"/>
+                  <path d="M 75 65 Q 100 50 125 65" stroke="#1B4F8A" stroke-width="2" fill="none" class="dialogue-line"/>
+                  <text x="65" y="55" font-size="12" fill="#1B4F8A" text-anchor="middle" font-weight="bold">TU</text>
+                  <text x="135" y="55" font-size="12" fill="#2D6A4F" text-anchor="middle" font-weight="bold">VOUS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contenu du cours Section -->
+      <section class="content-section" id="contenu">
+        <h1 class="section-title" data-i18n="pedagogy_content">Contenu du cours</h1>
+        <p class="section-description" data-i18n="pedagogy_content_desc">Structurer le contenu de manière inclusive</p>
+        
+        <div class="section-content">
+          <!-- Contenu à remplir -->
+        </div>
+      </section>
+
+      <!-- Moodle Section -->
+      <section class="content-section" id="moodle">
+        <h1 class="section-title" data-i18n="pedagogy_moodle">Moodle</h1>
+        <p class="section-description" data-i18n="pedagogy_moodle_desc">Optimiser l'utilisation de Moodle pour l'inclusion</p>
+        
+        <div class="section-content">
+          <!-- Contenu à remplir -->
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-module">
+        <button class="module-header" onclick="toggleModule(this)">
+          <svg class="module-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="512" cy="512" r="360" stroke="currentColor" stroke-width="42"/>
+            <circle cx="512" cy="340" r="50" fill="currentColor"/>
+            <path d="M312 505 C390 475, 445 455, 512 455 C579 455, 634 475, 712 505" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M512 455 C505 520, 505 585, 512 645" stroke="currentColor" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M480 620 L392 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M544 620 L632 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="module-title" data-i18n="accessibility">Accessibilité</span>
+          <span class="module-toggle">▼</span>
+        </button>
+        
+        <div class="module-content">
+          <div class="accessibility-option">
+            <label data-i18n="font_size">Taille police</label>
+            <div class="font-size-controls">
+              <button onclick="decreaseFontSize()" title="Réduire">−</button>
+              <span class="font-size-value" id="fontSizeValue">100%</span>
+              <button onclick="increaseFontSize()" title="Augmenter">+</button>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="font_family">Police</label>
+            <div class="custom-select" id="fontFamilySelect">
+              <button class="select-toggle" onclick="toggleFontFamilyDropdown()">
+                <span class="select-label" id="fontFamilyLabel">Défaut</span>
+                <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="select-dropdown" id="fontFamilyDropdown">
+                <button class="select-option" onclick="selectFont('default', 'Défaut')">Défaut</button>
+                <button class="select-option" onclick="selectFont('dyslexia', 'Dyslexie')">Dyslexie-friendly</button>
+                <button class="select-option" onclick="selectFont('sans-serif', 'Sans-serif')">Sans-serif</button>
+                <button class="select-option" onclick="selectFont('serif', 'Serif')">Serif</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+              <span data-i18n="dark_mode">Mode nuit</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleFALC(this.checked)">
+              <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+              <span data-i18n="reading_ruler">Règle de lecture</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="line_spacing">Espacement des lignes</label>
+            <div class="spacing-controls">
+              <button onclick="decreaseSpacing()">−</button>
+              <span class="spacing-value" id="spacingValue">Normal</span>
+              <button onclick="increaseSpacing()">+</button>
+            </div>
+          </div>
+          
+          <button class="reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- READING RULER -->
+  <div id="readingRuler" class="reading-ruler"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="legal">Mentions légales</h4>
+        <a href="mentions_legales.html" data-i18n="footer_legal">Lire les mentions légales</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="contact">Contact</h4>
+        <a href="contact.html" data-i18n="footer_contact">Nous contacter</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="social">Réseaux sociaux</h4>
+        <div class="social-links">
+          <a href="#" title="Instagram" class="social-icon">📷</a>
+          <a href="#" title="TikTok" class="social-icon">🎵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+  <script src="mobile-carousel.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Contact</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION - Prevents layout jumps -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      
+      if (darkMode) {
+        document.body.classList.add("dark-mode");
+      }
+      
+      if (falcMode) {
+        document.body.classList.add("falc-mode");
+      }
+      
+      if (fontFamily !== "default") {
+        document.body.classList.add("font-" + fontFamily);
+      }
+    })();
+  </script>
+  
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+      
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+      
+      <div class="language-selector">
+        <div class="custom-select" id="languageSelect">
+          <button class="select-toggle" onclick="toggleLanguageDropdown()">
+            <span class="select-label" id="languageLabel">Français</span>
+            <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="select-dropdown" id="languageDropdown">
+            <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+            <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+            <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" id="breadcrumbNav">
+    <div class="breadcrumb-container">
+      <a href="index.html" class="breadcrumb-item" data-i18n="breadcrumb_home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-item active" data-i18n="contact">Contact</span>
+    </div>
+  </nav>
+
+  <div class="main-layout">
+    <main class="main-content">
+      <section class="content-section">
+        <h1 class="section-title" data-i18n="contact">Contact</h1>
+        <div class="section-content">
+          <p data-i18n="contact_text">Formulaire de contact à remplir</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="legal">Mentions légales</h4>
+        <a href="mentions_legales.html" data-i18n="footer_legal">Lire les mentions légales</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="contact">Contact</h4>
+        <a href="contact.html" data-i18n="footer_contact">Nous contacter</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="social">Réseaux sociaux</h4>
+        <div class="social-links">
+          <a href="#" title="Instagram" class="social-icon">📷</a>
+          <a href="#" title="TikTok" class="social-icon">🎵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

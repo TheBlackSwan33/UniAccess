@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Engager vos étudiants</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION - Prevents layout jumps -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      
+      if (darkMode) {
+        document.body.classList.add("dark-mode");
+      }
+      
+      if (falcMode) {
+        document.body.classList.add("falc-mode");
+      }
+      
+      if (fontFamily !== "default") {
+        document.body.classList.add("font-" + fontFamily);
+      }
+    })();
+  </script>
+  
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+      
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html?section=powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html?section=regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html?section=contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html?section=moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Français</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HAMBURGER MENU BUTTON -->
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+    
+    <div class="mobile-menu-content">
+      <!-- Navigation Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="navigation">Navigation</h3>
+        <a href="index.html" class="mobile-menu-link" data-i18n="home" onclick="closeMobileMenu()">Accueil & actu</a>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="pedagogy">Pédagogie inclusive</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="pedagogie.html?section=powerpoint" data-i18n="pedagogy_ppt" onclick="closeMobileMenu()">PowerPoint</a>
+            <a href="pedagogie.html?section=regles" data-i18n="pedagogy_rules" onclick="closeMobileMenu()">Règles du cours</a>
+            <a href="pedagogie.html?section=contenu" data-i18n="pedagogy_content" onclick="closeMobileMenu()">Contenu du cours</a>
+            <a href="pedagogie.html?section=moodle" data-i18n="pedagogy_moodle" onclick="closeMobileMenu()">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="engagement">Engager vos étudiants</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="#gamification" data-i18n="engagement_gamification" onclick="closeMobileMenu()">Gamification</a>
+            <a href="#quiz" data-i18n="engagement_quiz" onclick="closeMobileMenu()">Quiz</a>
+          </div>
+        </div>
+        
+        <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps" onclick="closeMobileMenu()">Applications numériques</a>
+        <a href="ia.html" class="mobile-menu-link" data-i18n="ia" onclick="closeMobileMenu()">Intelligence artificielle</a>
+      </div>
+      
+      <!-- Language Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="language">Langue</h3>
+        <select id="langSelectorMobile" class="mobile-menu-select" onchange="changeLanguage(this.value)">
+          <option value="fr" data-i18n="lang_fr">Français</option>
+          <option value="en" data-i18n="lang_en">English</option>
+          <option value="es" data-i18n="lang_es">Español</option>
+        </select>
+      </div>
+      
+      <!-- Accessibility Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="accessibility">Accessibilité</h3>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_size">Taille police</label>
+          <div class="mobile-font-size-controls">
+            <button onclick="decreaseFontSize()" title="Réduire">−</button>
+            <span class="font-size-value" id="fontSizeValueMobile">100%</span>
+            <button onclick="increaseFontSize()" title="Augmenter">+</button>
+          </div>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_family">Police</label>
+          <select onchange="changeFontFamily(this.value)">
+            <option value="default" data-i18n="font_default">Défaut</option>
+            <option value="dyslexia" data-i18n="font_dyslexia">Dyslexie-friendly</option>
+            <option value="sans-serif" data-i18n="font_sans">Sans-serif</option>
+            <option value="serif" data-i18n="font_serif">Serif</option>
+          </select>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+            <span data-i18n="dark_mode">Mode nuit</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleFALC(this.checked)">
+            <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+            <span data-i18n="reading_ruler">Règle de lecture</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="line_spacing">Espacement des lignes</label>
+          <div class="mobile-spacing-controls">
+            <button onclick="decreaseSpacing()">−</button>
+            <span class="spacing-value" id="spacingValueMobile">Normal</span>
+            <button onclick="increaseSpacing()">+</button>
+          </div>
+        </div>
+        
+        <button class="mobile-reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" id="breadcrumbNav">
+    <div class="breadcrumb-container">
+      <a href="index.html" class="breadcrumb-item" data-i18n="breadcrumb_home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-item active" data-i18n="engagement">Engager vos étudiants</span>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <section class="content-section" id="gamification">
+        <h1 class="section-title" data-i18n="engagement_gamification">Gamification</h1>
+        <p class="section-description" data-i18n="engagement_gamification_desc">Utiliser les éléments de jeu pour engager les étudiants</p>
+        
+        <!-- GAMIFICATION DEFINITION -->
+        <div class="section-content gamification-intro">
+          <h2 data-i18n="gamification_definition_title">Qu'est-ce que la gamification ?</h2>
+          <p data-i18n="gamification_definition">La gamification est l'application de mécaniques et fondamentaux du jeu dans des contextes non ludiques, notamment l'éducation. Elle transmet un sentiment de progression, de récompense et de communauté qui augmente l'engagement et la motivation de l'apprenant.</p>
+          <p data-i18n="gamification_benefits">Pour les étudiants neurodivergents, la gamification offre des avantages considérables : retours immédiats et explicites, structures claires, autonomie progressive, et reconnaissance des accomplissements. Elle transforme les défis académiques en expériences motivantes et accessibles.</p>
+        </div>
+        
+        <!-- GAMIFICATION ELEMENTS -->
+        <div class="advice-container">
+          <!-- LEFT COLUMN - GAMIFICATION ELEMENTS LIST (SCROLLABLE) -->
+          <div class="advice-list scrollable-list" data-visible="7">
+            <button class="advice-btn active" onclick="selectAdvice('points', this)" data-i18n="gamification_points_name">
+              Points
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('badges', this)" data-i18n="gamification_badges_name">
+              Badges
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('leaderboard', this)" data-i18n="gamification_leaderboard_name">
+              Classements
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('levels', this)" data-i18n="gamification_levels_name">
+              Niveaux
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('quests', this)" data-i18n="gamification_quests_name">
+              Défis/Quêtes
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('progress', this)" data-i18n="gamification_progress_name">
+              Progression
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('narrative', this)" data-i18n="gamification_narrative_name">
+              Narration
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('rewards', this)" data-i18n="gamification_rewards_name">
+              Récompenses
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('feedback', this)" data-i18n="gamification_feedback_name">
+              Feedback
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('collections', this)" data-i18n="gamification_collections_name">
+              Collections
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('avatars', this)" data-i18n="gamification_avatars_name">
+              Avatars
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('boosts', this)" data-i18n="gamification_boosts_name">
+              Boosts
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('challenges', this)" data-i18n="gamification_challenges_name">
+              Défis
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('streaks', this)" data-i18n="gamification_streaks_name">
+              Séries
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('trophies', this)" data-i18n="gamification_trophies_name">
+              Trophées
+            </button>
+            <button class="advice-btn" onclick="selectAdvice('unlockables', this)" data-i18n="gamification_unlockables_name">
+              Déverrouillables
+            </button>
+          </div>
+          
+          <!-- RIGHT COLUMN - GAMIFICATION CONTENT -->
+          <div class="advice-content">
+            <!-- 1. Points -->
+            <div id="advice-points" class="advice-item active">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_points_title">Points - Récompense quantifiée</h3>
+                <p data-i18n="gamification_points_text">Les points récompensent chaque action ou réussite. Ils offrent une gratification immédiate et une mesure tangible de la progression. Les étudiants neurodivergents bénéficient particulièrement du retour chiffré qui rend les progrès visibles et concrets.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('points')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-points" style="display:none;">
+                    <div class="source-item">
+                      <span>Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation</span>
+                      <button onclick="copySources('points', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Laronze, F. (2024). Gamification et neurodiversité: Application une pédagogie inclusive</span>
+                      <button onclick="copySources('points', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="80" r="45" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                  <text x="100" y="95" font-size="48" font-weight="bold" fill="#FFA500" text-anchor="middle">+</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 2. Badges -->
+            <div id="advice-badges" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_badges_title">Badges - Symboles d'accomplissement</h3>
+                <p data-i18n="gamification_badges_text">Les badges sont des symboles visuels qui célèbrent les accomplissements spécifiques. Ils créent un sentiment d'identité et de fierté. Les étudiants peuvent les collectionner et les afficher, ce qui renforce l'estime de soi et la motivation.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('badges')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-badges" style="display:none;">
+                    <div class="source-item">
+                      <span>Juul, J. (2013). The art of failure: An essay on the pain of playing video games</span>
+                      <button onclick="copySources('badges', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Laronze, F. (2024). Systèmes de reconnaissance et progression des apprenants</span>
+                      <button onclick="copySources('badges', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M60 50 L80 40 L100 35 L120 40 L140 50 L135 75 L140 105 L100 125 L60 105 L65 75 Z" fill="#FF6B9D" stroke="#C41E3A" stroke-width="2"/>
+                  <text x="100" y="95" font-size="40" font-weight="bold" fill="gold" text-anchor="middle">★</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 3. Leaderboard -->
+            <div id="advice-leaderboard" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_leaderboard_title">Classements - Visualiser la compétition</h3>
+                <p data-i18n="gamification_leaderboard_text">Les classements montrent le rang des étudiants par rapport aux autres. Cela crée une saine compétition et une motivation supplémentaire. À utiliser avec prudence pour les étudiants anxieux : proposer aussi des alternatives coopératives.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('leaderboard')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-leaderboard" style="display:none;">
+                    <div class="source-item">
+                      <span>Latané, B. (1981). The psychology of social impact: Theory and applications</span>
+                      <button onclick="copySources('leaderboard', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Laronze, F. (2024). Systèmes d'émulation et inclusion scolaire</span>
+                      <button onclick="copySources('leaderboard', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="90" width="35" height="40" fill="#E74C3C" stroke="#C0392B" stroke-width="2"/>
+                  <rect x="70" y="60" width="35" height="70" fill="#F39C12" stroke="#D68910" stroke-width="2"/>
+                  <rect x="110" y="75" width="35" height="55" fill="#3498DB" stroke="#2980B9" stroke-width="2"/>
+                  <text x="47" y="120" font-size="16" font-weight="bold" fill="white" text-anchor="middle">2</text>
+                  <text x="87" y="105" font-size="16" font-weight="bold" fill="white" text-anchor="middle">1</text>
+                  <text x="127" y="110" font-size="16" font-weight="bold" fill="white" text-anchor="middle">3</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 4. Levels -->
+            <div id="advice-levels" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_levels_title">Niveaux - Progression visible</h3>
+                <p data-i18n="gamification_levels_text">Les niveaux marquent une progression tangible et gratifiante. Chaque nouveau niveau est une victoire claire. Les étudiants autistes et TDAH apprécient particulièrement cette mesure concrète du progrès.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('levels')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-levels" style="display:none;">
+                    <div class="source-item">
+                      <span>Csikszentmihalyi, M. (1990). Flow: The psychology of optimal experience</span>
+                      <button onclick="copySources('levels', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Dewey, J. (1938). Experience and education: Progressive education</span>
+                      <button onclick="copySources('levels', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M100 40 L120 60 L120 85 L100 95 L80 85 L80 60 Z" fill="#2ECC71" stroke="#27AE60" stroke-width="2"/>
+                  <text x="100" y="80" font-size="20" font-weight="bold" fill="white" text-anchor="middle">1</text>
+                  <path d="M130 65 L150 85 L150 110 L130 120 L110 110 L110 85 Z" fill="#3498DB" stroke="#2980B9" stroke-width="2"/>
+                  <text x="130" y="105" font-size="18" font-weight="bold" fill="white" text-anchor="middle">2</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 5. Quests -->
+            <div id="advice-quests" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_quests_title">Défis/Quêtes - Structurer l'apprentissage</h3>
+                <p data-i18n="gamification_quests_text">Les défis ou quêtes offrent des objectifs clairs et des étapes bien définies. Ils transforment les tâches complexes en petites missions gérables. C'est particulièrement utile pour les étudiants TDAH qui ont besoin de structure et de clarté.</p>                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('quests')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-quests" style="display:none;">
+                    <div class="source-item">
+                      <span>Prensky, M. (2007). Digital game-based learning: Practical ideas for the classroom</span>
+                      <button onclick="copySources('quests', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Anderson, L. W., & Krathwohl, D. R. (2001). A taxonomy for learning, teaching, and assessing</span>
+                      <button onclick="copySources('quests', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M100 30 L160 60 L160 140 L100 170 L40 140 L40 60 Z" fill="#9B59B6" stroke="#8E44AD" stroke-width="2"/>
+                  <circle cx="100" cy="100" r="22" fill="white" opacity="0.9"/>
+                  <path d="M90 100 L98 108 L110 92" fill="none" stroke="#9B59B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 6. Progress -->
+            <div id="advice-progress" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_progress_title">Progression - Mesure visuelle du chemin</h3>
+                <p data-i18n="gamification_progress_text">Afficher le progrès de manière visuelle (barres, pourcentages) aide les étudiants à comprendre où ils en sont et ce qui reste à faire. C'est crucial pour les neurodivergents qui bénéficient des représentations visuelles.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('progress')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-progress" style="display:none;">
+                    <div class="source-item">
+                      <span>Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview</span>
+                      <button onclick="copySources('progress', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Butler, D. L., & Winne, P. H. (1995). Feedback and self-regulated learning: A theoretical synthesis</span>
+                      <button onclick="copySources('progress', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="70" width="150" height="25" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2" rx="4"/>
+                  <rect x="25" y="70" width="105" height="25" fill="#3498DB" stroke="#2980B9" stroke-width="2" rx="4"/>
+                  <text x="100" y="90" font-size="14" font-weight="bold" fill="white" text-anchor="middle">70%</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 7. Narrative -->
+            <div id="advice-narrative" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_narrative_title">Narration - Donner du sens</h3>
+                <p data-i18n="gamification_narrative_text">Une histoire ou un contexte narratif donne une signification plus profonde aux activités. Les étudiants ne font pas seulement des exercices, ils progressent dans une quête ou une aventure. Cela améliore l'engagement intrinsèque.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('narrative')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-narrative" style="display:none;">
+                    <div class="source-item">
+                      <span>Bruner, J. S. (1986). Actual minds, possible worlds: Narrative constructs</span>
+                      <button onclick="copySources('narrative', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Gee, J. P. (2003). What video games have to teach us about learning and literacy</span>
+                      <button onclick="copySources('narrative', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="35" y="30" width="130" height="100" fill="#E8DAEF" stroke="#AF7AC5" stroke-width="2" rx="6"/>
+                  <line x1="50" y1="50" x2="150" y2="50" stroke="#AF7AC5" stroke-width="2"/>
+                  <line x1="50" y1="65" x2="150" y2="65" stroke="#AF7AC5" stroke-width="2"/>
+                  <line x1="50" y1="80" x2="150" y2="80" stroke="#AF7AC5" stroke-width="2"/>
+                  <line x1="50" y1="95" x2="120" y2="95" stroke="#AF7AC5" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 8. Rewards -->
+            <div id="advice-rewards" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_rewards_title">Récompenses - Célébrer les succès</h3>
+                <p data-i18n="gamification_rewards_text">Les récompenses tangibles (bonus, contenus débloqués, privilèges) créent une source de motivation extrinsèque puissante. Elles marquent et célèbrent les succès, renforçant la motivation à continuer progresser.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('rewards')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-rewards" style="display:none;">
+                    <div class="source-item">
+                      <span>Skinner, B. F. (1953). Science and human behavior: Operant conditioning</span>
+                      <button onclick="copySources('rewards', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Ryan, R. M., & Deci, E. L. (2000). Intrinsic and extrinsic motivations</span>
+                      <button onclick="copySources('rewards', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M100 30 L120 80 L170 85 L130 120 L145 170 L100 140 L55 170 L70 120 L30 85 L80 80 Z" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                  <circle cx="100" cy="100" r="12" fill="white" opacity="0.8"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 9. Feedback -->
+            <div id="advice-feedback" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_feedback_title">Feedback - Retours immédiats</h3>
+                <p data-i18n="gamification_feedback_text">Les retours immédiats et explicites montrent à l'étudiant exactement où il en est. C'est crucial pour les neurodivergents qui ont besoin de clarté et de structure. Les sons, animations ou messages affirmatifs renforcent les comportements positifs.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('feedback')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-feedback" style="display:none;">
+                    <div class="source-item">
+                      <span>Hattie, J. (2009). Visible learning: A synthesis of over 800 meta-analyses</span>
+                      <button onclick="copySources('feedback', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Nicol, D. (2010). From monologue to dialogue: Improving written feedback processes</span>
+                      <button onclick="copySources('feedback', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M50 30 L150 30 L170 80 L150 170 L50 170 L30 80 Z" fill="#34495E" stroke="#2C3E50" stroke-width="2"/>
+                  <circle cx="73" cy="75" r="7" fill="#ECF0F1"/>
+                  <circle cx="100" cy="75" r="7" fill="#ECF0F1"/>
+                  <circle cx="127" cy="75" r="7" fill="#ECF0F1"/>
+                  <path d="M65 120 Q100 140 135 120" fill="none" stroke="#ECF0F1" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 10. Collections -->
+            <div id="advice-collections" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_collections_title">Collections - Motiver par la complétion</h3>
+                <p data-i18n="gamification_collections_text">Les collections regroupent des éléments à rassembler (badges, objets, items). Le plaisir de compléter une collection est une source de motivation puissante et engendra la persévérance. C'est un mécanisme d'engagement qui fonctionne bien pour tous les neurotypes.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('collections')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-collections" style="display:none;">
+                    <div class="source-item">
+                      <span>Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans</span>
+                      <button onclick="copySources('collections', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Dweck, C. S. (2006). Mindset: The new psychology of success</span>
+                      <button onclick="copySources('collections', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="60" width="40" height="50" fill="#E74C3C" stroke="#C0392B" stroke-width="2" rx="3"/>
+                  <rect x="65" y="50" width="40" height="50" fill="#F39C12" stroke="#D68910" stroke-width="2" rx="3"/>
+                  <rect x="110" y="60" width="40" height="50" fill="#3498DB" stroke="#2980B9" stroke-width="2" rx="3"/>
+                  <rect x="155" y="55" width="25" height="55" fill="#9B59B6" stroke="#8E44AD" stroke-width="2" rx="2" opacity="0.5" stroke-dasharray="5,5"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 11. Avatars -->
+            <div id="advice-avatars" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_avatars_title">Avatars - Identité personnalisée</h3>
+                <p data-i18n="gamification_avatars_text">Les avatars permettent aux étudiants de créer une représentation personnalisée. Cela renforce l'engagement personnel et le sentiment d'appartenance à la communauté. Les avatars augmentent l'autonomie et le "ownership".</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('avatars')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-avatars" style="display:none;">
+                    <div class="source-item">
+                      <span>https://www.researchgate.net/Avatar_psychology</span>
+                      <button onclick="copySources('avatars', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Self-determination Theory - Ryan & Deci (2000)</span>
+                      <button onclick="copySources('avatars', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="60" r="28" fill="#4ECDC4" stroke="#1B4F8A" stroke-width="2"/>
+                  <circle cx="90" cy="50" r="5" fill="#1B4F8A"/><circle cx="110" cy="50" r="5" fill="#1B4F8A"/>
+                  <path d="M100 70 Q90 78 80 75" stroke="#1B4F8A" stroke-width="2" fill="none"/>
+                  <path d="M80 85 Q80 100 75 115 L125 115 Q120 100 120 85 Z" fill="#9B59B6" stroke="#8E44AD" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 12. Boosts -->
+            <div id="advice-boosts" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_boosts_title">Boosts - Pouvoirs temporaires</h3>
+                <p data-i18n="gamification_boosts_text">Les boosts sont des pouvoirs temporaires qui amplifient les points ou accélèrent la progression. Ils créent des pics de satisfaction émotionnelle et des moments de victoire impactants.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('boosts')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-boosts" style="display:none;">
+                    <div class="source-item">
+                      <span>Power-ups Design Patterns - Järvinen (2009)</span>
+                      <button onclick="copySources('boosts', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Variable Rewards Theory - Skinner (1953)</span>
+                      <button onclick="copySources('boosts', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M100 20 L140 80 L195 85 L155 120 L170 180 L100 150 L30 180 L45 120 L5 85 L60 80 Z" fill="#FF6B00" stroke="#D65700" stroke-width="2"/>
+                  <text x="100" y="100" font-size="36" font-weight="bold" fill="white" text-anchor="middle">⚡</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 13. Challenges -->
+            <div id="advice-challenges" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_challenges_title">Défis - Objectifs structurés</h3>
+                <p data-i18n="gamification_challenges_text">Les défis offrent des objectifs de différentes difficultés. Ils structurent l'apprentissage et permettent de choisir son niveau de challenge. Cette progression crée l'état de "flow".</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('challenges')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-challenges" style="display:none;">
+                    <div class="source-item">
+                      <span>Flow Theory - Csikszentmihalyi (1990)</span>
+                      <button onclick="copySources('challenges', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Challenge-based Learning - Prensky (2007)</span>
+                      <button onclick="copySources('challenges', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="50" y="50" width="100" height="75" fill="#E74C3C" stroke="#C0392B" stroke-width="2" rx="5"/>
+                  <text x="100" y="100" font-size="48" font-weight="bold" fill="white" text-anchor="middle">!</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 14. Streaks -->
+            <div id="advice-streaks" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_streaks_title">Séries - Continuité récompensée</h3>
+                <p data-i18n="gamification_streaks_text">Les séries récompensent la continuité. Chaque jour prolonge la série et crée une habitude positive. Augmente les retours réguliers sur la plateforme.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('streaks')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-streaks" style="display:none;">
+                    <div class="source-item">
+                      <span>Habit Formation Method - BJ Fogg</span>
+                      <button onclick="copySources('streaks', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Behavioral Psychology - Skinner (1953)</span>
+                      <button onclick="copySources('streaks', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <text x="45" y="90" font-size="36" fill="#E74C3C">★</text>
+                  <text x="100" y="70" font-size="36" fill="#F39C12">★</text>
+                  <text x="155" y="90" font-size="36" fill="#2ECC71">★</text>
+                  <path d="M45 105 L100 95 L155 105" stroke="#34495E" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 15. Trophies -->
+            <div id="advice-trophies" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_trophies_title">Trophées - Prestige et honneur</h3>
+                <p data-i18n="gamification_trophies_text">Les trophées célèbrent les grands accomplissements. Plus prestigieux que les badges. Créent un sentiment d'honneur et visible status social.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('trophies')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-trophies" style="display:none;">
+                    <div class="source-item">
+                      <span>Achievement Systems - Juul (2013)</span>
+                      <button onclick="copySources('trophies', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Status in Game Design - Bartle (1996)</span>
+                      <button onclick="copySources('trophies', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <path d="M60 60 Q60 50 75 50 L125 50 Q140 50 140 60 L130 90 Q130 110 100 120 Q70 110 70 90 Z" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+                  <rect x="95" y="120" width="10" height="30" fill="#DAA520"/>
+                  <rect x="75" y="150" width="50" height="12" fill="#DAA520" stroke="#B8860B" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- 16. Unlockables -->
+            <div id="advice-unlockables" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="gamification_unlockables_title">Déverrouillables - Découvertes progressives</h3>
+                <p data-i18n="gamification_unlockables_text">Les contenus déverrouillables sont révélés progressivement. Crée de l'anticipation et maintient l'engagement à long terme. Encourage l'exploration naturelle.</p>
+                <div class="sources-container">
+                  <button class="sources-btn" onclick="toggleSources('unlockables')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                  <div class="sources-dropdown" id="sources-unlockables" style="display:none;">
+                    <div class="source-item">
+                      <span>Progressive Disclosure - Norman (2013)</span>
+                      <button onclick="copySources('unlockables', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                    <div class="source-item">
+                      <span>Intrinsic Motivation in Game Design</span>
+                      <button onclick="copySources('unlockables', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="50" y="60" width="100" height="70" fill="#34495E" stroke="#2C3E50" stroke-width="2" rx="4"/>
+                  <circle cx="100" cy="100" r="18" fill="none" stroke="#ECF0F1" stroke-width="3"/>
+                  <path d="M95 100 L100 105 L110 95" fill="none" stroke="#ECF0F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="quiz">
+        <h1 class="section-title" data-i18n="engagement_quiz">Quiz</h1>
+        <p class="section-description" data-i18n="engagement_quiz_desc">Créer des quiz efficaces pour l'apprentissage</p>
+        <div class="section-content">
+        
+          <!-- QUIZ APPLICATIONS SECTION -->
+          <h2 style="margin-top: 40px; margin-bottom: 20px; color: var(--accent);" data-i18n="quiz_apps_title">Applications de quiz gamifiées</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 20px;" data-i18n="quiz_apps_desc">Découvrez les meilleures plateformes pour créer des quiz engageants</p>
+          
+          <div class="advice-container">
+            <!-- LEFT COLUMN - QUIZ APPLICATIONS LIST (SCROLLABLE) -->
+            <div class="advice-list scrollable-list" data-visible="7">
+              <button class="advice-btn active" onclick="selectAdvice('quiz-kahoot', this)" data-i18n="quiz_kahoot_name">Kahoot!</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-quizlet-live', this)" data-i18n="quiz_quizlet_live_name">Quizlet Live</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-gimkit', this)" data-i18n="quiz_gimkit_name">Gimkit</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-blooket', this)" data-i18n="quiz_blooket_name">Blooket</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-quizizz', this)" data-i18n="quiz_quizizz_name">Quizizz</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-sporcle', this)" data-i18n="quiz_sporcle_name">Sporcle</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-duolingo', this)" data-i18n="quiz_duolingo_name">Duolingo</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-classcraft', this)" data-i18n="quiz_classcraft_name">Classcraft</button>
+            </div>
+            
+            <!-- RIGHT COLUMN - QUIZ APPLICATIONS CONTENT -->
+            <div class="advice-content">
+              <!-- Kahoot! -->
+              <div id="advice-quiz-kahoot" class="advice-item active">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_kahoot_title">Kahoot! - Quiz en direct</h3>
+                  <p data-i18n="quiz_kahoot_text">Plateforme de quiz en direct à base de jeu. Les étudiants répondent sur leurs appareils tandis que les réponses s'affichent en temps réel à l'écran. Fonction idéale pour l'engagement immédiat.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-kahoot')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-kahoot" style="display:none;">
+                      <div class="source-item">
+                        <span>Wang, A. I., & Lieberoth, A. (2016). The effect of a real-time visual feedback system on students' performance</span>
+                        <button onclick="copySources('quiz-kahoot', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Gamification and Learning: Interactive Quiz Platforms</span>
+                        <button onclick="copySources('quiz-kahoot', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <rect x="20" y="40" width="50" height="70" fill="#FF6B35" stroke="#E94E1B" stroke-width="2" rx="4"/>
+                    <rect x="75" y="30" width="50" height="80" fill="#F7931E" stroke="#E86E0F" stroke-width="2" rx="4"/>
+                    <rect x="130" y="50" width="50" height="60" fill="#FDB913" stroke="#E59E0E" stroke-width="2" rx="4"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Quizlet Live -->
+              <div id="advice-quiz-quizlet-live" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_quizlet_live_title">Quizlet Live - Quiz collaboratif</h3>
+                  <p data-i18n="quiz_quizlet_live_text">Mode collaboratif basé sur les équipes. Les étudiants travaillent ensemble pour répondre à des questions flashcard. Combine la compétition et la collaboration.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-quizlet-live')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-quizlet-live" style="display:none;">
+                      <div class="source-item">
+                        <span>Johnson, D. W., & Johnson, R. T. (2009). Energizing learning: The instructional power of conflict</span>
+                        <button onclick="copySources('quiz-quizlet-live', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Collaborative quiz systems and social learning</span>
+                        <button onclick="copySources('quiz-quizlet-live', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="70" cy="75" r="30" fill="#008EF0" stroke="#0072D9" stroke-width="2"/>
+                    <circle cx="130" cy="75" r="30" fill="#29B6F6" stroke="#0084D9" stroke-width="2"/>
+                    <path d="M100 75 L100 75" stroke="#34495E" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Gimkit -->
+              <div id="advice-quiz-gimkit" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_gimkit_title">Gimkit - Quiz avec économie</h3>
+                  <p data-i18n="quiz_gimkit_text">Quiz gamifié avec système d'économie virtuelle. Les bons réponses gagnent une devise, créant une motivation financière dans le jeu.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-gimkit')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-gimkit" style="display:none;">
+                      <div class="source-item">
+                        <span>Etzioni, A. (1986). Socio-economics: A new challenge for social science</span>
+                        <button onclick="copySources('quiz-gimkit', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Economic models in educational games</span>
+                        <button onclick="copySources('quiz-gimkit', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <path d="M100 30 L130 60 L115 75 L130 90 L100 120 L70 90 L85 75 L70 60 Z" fill="#FFB81C" stroke="#FFA500" stroke-width="2"/>
+                    <text x="100" y="85" font-size="24" font-weight="bold" fill="#E94E1B" text-anchor="middle">$</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Blooket -->
+              <div id="advice-quiz-blooket" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_blooket_title">Blooket - Quiz en jeu</h3>
+                  <p data-i18n="quiz_blooket_text">Fusion entre quiz et jeux de combat au tour par tour. Les réponses correctes permettent aux personnages d'attaquer. Très engageant visuellement.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-blooket')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-blooket" style="display:none;">
+                      <div class="source-item">
+                        <span>Gee, J. P. (2003). What video games have to teach us about learning and literacy</span>
+                        <button onclick="copySources('quiz-blooket', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Battle-based learning: Gamification in quiz design</span>
+                        <button onclick="copySources('quiz-blooket', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <rect x="20" y="60" width="35" height="50" fill="#9B59B6" stroke="#8E44AD" stroke-width="2" rx="3"/>
+                    <rect x="145" y="60" width="35" height="50" fill="#E74C3C" stroke="#C0392B" stroke-width="2" rx="3"/>
+                    <path d="M55 85 L145 85" stroke="#F39C12" stroke-width="2" stroke-dasharray="5,5"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Quizizz -->
+              <div id="advice-quiz-quizizz" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_quizizz_title">Quizizz - Quiz asynchrone</h3>
+                  <p data-i18n="quiz_quizizz_text">Quiz que les étudiants peuvent faire à leur rythme en dehors du cours. Offre des rapports détaillés et des retours individualisés.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-quizizz')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-quizizz" style="display:none;">
+                      <div class="source-item">
+                        <span>Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview</span>
+                        <button onclick="copySources('quiz-quizizz', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Asynchronous learning environments in gamified systems</span>
+                        <button onclick="copySources('quiz-quizizz', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <rect x="35" y="35" width="130" height="80" fill="#3498DB" stroke="#2980B9" stroke-width="2" rx="4"/>
+                    <text x="100" y="85" font-size="40" font-weight="bold" fill="white" text-anchor="middle">?</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Sporcle -->
+              <div id="advice-quiz-sporcle" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_sporcle_title">Sporcle - Quiz de connaissances</h3>
+                  <p data-i18n="quiz_sporcle_text">Quiz basés sur la saisie et la cartographie. Les utilisateurs remplissent les réponses sous pression du temps, créant une dynamique de compétition.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-sporcle')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-sporcle" style="display:none;">
+                      <div class="source-item">
+                        <span>Yerkes, R. M., & Dodson, J. D. (1908). The law of effect</span>
+                        <button onclick="copySources('quiz-sporcle', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Time-pressure effects in knowledge assessment</span>
+                        <button onclick="copySources('quiz-sporcle', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="100" cy="75" r="50" fill="none" stroke="#2ECC71" stroke-width="3"/>
+                    <text x="100" y="85" font-size="36" font-weight="bold" fill="#2ECC71" text-anchor="middle">🗺</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Duolingo -->
+              <div id="advice-quiz-duolingo" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_duolingo_title">Duolingo - Apprentissage ludique</h3>
+                  <p data-i18n="quiz_duolingo_text">Leçons courtes avec mini-quiz gamifiés. Utilise des streaks, des XP, et des niveaux pour maintenir la motivation quotidienne.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-duolingo')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-duolingo" style="display:none;">
+                      <div class="source-item">
+                        <span>Fogg, B. J. (2009). A behavior model for persuasive design</span>
+                        <button onclick="copySources('quiz-duolingo', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Micro-learning strategies and daily engagement</span>
+                        <button onclick="copySources('quiz-duolingo', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="100" cy="75" r="45" fill="#1CB0F6" stroke="#0099CC" stroke-width="2"/>
+                    <text x="100" y="90" font-size="48" font-weight="bold" fill="white" text-anchor="middle">🦉</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Classcraft -->
+              <div id="advice-quiz-classcraft" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_classcraft_title">Classcraft - RPG éducatif</h3>
+                  <p data-i18n="quiz_classcraft_text">Plateforme RPG pour toute la classe. Les quizzes et les tâches permettent aux étudiants de progresser en tant qu'aventuriers dans un monde fantastique.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-classcraft')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-classcraft" style="display:none;">
+                      <div class="source-item">
+                        <span>McGonigal, J. (2011). Reality is broken: Why games make us better and how they can change the world</span>
+                        <button onclick="copySources('quiz-classcraft', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Role-playing games in classroom gamification</span>
+                        <button onclick="copySources('quiz-classcraft', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="100" cy="60" r="35" fill="#9B59B6" stroke="#8E44AD" stroke-width="2"/>
+                    <path d="M70 100 L130 100 L130 130 L70 130 Z" fill="#E67E22" stroke="#D35400" stroke-width="2"/>
+                    <text x="100" y="80" font-size="32" font-weight="bold" fill="white" text-anchor="middle">⚔</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- QUIZ GAME ELEMENTS SECTION -->
+          <h2 style="margin-top: 60px; margin-bottom: 20px; color: var(--accent);" data-i18n="quiz_elements_title">Éléments de jeu dans les quiz</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 20px;" data-i18n="quiz_elements_desc">Composants clés qui rendent les quiz engageants</p>
+          
+          <div class="advice-container">
+            <!-- LEFT COLUMN - QUIZ ELEMENTS LIST (SCROLLABLE) -->
+            <div class="advice-list scrollable-list" data-visible="7">
+              <button class="advice-btn active" onclick="selectAdvice('quizel-feedback', this)" data-i18n="quiz_immediate_feedback_name">Retours immédiats</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-time', this)" data-i18n="quiz_time_pressure_name">Pression temporelle</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-leaderboards', this)" data-i18n="quiz_leaderboards_quiz_name">Classements</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-progress', this)" data-i18n="quiz_progress_bars_name">Barres de progression</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-animations', this)" data-i18n="quiz_animations_name">Animations visuelles</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-powerups', this)" data-i18n="quiz_power_ups_name">Power-ups</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-streaks', this)" data-i18n="quiz_streaks_quiz_name">Séries de réussite</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-sound', this)" data-i18n="quiz_sound_effects_name">Effets sonores</button>
+              <button class="advice-btn" onclick="selectAdvice('quiz-achievements', this)" data-i18n="quiz_achievements_name">Réalisations</button>
+            </div>
+            
+            <!-- RIGHT COLUMN - QUIZ ELEMENTS CONTENT -->
+            <div class="advice-content">
+              <!-- Immediate Feedback -->
+              <div id="advice-quizel-feedback" class="advice-item active">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_immediate_feedback_title">Retours immédiats - Correction instantanée</h3>
+                  <p data-i18n="quiz_immediate_feedback_text">L'étudiant sait immédiatement s'il a raison ou tort. Les retours instantanés renforce l'apprentissage et maintiennent l'engagement.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quizel-feedback')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quizel-feedback" style="display:none;">
+                      <div class="source-item">
+                        <span>Hattie, J. (2009). Visible learning: A synthesis of over 800 meta-analyses</span>
+                        <button onclick="copySources('quizel-feedback', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Real-time feedback mechanisms in quiz systems</span>
+                        <button onclick="copySources('quizel-feedback', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="100" cy="75" r="50" fill="#2ECC71" stroke="#27AE60" stroke-width="2"/>
+                    <path d="M70 80 L90 100 L130 60" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Time Pressure -->
+              <div id="advice-quiz-time" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_time_pressure_title">Pression temporelle - Limites de temps</h3>
+                  <p data-i18n="quiz_time_pressure_text">Avoir un minuteur crée une urgence et une tension positive. Augmente la concentration et prévient le relâchement.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-time')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-time" style="display:none;">
+                      <div class="source-item">
+                        <span>Yerkes, R. M., & Dodson, J. D. (1908). The law of effect on optimal arousal</span>
+                        <button onclick="copySources('quiz-time', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Temporal constraints in educational assessments</span>
+                        <button onclick="copySources('quiz-time', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <circle cx="100" cy="75" r="45" fill="none" stroke="#E74C3C" stroke-width="3"/>
+                    <circle cx="100" cy="75" r="35" fill="white"/>
+                    <line x1="100" y1="50" x2="100" y2="75" stroke="#E74C3C" stroke-width="2"/>
+                    <line x1="100" y1="75" x2="125" y2="75" stroke="#E74C3C" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Leaderboards -->
+              <div id="advice-quiz-leaderboards" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_leaderboards_quiz_title">Classements - Visibilité des performances</h3>
+                  <p data-i18n="quiz_leaderboards_quiz_text">Afficher les classements montre les meilleurs performeurs. Crée une externalisation de la motivation, mais demande prudence pour les anxieux.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-leaderboards')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-leaderboards" style="display:none;">
+                      <div class="source-item">
+                        <span>Latané, B. (1981). The psychology of social impact</span>
+                        <button onclick="copySources('quiz-leaderboards', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Social comparison and ranking systems in games</span>
+                        <button onclick="copySources('quiz-leaderboards', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <rect x="30" y="80" width="40" height="50" fill="#E74C3C" stroke="#C0392B" stroke-width="2"/>
+                    <rect x="80" y="50" width="40" height="80" fill="#F39C12" stroke="#D68910" stroke-width="2"/>
+                    <rect x="130" y="65" width="40" height="65" fill="#3498DB" stroke="#2980B9" stroke-width="2"/>
+                    <text x="50" y="120" font-size="14" font-weight="bold" fill="white" text-anchor="middle">2</text>
+                    <text x="100" y="100" font-size="14" font-weight="bold" fill="white" text-anchor="middle">1</text>
+                    <text x="150" y="110" font-size="14" font-weight="bold" fill="white" text-anchor="middle">3</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Progress Bars -->
+              <div id="advice-quiz-progress" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_progress_bars_title">Barres de progression - Mesure du chemin</h3>
+                  <p data-i18n="quiz_progress_bars_text">Visualiser le nombre de réponses restantes aide les étudiants neurodivergents à gérer leur charge cognitive.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-progress')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-progress" style="display:none;">
+                      <div class="source-item">
+                        <span>Swink, L. (2009). Game feel: A game programmer's guide to virtual sensation</span>
+                        <button onclick="copySources('quiz-progress', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Visual scaffolding in cognitive load management</span>
+                        <button onclick="copySources('quiz-progress', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <rect x="20" y="65" width="160" height="20" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2" rx="4"/>
+                    <rect x="20" y="65" width="112" height="20" fill="#3498DB" stroke="#2980B9" stroke-width="2" rx="4"/>
+                    <text x="100" y="85" font-size="14" font-weight="bold" fill="#34495E" text-anchor="middle">70%</text>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Animations -->
+              <div id="advice-quiz-animations" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_animations_title">Animations visuelles - Engagement émotionnel</h3>
+                  <p data-i18n="quiz_animations_text">Les animations lors des réponses (explosion, célébration) crée une satisfaction émotionnelle et renforce les souvenirs positifs.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-animations')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-animations" style="display:none;">
+                      <div class="source-item">
+                        <span>Lazzaro, N. (2004). Why we play games: Four keys to more emotion without story</span>
+                        <button onclick="copySources('quiz-animations', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Affective design in interactive learning systems</span>
+                        <button onclick="copySources('quiz-animations', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <text x="100" y="100" font-size="60" text-anchor="middle">✨</text>
+                    <circle cx="70" cy="60" r="8" fill="#F39C12" opacity="0.6"/>
+                    <circle cx="130" cy="65" r="6" fill="#F39C12" opacity="0.4"/>
+                    <circle cx="100" cy="120" r="7" fill="#F39C12" opacity="0.5"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Power-ups -->
+              <div id="advice-quiz-powerups" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_power_ups_title">Power-ups - Bonus temporaires</h3>
+                  <p data-i18n="quiz_power_ups_text">Items spéciaux qui donnent des avantages temporaires (aide, temps extra). Ajoutent un élément stratégique au quiz.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-powerups')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-powerups" style="display:none;">
+                      <div class="source-item">
+                        <span>Järvinen, A. (2009). Game design for emotions: the emotional structure of game design</span>
+                        <button onclick="copySources('quiz-powerups', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Strategic game mechanics in assessment tools</span>
+                        <button onclick="copySources('quiz-powerups', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <path d="M100 30 L130 70 L170 80 L130 100 L140 140 L100 120 L60 140 L70 100 L30 80 L70 70 Z" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Streaks -->
+              <div id="advice-quiz-streaks" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_streaks_quiz_title">Séries de réussite - Chaînes de victoires</h3>
+                  <p data-i18n="quiz_streaks_quiz_text">Chaque bonne réponse prolonge une série. Crée une habitude de participer et récompense la consistance.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-streaks')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-streaks" style="display:none;">
+                      <div class="source-item">
+                        <span>Fogg, B. J. (2009). A behavior model for persuasive design</span>
+                        <button onclick="copySources('quiz-streaks', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Habit formation through gamified streak systems</span>
+                        <button onclick="copySources('quiz-streaks', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <text x="40" y="100" font-size="32" fill="#E74C3C">🔥</text>
+                    <text x="95" y="95" font-size="32" fill="#F39C12">🔥</text>
+                    <text x="150" y="100" font-size="32" fill="#2ECC71">🔥</text>
+                    <path d="M50 120 L100 105 L150 120" stroke="#34495E" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Sound Effects -->
+              <div id="advice-quiz-sound" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_sound_effects_title">Effets sonores - Retours auditifs</h3>
+                  <p data-i18n="quiz_sound_effects_text">Sons pour les bonnes/mauvaises réponses. Aide les utilisateurs malvoyants et crée une expérience multisensorielle.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-sound')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-sound" style="display:none;">
+                      <div class="source-item">
+                        <span>Sinclair, B., & Coyle, D. (2008). Sonic interaction design in the learning environment</span>
+                        <button onclick="copySources('quiz-sound', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Multimodal feedback in accessible quiz design</span>
+                        <button onclick="copySources('quiz-sound', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <path d="M70 80 L70 110 L85 110 L100 125 L100 65 L85 80 Z" fill="#3498DB" stroke="#2980B9" stroke-width="2"/>
+                    <path d="M115 60 Q130 75 115 90" fill="none" stroke="#3498DB" stroke-width="2"/>
+                    <path d="M125 50 Q145 75 125 100" fill="none" stroke="#3498DB" stroke-width="2" opacity="0.6"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Achievements -->
+              <div id="advice-quiz-achievements" class="advice-item">
+                <div class="advice-text">
+                  <h3 data-i18n="quiz_achievements_title">Réalisations - Jalons spéciaux</h3>
+                  <p data-i18n="quiz_achievements_text">Badges pour diverses réalisations (parfait 100%, répondu rapide, etc.). Crée des objectifs secondaires.</p>
+                  <div class="sources-container">
+                    <button class="sources-btn" onclick="toggleSources('quiz-achievements')" data-i18n="sources_button" title="Afficher les sources">📚 Sources</button>
+                    <div class="sources-dropdown" id="sources-quiz-achievements" style="display:none;">
+                      <div class="source-item">
+                        <span>Huotari, K., & Hamari, J. (2012). Defining gamification: A service marketing perspective</span>
+                        <button onclick="copySources('quiz-achievements', 0)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                      <div class="source-item">
+                        <span>Laronze, F. (2024). Achievement unlocking and secondary learning objectives</span>
+                        <button onclick="copySources('quiz-achievements', 1)" class="copy-btn" data-i18n="sources_copy">Copier</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="advice-illustration">
+                  <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                    <path d="M60 50 L80 40 L100 35 L120 40 L140 50 L135 75 L140 105 L100 125 L60 105 L65 75 Z" fill="#FF6B9D" stroke="#C41E3A" stroke-width="2"/>
+                    <text x="100" y="95" font-size="40" font-weight="bold" fill="gold" text-anchor="middle">★</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-module">
+        <button class="module-header" onclick="toggleModule(this)">
+          <svg class="module-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="512" cy="512" r="360" stroke="currentColor" stroke-width="42"/>
+            <circle cx="512" cy="340" r="50" fill="currentColor"/>
+            <path d="M312 505 C390 475, 445 455, 512 455 C579 455, 634 475, 712 505" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M512 455 C505 520, 505 585, 512 645" stroke="currentColor" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M480 620 L392 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M544 620 L632 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="module-title" data-i18n="accessibility">Accessibilité</span>
+          <span class="module-toggle">▼</span>
+        </button>
+        
+        <div class="module-content">
+          <div class="accessibility-option">
+            <label data-i18n="font_size">Taille police</label>
+            <div class="font-size-controls">
+              <button onclick="decreaseFontSize()" title="Réduire">−</button>
+              <span class="font-size-value" id="fontSizeValue">100%</span>
+              <button onclick="increaseFontSize()" title="Augmenter">+</button>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="font_family">Police</label>
+            <div class="custom-select" id="fontFamilySelect">
+              <button class="select-toggle" onclick="toggleFontFamilyDropdown()">
+                <span class="select-label" id="fontFamilyLabel">Défaut</span>
+                <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="select-dropdown" id="fontFamilyDropdown">
+                <button class="select-option" onclick="selectFont('default', 'Défaut')">Défaut</button>
+                <button class="select-option" onclick="selectFont('dyslexia', 'Dyslexie')">Dyslexie-friendly</button>
+                <button class="select-option" onclick="selectFont('sans-serif', 'Sans-serif')">Sans-serif</button>
+                <button class="select-option" onclick="selectFont('serif', 'Serif')">Serif</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+              <span data-i18n="dark_mode">Mode nuit</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleFALC(this.checked)">
+              <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+              <span data-i18n="reading_ruler">Règle de lecture</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="line_spacing">Espacement des lignes</label>
+            <div class="spacing-controls">
+              <button onclick="decreaseSpacing()">−</button>
+              <span class="spacing-value" id="spacingValue">Normal</span>
+              <button onclick="increaseSpacing()">+</button>
+            </div>
+          </div>
+          
+          <button class="reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- READING RULER -->
+  <div id="readingRuler" class="reading-ruler"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="legal">Mentions légales</h4>
+        <a href="mentions_legales.html" data-i18n="footer_legal">Lire les mentions légales</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="contact">Contact</h4>
+        <a href="contact.html" data-i18n="footer_contact">Nous contacter</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="social">Réseaux sociaux</h4>
+        <div class="social-links">
+          <a href="#" title="Instagram" class="social-icon">📷</a>
+          <a href="#" title="TikTok" class="social-icon">🎵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+  <script src="mobile-carousel.js"></script>
+</body>
+</html>

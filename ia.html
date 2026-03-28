@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Intelligence artificielle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION - Prevents layout jumps -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      
+      if (darkMode) {
+        document.body.classList.add("dark-mode");
+      }
+      
+      if (falcMode) {
+        document.body.classList.add("falc-mode");
+      }
+      
+      if (fontFamily !== "default") {
+        document.body.classList.add("font-" + fontFamily);
+      }
+    })();
+  </script>
+  
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+      
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Français</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HAMBURGER MENU BUTTON -->
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+    
+    <div class="mobile-menu-content">
+      <!-- Navigation Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="navigation">Navigation</h3>
+        <a href="index.html" class="mobile-menu-link" data-i18n="home" onclick="closeMobileMenu()">Accueil & actu</a>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="pedagogy">Pédagogie inclusive</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt" onclick="closeMobileMenu()">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules" onclick="closeMobileMenu()">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content" onclick="closeMobileMenu()">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle" onclick="closeMobileMenu()">Moodle</a>
+          </div>
+        </div>
+        
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="engagement">Engager vos étudiants</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification" onclick="closeMobileMenu()">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz" onclick="closeMobileMenu()">Quiz</a>
+          </div>
+        </div>
+        
+        <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps" onclick="closeMobileMenu()">Applications numériques</a>
+        <a href="ia.html" class="mobile-menu-link" data-i18n="ia" onclick="closeMobileMenu()">Intelligence artificielle</a>
+      </div>
+      
+      <!-- Language Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="language">Langue</h3>
+        <select id="langSelectorMobile" class="mobile-menu-select" onchange="changeLanguage(this.value)">
+          <option value="fr" data-i18n="lang_fr">Français</option>
+          <option value="en" data-i18n="lang_en">English</option>
+          <option value="es" data-i18n="lang_es">Español</option>
+        </select>
+      </div>
+      
+      <!-- Accessibility Section -->
+      <div class="mobile-menu-section">
+        <h3 data-i18n="accessibility">Accessibilité</h3>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_size">Taille police</label>
+          <div class="mobile-font-size-controls">
+            <button onclick="decreaseFontSize()" title="Réduire">−</button>
+            <span class="font-size-value" id="fontSizeValueMobile">100%</span>
+            <button onclick="increaseFontSize()" title="Augmenter">+</button>
+          </div>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="font_family">Police</label>
+          <select onchange="changeFontFamily(this.value)">
+            <option value="default" data-i18n="font_default">Défaut</option>
+            <option value="dyslexia" data-i18n="font_dyslexia">Dyslexie-friendly</option>
+            <option value="sans-serif" data-i18n="font_sans">Sans-serif</option>
+            <option value="serif" data-i18n="font_serif">Serif</option>
+          </select>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+            <span data-i18n="dark_mode">Mode nuit</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleFALC(this.checked)">
+            <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label>
+            <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+            <span data-i18n="reading_ruler">Règle de lecture</span>
+          </label>
+        </div>
+        
+        <div class="mobile-accessibility-option">
+          <label data-i18n="line_spacing">Espacement des lignes</label>
+          <div class="mobile-spacing-controls">
+            <button onclick="decreaseSpacing()">−</button>
+            <span class="spacing-value" id="spacingValueMobile">Normal</span>
+            <button onclick="increaseSpacing()">+</button>
+          </div>
+        </div>
+        
+        <button class="mobile-reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+      </div>
+    </div>
+  </nav>
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" id="breadcrumbNav">
+    <div class="breadcrumb-container">
+      <a href="index.html" class="breadcrumb-item" data-i18n="breadcrumb_home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-item active" data-i18n="ia">Intelligence artificielle</span>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Section 1: Best Practices with AI -->
+      <section class="content-section" id="practices-section">
+        <h1 class="section-title" data-i18n="ia_practices_title">Bonnes pratiques d'enseignement et d'apprentissage avec l'IA</h1>
+        <p class="section-description" data-i18n="ia_practices_desc">Explorez les meilleures façons d'intégrer l'IA générative pour améliorer votre enseignement et l'apprentissage étudiant.</p>
+        
+        <div class="advice-container">
+          <div class="advice-list scrollable-list" id="practices-list" data-visible="5">
+            <button class="advice-btn active" data-practice="practice-content-generation" onclick="selectAdviceIA('practice-content-generation', this, false)">
+              <span class="app-name" data-i18n="ia_practice_content_name">Génération de contenu</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-personalized-feedback" onclick="selectAdviceIA('practice-personalized-feedback', this, false)">
+              <span class="app-name" data-i18n="ia_practice_feedback_name">Rétroaction personnalisée</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-adaptive-learning" onclick="selectAdviceIA('practice-adaptive-learning', this, false)">
+              <span class="app-name" data-i18n="ia_practice_adaptive_name">Apprentissage adaptatif</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-quiz-generation" onclick="selectAdviceIA('practice-quiz-generation', this, false)">
+              <span class="app-name" data-i18n="ia_practice_quiz_name">Création de quiz</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-accessibility-support" onclick="selectAdviceIA('practice-accessibility-support', this, false)">
+              <span class="app-name" data-i18n="ia_practice_accessibility_name">Support d'accessibilité</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-differentiation" onclick="selectAdviceIA('practice-differentiation', this, false)">
+              <span class="app-name" data-i18n="ia_practice_differentiation_name">Différenciation</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-summarization" onclick="selectAdviceIA('practice-summarization', this, false)">
+              <span class="app-name" data-i18n="ia_practice_summarization_name">Résumés automatiques</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-example-generation" onclick="selectAdviceIA('practice-example-generation', this, false)">
+              <span class="app-name" data-i18n="ia_practice_examples_name">Exemples et cas d'étude</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-study-planning" onclick="selectAdviceIA('practice-study-planning', this, false)">
+              <span class="app-name" data-i18n="ia_practice_study_planning_name">Planification d'étude</span>
+            </button>
+            <button class="advice-btn" data-practice="practice-difficulty-detection" onclick="selectAdviceIA('practice-difficulty-detection', this, false)">
+              <span class="app-name" data-i18n="ia_practice_detection_name">Détection des difficultés</span>
+            </button>
+          </div>
+          
+          <div class="advice-content" id="practices-content">
+            <!-- Content will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: AI Tools for Academic Success -->
+      <section class="content-section" id="tools-section">
+        <h1 class="section-title" data-i18n="ia_tools_title">10 IA pour réussir académiquement</h1>
+        <p class="section-description" data-i18n="ia_tools_desc">Découvrez les meilleures IA pour améliorer votre rédaction, votre compréhension, votre productivité et votre réussite académique.</p>
+        
+        <div class="advice-container">
+          <div class="advice-list scrollable-list" id="tools-list" data-visible="5">
+            <button class="advice-btn active" data-tool="ia-chatgpt" onclick="selectAdviceIA('ia-chatgpt', this, true)">
+              <span class="app-name" data-i18n="ia_chatgpt_name">ChatGPT</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-claude" onclick="selectAdviceIA('ia-claude', this, true)">
+              <span class="app-name" data-i18n="ia_claude_name">Claude</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-perplexity" onclick="selectAdviceIA('ia-perplexity', this, true)">
+              <span class="app-name" data-i18n="ia_perplexity_name">Perplexity AI</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-grammarly" onclick="selectAdviceIA('ia-grammarly', this, true)">
+              <span class="app-name" data-i18n="ia_grammarly_name">Grammarly</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-quillbot" onclick="selectAdviceIA('ia-quillbot', this, true)">
+              <span class="app-name" data-i18n="ia_quillbot_name">Quillbot</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-copilot" onclick="selectAdviceIA('ia-copilot', this, true)">
+              <span class="app-name" data-i18n="ia_copilot_name">Copilot</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-gamma" onclick="selectAdviceIA('ia-gamma', this, true)">
+              <span class="app-name" data-i18n="ia_gamma_name">Gamma</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-midjourney" onclick="selectAdviceIA('ia-midjourney', this, true)">
+              <span class="app-name" data-i18n="ia_midjourney_name">Midjourney</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-tutoring" onclick="selectAdviceIA('ia-tutoring', this, true)">
+              <span class="app-name" data-i18n="ia_tutoring_name">Tutoring AI</span>
+            </button>
+            <button class="advice-btn" data-tool="ia-consensus" onclick="selectAdviceIA('ia-consensus', this, true)">
+              <span class="app-name" data-i18n="ia_consensus_name">Consensus</span>
+            </button>
+          </div>
+          
+          <div class="advice-content" id="tools-content">
+            <!-- Content will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-module">
+        <button class="module-header" onclick="toggleModule(this)">
+          <svg class="module-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="512" cy="512" r="360" stroke="currentColor" stroke-width="42"/>
+            <circle cx="512" cy="340" r="50" fill="currentColor"/>
+            <path d="M312 505 C390 475, 445 455, 512 455 C579 455, 634 475, 712 505" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M512 455 C505 520, 505 585, 512 645" stroke="currentColor" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M480 620 L392 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M544 620 L632 774" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="module-title" data-i18n="accessibility">Accessibilité</span>
+          <span class="module-toggle">▼</span>
+        </button>
+        
+        <div class="module-content">
+          <div class="accessibility-option">
+            <label data-i18n="font_size">Taille police</label>
+            <div class="font-size-controls">
+              <button onclick="decreaseFontSize()" title="Réduire">−</button>
+              <span class="font-size-value" id="fontSizeValue">100%</span>
+              <button onclick="increaseFontSize()" title="Augmenter">+</button>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="font_family">Police</label>
+            <div class="custom-select" id="fontFamilySelect">
+              <button class="select-toggle" onclick="toggleFontFamilyDropdown()">
+                <span class="select-label" id="fontFamilyLabel">Défaut</span>
+                <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="select-dropdown" id="fontFamilyDropdown">
+                <button class="select-option" onclick="selectFont('default', 'Défaut')">Défaut</button>
+                <button class="select-option" onclick="selectFont('dyslexia', 'Dyslexie')">Dyslexie-friendly</button>
+                <button class="select-option" onclick="selectFont('sans-serif', 'Sans-serif')">Sans-serif</button>
+                <button class="select-option" onclick="selectFont('serif', 'Serif')">Serif</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleDarkMode(this.checked)">
+              <span data-i18n="dark_mode">Mode nuit</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleFALC(this.checked)">
+              <span data-i18n="falc">FALC (Facile À Lire et Comprendre)</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label>
+              <input type="checkbox" onchange="toggleReadingRuler(this.checked)">
+              <span data-i18n="reading_ruler">Règle de lecture</span>
+            </label>
+          </div>
+          
+          <div class="accessibility-option">
+            <label data-i18n="line_spacing">Espacement des lignes</label>
+            <div class="spacing-controls">
+              <button onclick="decreaseSpacing()">−</button>
+              <span class="spacing-value" id="spacingValue">Normal</span>
+              <button onclick="increaseSpacing()">+</button>
+            </div>
+          </div>
+          
+          <button class="reset-btn" onclick="resetAccessibility()" data-i18n="reset">Réinitialiser</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- READING RULER -->
+  <div id="readingRuler" class="reading-ruler"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4 data-i18n="legal">Mentions légales</h4>
+        <a href="mentions_legales.html" data-i18n="footer_legal">Lire les mentions légales</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="contact">Contact</h4>
+        <a href="contact.html" data-i18n="footer_contact">Nous contacter</a>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-i18n="social">Réseaux sociaux</h4>
+        <div class="social-links">
+          <a href="#" title="Instagram" class="social-icon">📷</a>
+          <a href="#" title="TikTok" class="social-icon">🎵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="accessibility-rating.js"></script>
+  <script src="ia-data.js"></script>
+  <script src="script.js"></script>
+  <script src="mobile-carousel.js"></script>
+</body>
+</html>
