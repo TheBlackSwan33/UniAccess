@@ -11,7 +11,7 @@ const applicationsData = {
   'learning-anki': { title: 'app_anki_title', desc: 'app_anki_desc', price: 'Gratuit', website: 'https://apps.ankiweb.net', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><g transform="translate(50, 45)"><rect width="100" height="110" fill="#FF6B6B" rx="8"/><text x="50" y="65" font-family="Arial" font-size="48" font-weight="bold" fill="white" text-anchor="middle">?</text></g></svg>' },
   'learning-quizlet': { title: 'app_quizlet_title', desc: 'app_quizlet_desc', price: 'Gratuit / 11,99€/mois', website: 'https://quizlet.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><g transform="translate(40, 55)"><rect width="45" height="55" fill="#FF8C42" rx="4"/><text x="22" y="37" font-family="Arial" font-size="28" fill="white" text-anchor="middle" font-weight="bold">Q</text><rect x="55" y="0" width="45" height="55" fill="#6BCB77" rx="4"/><text x="77" y="37" font-family="Arial" font-size="28" fill="white" text-anchor="middle" font-weight="bold">A</text></g></svg>' },
   'learning-notion': { title: 'app_notion_title', desc: 'app_notion_desc', price: 'Gratuit / 10€/mois', website: 'https://www.notion.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><circle cx="100" cy="100" r="65" fill="white" stroke="#000" stroke-width="2"/><g transform="translate(75, 75)"><rect width="12" height="12" fill="#000"/><rect x="16" width="12" height="12" fill="#000"/><rect x="32" width="12" height="12" fill="#000"/><rect y="16" width="12" height="12" fill="#000"/><rect x="16" y="16" width="12" height="12" fill="white"/><rect x="32" y="16" width="12" height="12" fill="#000"/></g></svg>' },
-  'learning-zotero': { title: 'app_zotero_title', desc: 'app_zotero_desc', price: 'Gratuit', website: 'https://www.zotero.org', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><rect x="40" y="40" width="120" height="120" fill="#DC3545" rx="8"/><rect x="55" y="55" width="90" height="20" fill="white" opacity="0.9"/><line x1="60" y1="85" x2="140" y2="85" stroke="white" stroke-width="1.5" opacity="0.7"/><line x1="60" y1="100" x2="140" y2="100" stroke="white" stroke-width="1.5" opacity="0.7"/><line x1="60" y1="115" x2="140" y2="115" stroke="white" stroke-width="1.5" opacity="0.7"/></svg>' },
+  'learning-zotero': { title: 'app_zotero_title', desc: 'app_zotero_desc', price: 'Gratuit', website: 'https://www.zotero.org', atypieLabel: true, icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><rect x="40" y="40" width="120" height="120" fill="#DC3545" rx="8"/><rect x="55" y="55" width="90" height="20" fill="white" opacity="0.9"/><line x1="60" y1="85" x2="140" y2="85" stroke="white" stroke-width="1.5" opacity="0.7"/><line x1="60" y1="100" x2="140" y2="100" stroke="white" stroke-width="1.5" opacity="0.7"/><line x1="60" y1="115" x2="140" y2="115" stroke="white" stroke-width="1.5" opacity="0.7"/></svg>' },
   'learning-mendeley': { title: 'app_mendeley_title', desc: 'app_mendeley_desc', price: 'Gratuit / plans pro', website: 'https://www.mendeley.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><path d="M 100 40 L 150 90 L 140 160 L 60 160 L 50 90 Z" fill="#E74C3C" stroke="#E74C3C" stroke-width="2"/><circle cx="100" cy="110" r="18" fill="white"/><text x="100" y="116" font-family="Arial" font-size="14" fill="#E74C3C" text-anchor="middle" font-weight="bold">M</text></svg>' },
   'learning-feynman': { title: 'app_feynman_title', desc: 'app_feynman_desc', price: 'Gratuit / 5€/mois', website: 'https://feynmanlabs.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><circle cx="100" cy="75" r="28" fill="#3498DB" stroke="#3498DB" stroke-width="2"/><path d="M 85 85 Q 100 95 115 85" stroke="#3498DB" stroke-width="2" fill="none"/><rect x="50" y="120" width="100" height="50" fill="#3498DB" opacity="0.2" rx="4"/><line x1="60" y1="135" x2="140" y2="135" stroke="#3498DB" stroke-width="1"/><line x1="60" y1="150" x2="140" y2="150" stroke="#3498DB" stroke-width="1"/></svg>' },
 
@@ -29,7 +29,7 @@ const applicationsData = {
 
   // Executive Function Tools
   'exec-habitica': { title: 'app_habitica_title', desc: 'app_habitica_desc', price: 'Gratuit / 4,99€/mois', website: 'https://habitica.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><circle cx="100" cy="85" r="32" fill="#9B59B6"/><path d="M 85 65 L 90 55 L 95 65" fill="#9B59B6"/><path d="M 115 65 L 110 55 L 105 65" fill="#9B59B6"/><circle cx="90" cy="85" r="3" fill="white"/><circle cx="110" cy="85" r="3" fill="white"/><path d="M 95 98 Q 100 102 105 98" stroke="white" stroke-width="1.5" fill="none"/><path d="M 68 118 L 78 128" stroke="#9B59B6" stroke-width="2.5"/><path d="M 132 118 L 122 128" stroke="#9B59B6" stroke-width="2.5"/></svg>' },
-  'exec-befocused': { title: 'app_befocused_title', desc: 'app_befocused_desc', price: '3,99€ (achat unique)', website: 'https://www.befocusedapp.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><circle cx="100" cy="100" r="50" fill="none" stroke="#FF6B6B" stroke-width="4"/><circle cx="100" cy="100" r="40" fill="none" stroke="#FF6B6B" stroke-width="1" stroke-dasharray="5,5"/><text x="100" y="108" font-family="Arial" font-size="22" fill="#FF6B6B" text-anchor="middle" font-weight="bold">25</text></svg>' },
+  'exec-befocused': { title: 'app_befocused_title', desc: 'app_befocused_desc', price: '3,99€ (achat unique)', website: 'https://www.befocusedapp.com', atypieLabel: true, icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><circle cx="100" cy="100" r="50" fill="none" stroke="#FF6B6B" stroke-width="4"/><circle cx="100" cy="100" r="40" fill="none" stroke="#FF6B6B" stroke-width="1" stroke-dasharray="5,5"/><text x="100" y="108" font-family="Arial" font-size="22" fill="#FF6B6B" text-anchor="middle" font-weight="bold">25</text></svg>' },
   'exec-forest': { title: 'app_forest_title', desc: 'app_forest_desc', price: 'Gratuit / 1,99€/mois', website: 'https://www.forestapp.cc', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><g><polygon points="80,50 65,85 95,85" fill="#2ECC71"/><polygon points="120,40 105,75 135,75" fill="#27AE60"/><polygon points="100,65 85,95 115,95" fill="#229954"/><rect x="78" y="85" width="4" height="25" fill="#8B4513"/><rect x="118" y="75" width="4" height="35" fill="#8B4513"/><rect x="98" y="95" width="4" height="20" fill="#8B4513"/></g></svg>' },
   'exec-rescuetime': { title: 'app_rescuetime_title', desc: 'app_rescuetime_desc', price: 'Gratuit / 9€/mois', website: 'https://www.rescuetime.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><rect x="55" y="55" width="90" height="90" fill="white" stroke="#FF6B6B" stroke-width="2" rx="6"/><rect x="65" y="70" width="70" height="8" fill="#FF6B6B"/><rect x="65" y="85" width="50" height="8" fill="#4ECDC4"/><rect x="65" y="100" width="30" height="8" fill="#95E1D3"/><rect x="65" y="115" width="60" height="8" fill="#F38181"/></svg>' },
   'exec-todoist': { title: 'app_todoist_title', desc: 'app_todoist_desc', price: 'Gratuit / 3€/mois', website: 'https://todoist.com', icon: '<svg viewBox="0 0 200 200" class="app-icon" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0f4f8" rx="20"/><rect x="50" y="50" width="100" height="100" fill="white" stroke="#E44332" stroke-width="2" rx="6"/><line x1="65" y1="70" x2="135" y2="70" stroke="#E44332" stroke-width="2"/><circle cx="60" cy="90" r="5" stroke="#E44332" stroke-width="2" fill="none"/><line x1="70" y1="90" x2="135" y2="90" stroke="#CCCCCC" stroke-width="1"/><circle cx="60" cy="110" r="5" stroke="#E44332" stroke-width="2" fill="white"/><line x1="70" y1="110" x2="135" y2="110" stroke="#CCCCCC" stroke-width="1"/><path d="M 58 128 L 63 133 L 70 125" stroke="#E44332" stroke-width="2" fill="none"/><line x1="75" y1="130" x2="135" y2="130" stroke="#CCCCCC" stroke-width="1"/></svg>' },
@@ -81,22 +81,28 @@ function displayAppContent(appId, contentDiv) {
     </svg>
   `;
   
+  // Generate Atypie Friendly label if applicable
+  let atypieLabelHTML = '';
+  if (appData.atypieLabel) {
+    atypieLabelHTML = '<a href="atypie-friendly.html" class="atypie-label" title="Atypie Friendly"><img src="atypie-logo.png" alt="Atypie Friendly" width="34" height="34"></a>';
+  }
+
   const html = `
     <div class="advice-item active">
-      <div class="comparison-button-wrapper">
         <div class="advice-illustration">
+          ${atypieLabelHTML}
           ${appData.icon}
         </div>
-        <button class="comparison-btn" onclick="openComparisonModal('${categoryId}', '${appId}')" title="Comparer avec une autre application" aria-label="Comparer">
-          ${comparisonButtonSVG}
-        </button>
-      </div>
-      <div class="advice-text">
-        <div class="app-title-header">
+        <div class="advice-text">
           <h3 data-i18n="${titleKey}"></h3>
-          ${scoreBadgeHTML}
+          <p data-i18n="${descKey}"></p>
         </div>
-        <p data-i18n="${descKey}"></p>
+        <div class="app-actions">
+          ${scoreBadgeHTML}
+          <button class="comparison-btn" onclick="openComparisonModal('${categoryId}', '${appId}')" title="Comparer avec une autre application" aria-label="Comparer">
+            ${comparisonButtonSVG}
+          </button>
+        </div>
         <div class="app-footer">
           <div class="app-meta">
             <span class="app-price">💳 ${price}</span>
@@ -106,7 +112,6 @@ function displayAppContent(appId, contentDiv) {
           </a>
         </div>
       </div>
-    </div>
   `;
   
   contentDiv.innerHTML = html;

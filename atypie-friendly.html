@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Label Atypie Friendly</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      if (darkMode) document.body.classList.add("dark-mode");
+      if (falcMode) document.body.classList.add("falc-mode");
+      if (fontFamily !== "default") document.body.classList.add("font-" + fontFamily);
+    })();
+  </script>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+      <nav class="nav-menu">
+        <div class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a></div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a></div>
+        <div class="nav-item"><a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a></div>
+      </nav>
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Français</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none"><path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+            </div>
+          </div>
+        </div>
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="auth_login">Connexion</span>
+        </button>
+        <div id="authUserMenu" class="auth-user-menu" style="display:none">
+          <button class="auth-user-btn" onclick="authToggleUserMenu(event)">
+            <span class="auth-user-avatar"></span>
+            <span class="auth-user-name"></span>
+          </button>
+          <div id="authUserDropdown" class="auth-user-dropdown">
+            <a href="badges.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span data-i18n="auth_badges">Badges</span>
+            </a>
+            <a href="recommandations.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <button onclick="authLogout()" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span data-i18n="auth_logout">Déconnexion</span>
+            </button>
+          </div>
+        </div>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">&times;</button>
+    </div>
+    <a href="index.html" class="mobile-menu-link" data-i18n="home">Accueil & actu</a>
+    <a href="pedagogie.html" class="mobile-menu-link" data-i18n="pedagogy">Pédagogie inclusive</a>
+    <a href="engagement.html" class="mobile-menu-link" data-i18n="engagement">Engager vos étudiants</a>
+    <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps">Applications numériques</a>
+    <a href="ia.html" class="mobile-menu-link" data-i18n="ia">Intelligence artificielle</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="atypie-page">
+    <div class="atypie-header">
+      <div class="atypie-badge-large">
+        <img src="atypie-logo.png" alt="Atypie Friendly" width="70" height="70" style="border-radius:50%;object-fit:cover;">
+      </div>
+      <h1 data-i18n="atypie_title">Label Atypie Friendly</h1>
+      <p class="atypie-subtitle" data-i18n="atypie_subtitle">Cet outil est proposé et validé par le programme Atypie-Friendly</p>
+    </div>
+
+    <div class="atypie-content">
+      <section class="atypie-section">
+        <h2 data-i18n="atypie_what_title">Qu'est-ce que le Label Atypie Friendly ?</h2>
+        <p data-i18n="atypie_what_desc">Le label « Atypie Friendly » identifie les outils numériques recommandés et validés par le programme national Atypie-Friendly. Ces outils ont été sélectionnés pour leur capacité à répondre aux besoins des étudiants présentant un trouble du neuro-développement (TND) : autisme, trouble du déficit de l'attention avec ou sans hyperactivité (TDAH), troubles dys.</p>
+      </section>
+
+      <section class="atypie-section">
+        <h2 data-i18n="atypie_program_title">Le programme Atypie-Friendly</h2>
+        <p data-i18n="atypie_program_desc">Atypie-Friendly est le programme national qui œuvre à la construction d'un enseignement supérieur inclusif. Il regroupe plus de la moitié des 70 établissements universitaires de France, incluant universités et grandes écoles. Le programme s'inscrit dans la stratégie nationale pour les troubles du neuro-développement (TND).</p>
+      </section>
+
+      <section class="atypie-section">
+        <h2 data-i18n="atypie_resources_title">Des ressources pour tous</h2>
+        <div class="atypie-columns">
+          <div class="atypie-column">
+            <h3 data-i18n="atypie_students_title">Pour les personnes concernées</h3>
+            <ul>
+              <li data-i18n="atypie_students_1">Ateliers et méthodologie du travail universitaire</li>
+              <li data-i18n="atypie_students_2">Hotline en ligne et webinaires d'information</li>
+              <li data-i18n="atypie_students_3">Jeu sérieux et ressources documentaires</li>
+            </ul>
+          </div>
+          <div class="atypie-column">
+            <h3 data-i18n="atypie_staff_title">Pour les établissements et personnels</h3>
+            <ul>
+              <li data-i18n="atypie_staff_1">Large offre de formation</li>
+              <li data-i18n="atypie_staff_2">Outils de suivi des étudiants</li>
+              <li data-i18n="atypie_staff_3">Ressources pédagogiques et méthodologie inclusive</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="atypie-section">
+        <h2 data-i18n="atypie_network_title">Un réseau national</h2>
+        <p data-i18n="atypie_network_desc">Ce réseau national est un écosystème structuré sur un principe de mutualisation : des experts scientifiques produisent des ressources, des équipes locales déploient le programme, et une équipe nationale coordonne le réseau et soutient la production.</p>
+      </section>
+
+      <div class="atypie-cta">
+        <a href="https://atypie-friendly.fr/" target="_blank" rel="noopener noreferrer" class="auth-submit-btn" style="display:inline-flex;align-items:center;gap:8px;max-width:320px;text-decoration:none;justify-content:center;" data-i18n="atypie_visit">
+          Visiter atypie-friendly.fr →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 UniAccess</p>
+    </div>
+  </footer>
+
+  <!-- AUTH MODALS -->
+  <div id="authLoginModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authLoginModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_login_title">Connexion</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_login_subtitle">Connectez-vous à votre compte UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-field">
+        <label for="loginEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="loginEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('loginPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-error" id="loginError" style="display:none;"></div>
+      <button id="loginSubmitBtn" class="auth-submit-btn" onclick="authLogin()" data-i18n="auth_login_btn">Se connecter</button>
+      <button class="auth-forgot-btn" onclick="authForgotPassword()" data-i18n="auth_forgot">Mot de passe oublié ?</button>
+      <p class="auth-switch"><span data-i18n="auth_no_account">Vous n'avez pas de compte ?</span> <a href="#" onclick="authShowRegister(); return false;" data-i18n="auth_create_account">Créer un compte</a></p>
+    </div>
+  </div>
+
+  <div id="authRegisterModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authRegisterModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_register_title">Créer un compte</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_register_subtitle">Rejoignez UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-form-row">
+        <div class="auth-field">
+          <label for="registerFirstName" data-i18n="auth_firstname">Prénom</label>
+          <input type="text" id="registerFirstName" class="auth-input" autocomplete="given-name">
+        </div>
+        <div class="auth-field">
+          <label for="registerLastName" data-i18n="auth_lastname">Nom</label>
+          <input type="text" id="registerLastName" class="auth-input" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="registerEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="registerPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="registerPassword" class="auth-input" placeholder="••••••••" autocomplete="new-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('registerPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerBirthdate" data-i18n="auth_birthdate">Date de naissance</label>
+        <input type="date" id="registerBirthdate" class="auth-input">
+      </div>
+      <div class="auth-error" id="registerError" style="display:none;"></div>
+      <button id="registerSubmitBtn" class="auth-submit-btn" onclick="authRegister()" data-i18n="auth_register_btn">Créer un compte</button>
+      <p class="auth-switch"><span data-i18n="auth_has_account">Vous avez déjà un compte ?</span> <a href="#" onclick="authShowLogin(); return false;" data-i18n="auth_login_link">Se connecter</a></p>
+    </div>
+  </div>
+
+  <script src="i18n.js?v=10"></script>
+  <script src="script.js?v=10"></script>
+  <script src="auth.js?v=10"></script>
+</body>
+</html>

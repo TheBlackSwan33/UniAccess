@@ -94,18 +94,9 @@ const APP_ACCESSIBILITY_SCORES = {
 
 // Get accessibility scores for an app (uses user ratings from localStorage)
 function getAppAccessibilityScores(appId) {
-  const stored = localStorage.getItem('toolAccessibilityScores');
-  let toolScores = {};
-  
-  if (stored) {
-    try {
-      toolScores = JSON.parse(stored);
-    } catch (e) {
-      console.error('Error loading scores:', e);
-    }
-  }
-  
-  const appData = toolScores[appId];
+  // Use the in-memory toolScores cache (loaded from Firestore by accessibility-rating.js)
+  var appData = (typeof toolScores !== 'undefined') ? toolScores[appId] : null;
+
   const scores = {
     academicAccessibility: 0,
     fullParticipation: 0,
@@ -121,49 +112,28 @@ function getAppAccessibilityScores(appId) {
   
   // Map LikertQuestions to our criteria (questionId 1-10)
   const questionMapping = {
-    1: 'academicAccessibility',      // Cet outil améliore mon accessibilité académique
-    2: 'fullParticipation',           // M'aide à participer pleinement
-    3: 'easeOfUse',                   // Facile à utiliser
-    4: 'adaptableInterface',          // Interface adaptable
-    5: 'assistanceTechnology',        // Fonctionne avec technologies d'assistance
-    6: 'documentation',               // Documentation
-    7: 'positiveAttitude',            // J'aime utiliser
-    8: 'dataSecurity',                // Confiance sécurité
-    9: 'continuedUse',                // Continuerai à utiliser
-    10: 'recommendation'              // Recommanderais
+    1: 'academicAccessibility',
+    2: 'fullParticipation',
+    3: 'easeOfUse',
+    4: 'adaptableInterface',
+    5: 'assistanceTechnology',
+    6: 'documentation',
+    7: 'positiveAttitude',
+    8: 'dataSecurity',
+    9: 'continuedUse',
+    10: 'recommendation'
   };
   
-  if (appData && appData.ratings && appData.ratings.length > 0) {
-    // Calculate average for each criterion
-    const criterionTotals = {};
-    const criterionCounts = {};
-    
-    Object.values(questionMapping).forEach(criterion => {
-      criterionTotals[criterion] = 0;
-      criterionCounts[criterion] = 0;
+  if (appData && appData.questionTotals && appData.ratingCount > 0) {
+    // Calculate per-question average (1-5 scale → 1-10 scale)
+    Object.keys(questionMapping).forEach(function(qId) {
+      var criterion = questionMapping[qId];
+      var total = appData.questionTotals[String(qId)] || 0;
+      scores[criterion] = Math.round((total / appData.ratingCount) * 2);
     });
-    
-    appData.ratings.forEach(submission => {
-      submission.forEach(response => {
-        const criterionKey = questionMapping[response.questionId];
-        if (criterionKey) {
-          criterionTotals[criterionKey] += response.score;
-          criterionCounts[criterionKey]++;
-        }
-      });
-    });
-    
-    // Calculate averages (convert 1-5 scale to 1-10 scale)
-    Object.keys(scores).forEach(key => {
-      if (criterionCounts[key] > 0) {
-        scores[key] = Math.round((criterionTotals[key] / criterionCounts[key]) * 2);
-      }
-    });
-    
-    return scores;  // Return actual user ratings
+    return scores;
   }
   
-  // Return empty scores (all zeros) if no user ratings exist
   return scores;
 }
 

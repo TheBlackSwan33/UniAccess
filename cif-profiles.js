@@ -249,10 +249,17 @@ window.changeLanguage = function(lang) {
 };
 
 function updateTranslations() {
+  const isFALC = document.body.classList.contains("falc-mode");
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (translations[currentLanguage] && translations[currentLanguage][key]) {
-      el.textContent = translations[currentLanguage][key];
+    let text = null;
+    if (isFALC && translations.falc && translations.falc[key]) {
+      text = translations.falc[key];
+    } else if (translations[currentLanguage] && translations[currentLanguage][key]) {
+      text = translations[currentLanguage][key];
+    }
+    if (text) {
+      el.textContent = text;
     }
   });
 }

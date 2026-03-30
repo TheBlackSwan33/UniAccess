@@ -124,6 +124,11 @@ function toggleFALC(enabled) {
   }
   
   localStorage.setItem("falcMode", enabled);
+  
+  // Re-apply translations with or without FALC overlay
+  if (typeof changeLanguage === 'function') {
+    changeLanguage(currentLanguage);
+  }
 }
 
 // ════════════════════════════════════════════════
@@ -239,6 +244,11 @@ function resetAccessibility() {
   localStorage.removeItem("falcMode");
   localStorage.removeItem("fontFamily");
   localStorage.removeItem("readingRuler");
+
+  // Re-apply translations without FALC overlay
+  if (typeof changeLanguage === 'function') {
+    changeLanguage(currentLanguage);
+  }
 }
 
 // ════════════════════════════════════════════════
@@ -271,6 +281,10 @@ function restorePreferences() {
     document.body.classList.add("falc-mode");
     const checkbox = document.querySelector("input[type='checkbox'][onchange*='toggleFALC']");
     if (checkbox) checkbox.checked = true;
+    // Re-apply translations so FALC text overlays are used
+    if (typeof changeLanguage === 'function') {
+      changeLanguage(currentLanguage);
+    }
   }
   
   // Restore font family

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Badges</title>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      if (darkMode) document.body.classList.add("dark-mode");
+      if (falcMode) document.body.classList.add("falc-mode");
+      if (fontFamily !== "default") document.body.classList.add("font-" + fontFamily);
+    })();
+  </script>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Français</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
+              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="auth_login">Connexion</span>
+        </button>
+        <div id="authUserMenu" class="auth-user-menu" style="display:none">
+          <button class="auth-user-btn" onclick="authToggleUserMenu(event)">
+            <span class="auth-user-avatar"></span>
+            <span class="auth-user-name"></span>
+          </button>
+          <div id="authUserDropdown" class="auth-user-dropdown">
+            <a href="badges.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span data-i18n="auth_badges">Badges</span>
+            </a>
+            <a href="recommandations.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <button onclick="authLogout()" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span data-i18n="auth_logout">Déconnexion</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">&times;</button>
+    </div>
+    <a href="index.html" class="mobile-menu-link" data-i18n="home">Accueil & actu</a>
+    <a href="pedagogie.html" class="mobile-menu-link" data-i18n="pedagogy">Pédagogie inclusive</a>
+    <a href="engagement.html" class="mobile-menu-link" data-i18n="engagement">Engager vos étudiants</a>
+    <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps">Applications numériques</a>
+    <a href="ia.html" class="mobile-menu-link" data-i18n="ia">Intelligence artificielle</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="badges-page">
+    <div class="badges-header">
+      <h1 data-i18n="badges_title">Mes Badges</h1>
+      <p class="badges-subtitle" data-i18n="badges_subtitle">Débloquez des récompenses en contribuant à la communauté UniAccess</p>
+      <div class="badges-stats">
+        <div class="badges-stat">
+          <span class="badges-stat-number" id="badgesUnlocked">0</span>
+          <span class="badges-stat-label" data-i18n="badges_unlocked">Débloqués</span>
+        </div>
+        <div class="badges-stat-divider"></div>
+        <div class="badges-stat">
+          <span class="badges-stat-number" id="badgesTotal">6</span>
+          <span class="badges-stat-label" data-i18n="badges_total">Total</span>
+        </div>
+        <div class="badges-stat-divider"></div>
+        <div class="badges-stat">
+          <span class="badges-stat-number" id="badgesRatingCount">0</span>
+          <span class="badges-stat-label" data-i18n="badges_ratings_given">Notes données</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="badges-grid" id="badgesGrid">
+
+      <!-- Badge 1: Première note -->
+      <div class="badge-card locked" id="badge-premiere-note">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Medal ribbon -->
+            <path d="M45 65L35 110L60 95L85 110L75 65" fill="#E8B445" opacity="0.9"/>
+            <!-- Medal body -->
+            <circle cx="60" cy="45" r="35" fill="#F4D03F" stroke="#D4A017" stroke-width="3"/>
+            <!-- Inner ring -->
+            <circle cx="60" cy="45" r="27" fill="none" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Star -->
+            <polygon points="60,22 65,36 80,36 68,45 72,59 60,50 48,59 52,45 40,36 55,36" fill="#D4A017"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_first_name">Première note</h3>
+          <p class="badge-desc" data-i18n="badge_first_desc">Effectuez votre première évaluation d'accessibilité</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-premiere-note" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-premiere-note">0 / 1</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 2: Le Zizou -->
+      <div class="badge-card locked" id="badge-le-zizou">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Trophy base -->
+            <rect x="42" y="95" width="36" height="8" rx="3" fill="#C0932E"/>
+            <rect x="48" y="82" width="24" height="16" rx="2" fill="#D4A017"/>
+            <!-- Trophy cup -->
+            <path d="M30 25C30 25 28 55 60 70C92 55 90 25 90 25Z" fill="#F4D03F" stroke="#D4A017" stroke-width="2.5"/>
+            <!-- Trophy handles -->
+            <path d="M30 30C20 30 15 45 25 55" fill="none" stroke="#D4A017" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 30C100 30 105 45 95 55" fill="none" stroke="#D4A017" stroke-width="3" stroke-linecap="round"/>
+            <!-- Number 10 -->
+            <text x="60" y="55" font-family="Arial" font-size="24" font-weight="bold" fill="#8B6914" text-anchor="middle">10</text>
+            <!-- Stars -->
+            <polygon points="45,18 47,23 52,23 48,26 49,31 45,28 41,31 42,26 38,23 43,23" fill="#D4A017" transform="scale(0.7) translate(12,-5)"/>
+            <polygon points="60,12 62,17 67,17 63,20 64,25 60,22 56,25 57,20 53,17 58,17" fill="#D4A017" transform="scale(0.7) translate(26,-2)"/>
+            <polygon points="75,18 77,23 82,23 78,26 79,31 75,28 71,31 72,26 68,23 73,23" fill="#D4A017" transform="scale(0.7) translate(38,-5)"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_zizou_name">Le Zizou</h3>
+          <p class="badge-desc" data-i18n="badge_zizou_desc">Effectuez 10 évaluations d'accessibilité sur le site</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-le-zizou" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-le-zizou">0 / 10</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 3: Nouveau recommandeur -->
+      <div class="badge-card locked" id="badge-nouveau-reco">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Light bulb body -->
+            <ellipse cx="60" cy="50" rx="28" ry="32" fill="#F4D03F" stroke="#D4A017" stroke-width="3"/>
+            <!-- Filament lines -->
+            <path d="M50 50 Q55 35 60 50 Q65 35 70 50" fill="none" stroke="#D4A017" stroke-width="2" stroke-linecap="round"/>
+            <!-- Bulb base -->
+            <rect x="48" y="78" width="24" height="6" rx="2" fill="#D4A017"/>
+            <rect x="50" y="86" width="20" height="5" rx="2" fill="#C0932E"/>
+            <rect x="52" y="93" width="16" height="4" rx="2" fill="#C0932E"/>
+            <!-- Light rays -->
+            <line x1="60" y1="8" x2="60" y2="16" stroke="#E8B445" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="28" y1="25" x2="34" y2="31" stroke="#E8B445" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="92" y1="25" x2="86" y2="31" stroke="#E8B445" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="18" y1="52" x2="26" y2="52" stroke="#E8B445" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="102" y1="52" x2="94" y2="52" stroke="#E8B445" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_reco_first_name">Nouveau recommandeur</h3>
+          <p class="badge-desc" data-i18n="badge_reco_first_desc">Proposez votre premier outil à la communauté</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-nouveau-reco" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-nouveau-reco">0 / 1</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 4: Le Zizou de la reco -->
+      <div class="badge-card locked" id="badge-zizou-reco">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rocket body -->
+            <path d="M60 15 C50 35 45 60 48 90 L60 85 L72 90 C75 60 70 35 60 15Z" fill="#F4D03F" stroke="#D4A017" stroke-width="2.5"/>
+            <!-- Window -->
+            <circle cx="60" cy="50" r="10" fill="#FFF8DC" stroke="#D4A017" stroke-width="2"/>
+            <text x="60" y="55" font-family="Arial" font-size="12" font-weight="bold" fill="#8B6914" text-anchor="middle">10</text>
+            <!-- Fins -->
+            <path d="M48 75 L35 90 L48 85Z" fill="#E8B445" stroke="#D4A017" stroke-width="1.5"/>
+            <path d="M72 75 L85 90 L72 85Z" fill="#E8B445" stroke="#D4A017" stroke-width="1.5"/>
+            <!-- Flames -->
+            <path d="M52 90 Q55 105 60 100 Q65 105 68 90" fill="#FF6B35" opacity="0.8"/>
+            <path d="M55 90 Q58 98 60 95 Q62 98 65 90" fill="#FFD700" opacity="0.9"/>
+            <!-- Stars -->
+            <polygon points="25,20 27,26 33,26 28,30 30,36 25,32 20,36 22,30 17,26 23,26" fill="#D4A017" transform="scale(0.6) translate(5,10)"/>
+            <polygon points="95,25 97,31 103,31 98,35 100,41 95,37 90,41 92,35 87,31 93,31" fill="#D4A017" transform="scale(0.6) translate(55,5)"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_reco_zizou_name">Le Zizou de la reco</h3>
+          <p class="badge-desc" data-i18n="badge_reco_zizou_desc">Proposez 10 outils à la communauté</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-zizou-reco" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-zizou-reco">0 / 10</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 5: As'typique -->
+      <div class="badge-card locked" id="badge-atypique">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Brain outline -->
+            <path d="M60 100 C35 100 20 80 20 60 C20 35 40 15 60 15 C80 15 100 35 100 60 C100 80 85 100 60 100Z" fill="#90CAF9" stroke="#1565C0" stroke-width="3"/>
+            <!-- Brain folds -->
+            <path d="M60 25 C60 45 45 50 45 65" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M60 25 C60 45 75 50 75 65" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35 55 C50 55 55 70 60 75" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M85 55 C70 55 65 70 60 75" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"/>
+            <!-- Checkmark -->
+            <circle cx="85" cy="85" r="18" fill="#2196F3" stroke="white" stroke-width="3"/>
+            <path d="M77 85L83 91L95 79" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_atypique_name">As'typique</h3>
+          <p class="badge-desc" data-i18n="badge_atypique_desc">Recommandez un outil avec le label Atypie Friendly</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-atypique" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-atypique">0 / 1</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 6: Le Zizou d'Atypie Friendly -->
+      <div class="badge-card locked" id="badge-atypie-zizou">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shield -->
+            <path d="M60 10 L95 30 L95 65 C95 85 75 105 60 112 C45 105 25 85 25 65 L25 30Z" fill="#90CAF9" stroke="#1565C0" stroke-width="3"/>
+            <!-- Inner shield -->
+            <path d="M60 22 L85 38 L85 63 C85 78 70 95 60 100 C50 95 35 78 35 63 L35 38Z" fill="#2196F3" stroke="#1565C0" stroke-width="1.5"/>
+            <!-- Number 10 -->
+            <text x="60" y="68" font-family="Arial" font-size="28" font-weight="bold" fill="white" text-anchor="middle">10</text>
+            <!-- Stars -->
+            <polygon points="60,25 63,32 70,32 64,36 66,43 60,39 54,43 56,36 50,32 57,32" fill="#FFD700"/>
+            <!-- Sparkles -->
+            <circle cx="20" cy="20" r="3" fill="#FFD700"/>
+            <circle cx="100" cy="20" r="3" fill="#FFD700"/>
+            <circle cx="15" cy="55" r="2" fill="#FFD700"/>
+            <circle cx="105" cy="55" r="2" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_atypie_zizou_name">Le Zizou d'Atypie Friendly</h3>
+          <p class="badge-desc" data-i18n="badge_atypie_zizou_desc">Effectuez 10 recommandations sur des outils avec le label Atypie Friendly</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-atypie-zizou" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-atypie-zizou">0 / 10</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Not logged in state -->
+    <div class="badges-login-prompt" id="badgesLoginPrompt" style="display:none;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <p data-i18n="badges_login_required">Connectez-vous pour voir et débloquer vos badges</p>
+      <button class="auth-submit-btn" onclick="authOpenLogin()" style="max-width:240px" data-i18n="auth_login">Connexion</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 UniAccess</p>
+    </div>
+  </footer>
+
+  <!-- AUTH MODALS -->
+  <div id="authLoginModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authLoginModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_login_title">Connexion</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_login_subtitle">Connectez-vous à votre compte UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-field">
+        <label for="loginEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="loginEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('loginPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-error" id="loginError" style="display:none;"></div>
+      <button id="loginSubmitBtn" class="auth-submit-btn" onclick="authLogin()" data-i18n="auth_login_btn">Se connecter</button>
+      <button class="auth-forgot-btn" onclick="authForgotPassword()" data-i18n="auth_forgot">Mot de passe oublié ?</button>
+      <p class="auth-switch"><span data-i18n="auth_no_account">Vous n'avez pas de compte ?</span> <a href="#" onclick="authShowRegister(); return false;" data-i18n="auth_create_account">Créer un compte</a></p>
+    </div>
+  </div>
+
+  <div id="authRegisterModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authRegisterModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_register_title">Créer un compte</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_register_subtitle">Rejoignez UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-form-row">
+        <div class="auth-field">
+          <label for="registerFirstName" data-i18n="auth_firstname">Prénom</label>
+          <input type="text" id="registerFirstName" class="auth-input" autocomplete="given-name">
+        </div>
+        <div class="auth-field">
+          <label for="registerLastName" data-i18n="auth_lastname">Nom</label>
+          <input type="text" id="registerLastName" class="auth-input" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="registerEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="registerPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="registerPassword" class="auth-input" placeholder="8 caractères minimum" autocomplete="new-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('registerPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerBirthdate" data-i18n="auth_birthdate">Date de naissance</label>
+        <input type="date" id="registerBirthdate" class="auth-input">
+      </div>
+      <div class="auth-error" id="registerError" style="display:none;"></div>
+      <button id="registerSubmitBtn" class="auth-submit-btn" onclick="authRegister()" data-i18n="auth_register_btn">Créer mon compte</button>
+      <p class="auth-switch"><span data-i18n="auth_has_account">Vous avez déjà un compte ?</span> <a href="#" onclick="authShowLogin(); return false;" data-i18n="auth_login_link">Se connecter</a></p>
+    </div>
+  </div>
+
+  <script src="i18n.js?v=9"></script>
+  <script src="script.js?v=9"></script>
+  <script src="auth.js?v=9"></script>
+
+  <script>
+    // Badges page logic
+    (function() {
+      function _db() {
+        return (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0)
+          ? firebase.firestore() : null;
+      }
+
+      function initBadges() {
+        var db = _db();
+        if (!db) return;
+
+        firebase.auth().onAuthStateChanged(function(user) {
+          var grid = document.getElementById('badgesGrid');
+          var prompt = document.getElementById('badgesLoginPrompt');
+          if (!user) {
+            if (grid) grid.style.display = 'none';
+            if (prompt) prompt.style.display = 'flex';
+            return;
+          }
+          if (grid) grid.style.display = '';
+          if (prompt) prompt.style.display = 'none';
+
+          // Load user rating count from Firestore
+          db.collection('userRatings').doc(user.uid).get().then(function(doc) {
+            var ratingCount = 0;
+            if (doc.exists && doc.data().ratings) {
+              ratingCount = Object.keys(doc.data().ratings).length;
+            }
+            // Also load recommendation count
+            return db.collection('toolProposals').where('userId', '==', user.uid).get().then(function(snapshot) {
+              var recoCount = snapshot.size;
+              var atypieRecoCount = 0;
+              snapshot.forEach(function(doc) {
+                if (doc.data().isAtypieLabeled) atypieRecoCount++;
+              });
+              updateBadgeUI(ratingCount, recoCount, atypieRecoCount);
+            });
+          }).catch(function() {
+            updateBadgeUI(0, 0, 0);
+          });
+        });
+      }
+
+      function updateBadgeUI(ratingCount, recoCount, atypieRecoCount) {
+        // Update stats
+        var countEl = document.getElementById('badgesRatingCount');
+        if (countEl) countEl.textContent = ratingCount;
+
+        // Badge definitions
+        var badges = [
+          { id: 'premiere-note', required: 1, count: ratingCount },
+          { id: 'le-zizou', required: 10, count: ratingCount },
+          { id: 'nouveau-reco', required: 1, count: recoCount },
+          { id: 'zizou-reco', required: 10, count: recoCount },
+          { id: 'atypique', required: 1, count: atypieRecoCount },
+          { id: 'atypie-zizou', required: 10, count: atypieRecoCount }
+        ];
+
+        var unlocked = 0;
+
+        badges.forEach(function(b) {
+          var card = document.getElementById('badge-' + b.id);
+          var progressFill = document.getElementById('progress-' + b.id);
+          var progressText = document.getElementById('progress-text-' + b.id);
+          if (!card) return;
+
+          var count = Math.min(b.count, b.required);
+          var pct = Math.min((count / b.required) * 100, 100);
+          var isUnlocked = b.count >= b.required;
+
+          if (progressFill) progressFill.style.width = pct + '%';
+          if (progressText) progressText.textContent = count + ' / ' + b.required;
+
+          if (isUnlocked) {
+            card.classList.remove('locked');
+            card.classList.add('unlocked');
+            unlocked++;
+          } else {
+            card.classList.add('locked');
+            card.classList.remove('unlocked');
+          }
+        });
+
+        var unlockedEl = document.getElementById('badgesUnlocked');
+        if (unlockedEl) unlockedEl.textContent = unlocked;
+      }
+
+      // Init after Firebase is ready
+      document.addEventListener('firebaseReady', initBadges);
+      document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(initBadges, 300);
+        setTimeout(initBadges, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

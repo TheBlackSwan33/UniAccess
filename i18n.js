@@ -530,6 +530,93 @@ const translations = {
     ia_consensus_name: "Consensus",
     ia_consensus_title: "Consensus: Recherche Scientifique",
     ia_consensus_desc: "Moteur de recherche scientifique alimenté par l'IA. Trouvez des articles de recherche évalués par les pairs et obtenez des synthèses basées sur la preuve.",
+
+    // Auth
+    auth_login: "Connexion",
+    auth_logout: "Se déconnecter",
+    auth_login_title: "Connexion",
+    auth_login_subtitle: "Accédez à votre compte UniAccess",
+    auth_google: "Continuer avec Google",
+    auth_or: "ou",
+    auth_email: "Adresse email",
+    auth_password: "Mot de passe",
+    auth_login_btn: "Se connecter",
+    auth_forgot: "Mot de passe oublié ?",
+    auth_no_account: "Vous n'avez pas de compte ?",
+    auth_create_account: "Créer un compte",
+    auth_register_title: "Créer un compte",
+    auth_register_subtitle: "Rejoignez UniAccess",
+    auth_firstname: "Prénom",
+    auth_lastname: "Nom",
+    auth_birthdate: "Date de naissance",
+    auth_register_btn: "Créer mon compte",
+    auth_has_account: "Vous avez déjà un compte ?",
+    auth_login_link: "Se connecter",
+
+    // Badges
+    auth_badges: "Badges",
+    badges_title: "Mes Badges",
+    badges_subtitle: "Débloquez des récompenses en contribuant à la communauté UniAccess",
+    badges_unlocked: "Débloqués",
+    badges_total: "Total",
+    badges_ratings_given: "Notes données",
+    badges_login_required: "Connectez-vous pour voir et débloquer vos badges",
+    badge_first_name: "Première note",
+    badge_first_desc: "Effectuez votre première évaluation d'accessibilité",
+    badge_zizou_name: "Le Zizou",
+    badge_zizou_desc: "Effectuez 10 évaluations d'accessibilité sur le site",
+    badge_reco_first_name: "Nouveau recommandeur",
+    badge_reco_first_desc: "Proposez votre premier outil à la communauté",
+    badge_reco_zizou_name: "Le Zizou de la reco",
+    badge_reco_zizou_desc: "Proposez 10 outils à la communauté",
+    badge_atypique_name: "As'typique",
+    badge_atypique_desc: "Recommandez un outil avec le label Atypie Friendly",
+    badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
+    badge_atypie_zizou_desc: "Effectuez 10 recommandations sur des outils avec le label Atypie Friendly",
+
+    // Propose tool
+    propose_btn: "Proposer un outil",
+    propose_title: "Proposer un outil",
+    propose_subtitle: "Partagez un outil utile avec la communauté",
+    propose_name: "Nom de l'outil ou de l'application *",
+    propose_price: "Prix",
+    propose_free: "Gratuit",
+    propose_paid: "Abonnement",
+    propose_desc: "Description (10 lignes max)",
+    propose_access: "Accessibilité (10 lignes max)",
+    propose_submit: "Envoyer",
+    propose_success: "Merci ! Votre proposition a été envoyée.",
+    propose_error_name: "Le nom de l'outil est obligatoire.",
+    propose_atypie: "Cet outil porte le label Atypie Friendly",
+
+    // Atypie page
+    atypie_title: "Label Atypie Friendly",
+    atypie_subtitle: "Cet outil est proposé et validé par le programme Atypie-Friendly",
+    atypie_what_title: "Qu'est-ce que le Label Atypie Friendly ?",
+    atypie_what_desc: "Le label « Atypie Friendly » identifie les outils numériques recommandés et validés par le programme national Atypie-Friendly. Ces outils ont été sélectionnés pour leur capacité à répondre aux besoins des étudiants présentant un trouble du neuro-développement (TND) : autisme, trouble du déficit de l'attention avec ou sans hyperactivité (TDAH), troubles dys.",
+    atypie_program_title: "Le programme Atypie-Friendly",
+    atypie_program_desc: "Atypie-Friendly est le programme national qui œuvre à la construction d'un enseignement supérieur inclusif. Il regroupe plus de la moitié des 70 établissements universitaires de France, incluant universités et grandes écoles. Le programme s'inscrit dans la stratégie nationale pour les troubles du neuro-développement (TND).",
+    atypie_resources_title: "Des ressources pour tous",
+    atypie_students_title: "Pour les personnes concernées",
+    atypie_students_1: "Ateliers et méthodologie du travail universitaire",
+    atypie_students_2: "Hotline en ligne et webinaires d'information",
+    atypie_students_3: "Jeu sérieux et ressources documentaires",
+    atypie_staff_title: "Pour les établissements et personnels",
+    atypie_staff_1: "Large offre de formation",
+    atypie_staff_2: "Outils de suivi des étudiants",
+    atypie_staff_3: "Ressources pédagogiques et méthodologie inclusive",
+    atypie_network_title: "Un réseau national",
+    atypie_network_desc: "Ce réseau national est un écosystème structuré sur un principe de mutualisation : des experts scientifiques produisent des ressources, des équipes locales déploient le programme, et une équipe nationale coordonne le réseau et soutient la production.",
+    atypie_visit: "Visiter atypie-friendly.fr →",
+
+    // Recommendations page
+    auth_recommendations: "Recommandations",
+    recos_title: "Mes Recommandations",
+    recos_subtitle: "Les outils que vous avez proposés à la communauté",
+    recos_count_label: "Propositions envoyées",
+    recos_empty: "Vous n'avez pas encore proposé d'outil.",
+    recos_empty_hint: "Utilisez le bouton « Proposer un outil » sur les pages du site pour partager vos découvertes !",
+    recos_login_required: "Connectez-vous pour voir vos recommandations",
   },
   
   en: {
@@ -1061,6 +1148,93 @@ const translations = {
     comparison_criterion_dataSecurity: "I trust the tool with my data",
     comparison_criterion_continuedUse: "I will likely continue using it",
     comparison_criterion_recommendation: "I would recommend it to others",
+
+    // Auth
+    auth_login: "Login",
+    auth_logout: "Log out",
+    auth_login_title: "Login",
+    auth_login_subtitle: "Access your UniAccess account",
+    auth_google: "Continue with Google",
+    auth_or: "or",
+    auth_email: "Email address",
+    auth_password: "Password",
+    auth_login_btn: "Log in",
+    auth_forgot: "Forgot password?",
+    auth_no_account: "Don't have an account?",
+    auth_create_account: "Create an account",
+    auth_register_title: "Create an account",
+    auth_register_subtitle: "Join UniAccess",
+    auth_firstname: "First name",
+    auth_lastname: "Last name",
+    auth_birthdate: "Date of birth",
+    auth_register_btn: "Create my account",
+    auth_has_account: "Already have an account?",
+    auth_login_link: "Log in",
+
+    // Badges
+    auth_badges: "Badges",
+    badges_title: "My Badges",
+    badges_subtitle: "Unlock rewards by contributing to the UniAccess community",
+    badges_unlocked: "Unlocked",
+    badges_total: "Total",
+    badges_ratings_given: "Ratings given",
+    badges_login_required: "Log in to view and unlock your badges",
+    badge_first_name: "First rating",
+    badge_first_desc: "Complete your first accessibility rating",
+    badge_zizou_name: "Le Zizou",
+    badge_zizou_desc: "Complete 10 accessibility ratings on the site",
+    badge_reco_first_name: "New recommender",
+    badge_reco_first_desc: "Propose your first tool to the community",
+    badge_reco_zizou_name: "Le Zizou de la reco",
+    badge_reco_zizou_desc: "Propose 10 tools to the community",
+    badge_atypique_name: "As'typique",
+    badge_atypique_desc: "Recommend a tool with the Atypie Friendly label",
+    badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
+    badge_atypie_zizou_desc: "Make 10 recommendations on tools with the Atypie Friendly label",
+
+    // Propose tool
+    propose_btn: "Propose a tool",
+    propose_title: "Propose a tool",
+    propose_subtitle: "Share a useful tool with the community",
+    propose_name: "Tool or application name *",
+    propose_price: "Price",
+    propose_free: "Free",
+    propose_paid: "Subscription",
+    propose_desc: "Description (10 lines max)",
+    propose_access: "Accessibility (10 lines max)",
+    propose_submit: "Submit",
+    propose_success: "Thank you! Your suggestion has been sent.",
+    propose_error_name: "The tool name is required.",
+    propose_atypie: "This tool has the Atypie Friendly label",
+
+    // Atypie page
+    atypie_title: "Atypie Friendly Label",
+    atypie_subtitle: "This tool is recommended and validated by the Atypie-Friendly program",
+    atypie_what_title: "What is the Atypie Friendly Label?",
+    atypie_what_desc: "The 'Atypie Friendly' label identifies digital tools recommended and validated by the national Atypie-Friendly program. These tools have been selected for their ability to meet the needs of students with neurodevelopmental disorders (NDD): autism, attention deficit hyperactivity disorder (ADHD), and learning disabilities.",
+    atypie_program_title: "The Atypie-Friendly Program",
+    atypie_program_desc: "Atypie-Friendly is the national program working to build inclusive higher education. It brings together more than half of France's 70 university institutions, including universities and grandes écoles. The program is part of the national strategy for neurodevelopmental disorders.",
+    atypie_resources_title: "Resources for everyone",
+    atypie_students_title: "For individuals concerned",
+    atypie_students_1: "Workshops and university work methodology",
+    atypie_students_2: "Online hotline and information webinars",
+    atypie_students_3: "Serious games and documentary resources",
+    atypie_staff_title: "For institutions and staff",
+    atypie_staff_1: "Wide range of training",
+    atypie_staff_2: "Student tracking tools",
+    atypie_staff_3: "Educational resources and inclusive methodology",
+    atypie_network_title: "A national network",
+    atypie_network_desc: "This national network is an ecosystem structured on a principle of shared resources: scientific experts produce resources, local teams deploy the program, and a national team coordinates the network and supports production.",
+    atypie_visit: "Visit atypie-friendly.fr →",
+
+    // Recommendations page
+    auth_recommendations: "Recommendations",
+    recos_title: "My Recommendations",
+    recos_subtitle: "Tools you have proposed to the community",
+    recos_count_label: "Proposals sent",
+    recos_empty: "You haven't proposed any tools yet.",
+    recos_empty_hint: "Use the 'Propose a tool' button on site pages to share your discoveries!",
+    recos_login_required: "Log in to view your recommendations",
   },
   
   es: {
@@ -1589,6 +1763,356 @@ const translations = {
     comparison_criterion_dataSecurity: "Confío en la seguridad de mis datos",
     comparison_criterion_continuedUse: "Probablemente seguiré usándola",
     comparison_criterion_recommendation: "Se la recomendaría a otros",
+
+    // Auth
+    auth_login: "Iniciar sesión",
+    auth_logout: "Cerrar sesión",
+    auth_login_title: "Iniciar sesión",
+    auth_login_subtitle: "Accede a tu cuenta UniAccess",
+    auth_google: "Continuar con Google",
+    auth_or: "o",
+    auth_email: "Correo electrónico",
+    auth_password: "Contraseña",
+    auth_login_btn: "Iniciar sesión",
+    auth_forgot: "¿Olvidaste tu contraseña?",
+    auth_no_account: "¿No tienes una cuenta?",
+    auth_create_account: "Crear una cuenta",
+    auth_register_title: "Crear una cuenta",
+    auth_register_subtitle: "Únete a UniAccess",
+    auth_firstname: "Nombre",
+    auth_lastname: "Apellido",
+    auth_birthdate: "Fecha de nacimiento",
+    auth_register_btn: "Crear mi cuenta",
+    auth_has_account: "¿Ya tienes una cuenta?",
+    auth_login_link: "Iniciar sesión",
+
+    // Badges
+    auth_badges: "Insignias",
+    badges_title: "Mis Insignias",
+    badges_subtitle: "Desbloquea recompensas contribuyendo a la comunidad UniAccess",
+    badges_unlocked: "Desbloqueadas",
+    badges_total: "Total",
+    badges_ratings_given: "Notas dadas",
+    badges_login_required: "Inicia sesión para ver y desbloquear tus insignias",
+    badge_first_name: "Primera nota",
+    badge_first_desc: "Realiza tu primera evaluación de accesibilidad",
+    badge_zizou_name: "Le Zizou",
+    badge_zizou_desc: "Realiza 10 evaluaciones de accesibilidad en el sitio",
+    badge_reco_first_name: "Nuevo recomendador",
+    badge_reco_first_desc: "Propón tu primera herramienta a la comunidad",
+    badge_reco_zizou_name: "Le Zizou de la reco",
+    badge_reco_zizou_desc: "Propón 10 herramientas a la comunidad",
+    badge_atypique_name: "As'typique",
+    badge_atypique_desc: "Recomienda una herramienta con la etiqueta Atypie Friendly",
+    badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
+    badge_atypie_zizou_desc: "Realiza 10 recomendaciones sobre herramientas con la etiqueta Atypie Friendly",
+
+    // Propose tool
+    propose_btn: "Proponer una herramienta",
+    propose_title: "Proponer una herramienta",
+    propose_subtitle: "Comparte una herramienta útil con la comunidad",
+    propose_name: "Nombre de la herramienta o aplicación *",
+    propose_price: "Precio",
+    propose_free: "Gratuito",
+    propose_paid: "Suscripción",
+    propose_desc: "Descripción (10 líneas máx.)",
+    propose_access: "Accesibilidad (10 líneas máx.)",
+    propose_submit: "Enviar",
+    propose_success: "¡Gracias! Tu propuesta ha sido enviada.",
+    propose_error_name: "El nombre de la herramienta es obligatorio.",
+    propose_atypie: "Esta herramienta tiene la etiqueta Atypie Friendly",
+
+    // Atypie page
+    atypie_title: "Etiqueta Atypie Friendly",
+    atypie_subtitle: "Esta herramienta es recomendada y validada por el programa Atypie-Friendly",
+    atypie_what_title: "¿Qué es la Etiqueta Atypie Friendly?",
+    atypie_what_desc: "La etiqueta 'Atypie Friendly' identifica las herramientas digitales recomendadas y validadas por el programa nacional Atypie-Friendly. Estas herramientas han sido seleccionadas por su capacidad para responder a las necesidades de los estudiantes con trastornos del neurodesarrollo (TND): autismo, trastorno por déficit de atención con o sin hiperactividad (TDAH), trastornos del aprendizaje.",
+    atypie_program_title: "El programa Atypie-Friendly",
+    atypie_program_desc: "Atypie-Friendly es el programa nacional que trabaja para construir una educación superior inclusiva. Agrupa más de la mitad de los 70 establecimientos universitarios de Francia. El programa se inscribe en la estrategia nacional para los trastornos del neurodesarrollo.",
+    atypie_resources_title: "Recursos para todos",
+    atypie_students_title: "Para las personas afectadas",
+    atypie_students_1: "Talleres y metodología del trabajo universitario",
+    atypie_students_2: "Línea de ayuda en línea y webinarios informativos",
+    atypie_students_3: "Juegos serios y recursos documentales",
+    atypie_staff_title: "Para establecimientos y personal",
+    atypie_staff_1: "Amplia oferta de formación",
+    atypie_staff_2: "Herramientas de seguimiento de estudiantes",
+    atypie_staff_3: "Recursos pedagógicos y metodología inclusiva",
+    atypie_network_title: "Una red nacional",
+    atypie_network_desc: "Esta red nacional es un ecosistema estructurado sobre un principio de mutualización: expertos científicos producen recursos, equipos locales despliegan el programa y un equipo nacional coordina la red y apoya la producción.",
+    atypie_visit: "Visitar atypie-friendly.fr →",
+
+    // Recommendations page
+    auth_recommendations: "Recomendaciones",
+    recos_title: "Mis Recomendaciones",
+    recos_subtitle: "Las herramientas que has propuesto a la comunidad",
+    recos_count_label: "Propuestas enviadas",
+    recos_empty: "Aún no has propuesto ninguna herramienta.",
+    recos_empty_hint: "¡Usa el botón 'Proponer una herramienta' en las páginas del sitio para compartir tus descubrimientos!",
+    recos_login_required: "Inicia sesión para ver tus recomendaciones",
+  },
+
+  // ════════════════════════════════════════════════
+  // FALC - Facile À Lire et à Comprendre
+  // Textes simplifiés selon les normes FALC :
+  //   - Phrases courtes (1 idée par phrase)
+  //   - Mots simples et courants
+  //   - Voix active
+  //   - Pas de jargon ni d'abréviations non expliquées
+  //   - Exemples concrets
+  // ════════════════════════════════════════════════
+  falc: {
+    // Accueil
+    home_title: "Bienvenue sur UniAccess",
+    home_description: "Une université pour tout le monde",
+    home_text: "UniAccess vous aide à rendre vos cours accessibles à tous les étudiants. Vous trouverez des conseils et des outils. Ces outils aident surtout les étudiants qui apprennent différemment.",
+
+    // CIF
+    cif_title: "Le modèle CIF",
+    cif_subtitle: "On regarde comment la personne fonctionne, pas son diagnostic",
+    cif_intro: "La CIF est un outil. Cet outil aide à comprendre les besoins d'une personne. On ne regarde pas seulement le diagnostic médical. On regarde aussi ce que la personne peut faire, ce qui l'aide, et ce qui la gêne dans son environnement.",
+    cif_example_title: "Exemple : un étudiant autiste à l'université",
+    cif_example_desc: "Voici comment la CIF aide un étudiant autiste à mieux réussir.",
+    cif_select_profile: "Choisissez un profil pour voir comment le modèle change :",
+
+    // CUA / UDL
+    udl_title: "La Conception Universelle pour l'Apprentissage (CUA)",
+    udl_subtitle: "On rend les cours accessibles dès le départ",
+    udl_intro: "La CUA est une façon de faire les cours. On pense à tous les étudiants dès le début. On propose plusieurs façons d'apprendre. Par exemple : du texte, des vidéos, et des images. Comme ça, chaque personne peut apprendre à sa façon.",
+    udl_explanation: "Avec la CUA, on ne fait pas un cours pour « l'étudiant moyen ». On propose plusieurs options dès le départ. Par exemple : le cours en texte ET en vidéo ET en audio. Les étudiants peuvent répondre à l'écrit, à l'oral, ou avec des dessins. C'est bon pour tout le monde.",
+    udl_repr_key: "On montre l'information de plusieurs façons",
+    udl_engage_key: "On motive les étudiants de plusieurs façons",
+    udl_expr_key: "Les étudiants montrent ce qu'ils savent de plusieurs façons",
+    udl_result: "Résultat : tout le monde peut apprendre et participer",
+
+    // Pédagogie
+    pedagogy_desc: "Des conseils pour rendre vos cours accessibles à tous",
+    pedagogy_ppt_desc: "Comment faire des PowerPoint faciles à lire",
+    pedagogy_rules_desc: "Comment créer des règles claires pour tout le monde",
+    pedagogy_content_desc: "Comment organiser votre cours pour qu'il soit facile à suivre",
+    pedagogy_moodle_desc: "Comment bien utiliser Moodle pour aider tous les étudiants",
+
+    // PPT
+    ppt_pagenum_text: "Mettez un numéro sur chaque page. Cela aide les étudiants à savoir où ils en sont.",
+    ppt_breadcrumb_text: "Mettez un chemin en haut de chaque page. Par exemple : « Partie 3 > Sous-partie 2 ». Cela aide à se repérer.",
+    ppt_image_text: "Mettez une seule image par page. Trop d'images rendent la lecture difficile. Décrivez chaque image avec du texte.",
+
+    // Règles
+    rules_leave_text: "Laissez les étudiants sortir de cours sans demander la permission. Cela aide les personnes qui ont besoin de bouger ou de se calmer.",
+    rules_headphones_text: "Permettez aux étudiants de porter un casque anti-bruit. Le bruit gêne beaucoup certaines personnes pour se concentrer.",
+    rules_vouvoiement_text: "Dites au début du cours si on dit « tu » ou « vous ». C'est plus clair pour tout le monde.",
+
+    // Gamification
+    gamification_definition: "La gamification, c'est utiliser des idées de jeux vidéo dans les cours. Par exemple : gagner des points, monter de niveau, ou recevoir des récompenses. Cela rend l'apprentissage plus amusant.",
+    gamification_benefits: "Pour les étudiants qui apprennent différemment, la gamification est très utile. Elle donne des retours clairs et rapides. Elle montre les progrès. Elle rend les exercices plus motivants.",
+    gamification_points_text: "Les points récompensent chaque action. Vous voyez tout de suite vos progrès avec un nombre.",
+    gamification_badges_text: "Les badges sont des images que vous gagnez quand vous réussissez quelque chose. Ils montrent vos succès.",
+    gamification_leaderboard_text: "Le classement montre qui a le plus de points. Attention : cela peut stresser certaines personnes.",
+    gamification_levels_text: "Les niveaux montrent votre progression. Chaque nouveau niveau est une victoire.",
+    gamification_quests_text: "Les quêtes sont des missions à accomplir. Elles découpent le travail en petites étapes claires.",
+    gamification_progress_text: "Une barre de progression montre où vous en êtes. Vous voyez ce qui reste à faire.",
+    gamification_narrative_text: "Une histoire rend les activités plus intéressantes. Vous ne faites pas juste un exercice, vous vivez une aventure.",
+    gamification_rewards_text: "Les récompenses célèbrent vos réussites. Par exemple : du contenu bonus ou des avantages spéciaux.",
+    gamification_feedback_text: "Le retour immédiat vous dit tout de suite si c'est bon ou pas. C'est important pour bien apprendre.",
+    gamification_collections_text: "Les collections sont des objets à rassembler. Le plaisir de tout compléter donne envie de continuer.",
+    gamification_avatars_text: "Un avatar est un personnage que vous créez. Il vous représente dans le jeu.",
+    gamification_boosts_text: "Les boosts sont des bonus temporaires. Ils vous aident à gagner plus de points pendant un court moment.",
+    gamification_challenges_text: "Les défis sont des objectifs à atteindre. Vous pouvez choisir un défi facile ou difficile.",
+    gamification_streaks_text: "Les séries comptent combien de jours de suite vous participez. Cela crée une bonne habitude.",
+    gamification_trophies_text: "Les trophées récompensent les grands succès. Ils sont plus importants que les badges.",
+    gamification_unlockables_text: "Le contenu déverrouillable apparaît quand vous progressez. Cela donne envie de continuer.",
+
+    // Quiz applications
+    quiz_apps_desc: "Des applications pour faire des quiz amusants",
+    quiz_elements_desc: "Ce qui rend les quiz amusants et motivants",
+    quiz_kahoot_text: "Kahoot fait des quiz en direct. Les étudiants répondent sur leur téléphone. Les réponses s'affichent à l'écran.",
+    quiz_quizlet_live_text: "Quizlet Live fait travailler les étudiants en équipe. Ils répondent ensemble à des questions.",
+    quiz_gimkit_text: "Gimkit est un quiz où vous gagnez de l'argent virtuel quand vous répondez bien.",
+    quiz_blooket_text: "Blooket mélange quiz et jeu de combat. Les bonnes réponses vous font gagner contre les autres joueurs.",
+    quiz_quizizz_text: "Quizizz permet de faire des quiz à son rythme. Vous pouvez le faire chez vous.",
+    quiz_sporcle_text: "Sporcle est un quiz de connaissances. Vous devez répondre vite avec un minuteur.",
+    quiz_duolingo_text: "Duolingo est une application pour apprendre les langues avec des mini-quiz. Vous gagnez des points chaque jour.",
+    quiz_classcraft_text: "Classcraft transforme la classe en jeu d'aventure. Vous progressez comme un héros.",
+
+    // Quiz elements
+    quiz_immediate_feedback_text: "Vous savez tout de suite si votre réponse est bonne ou mauvaise.",
+    quiz_time_pressure_text: "Un minuteur vous pousse à répondre vite. Cela aide à se concentrer.",
+    quiz_leaderboards_quiz_text: "Le classement montre les meilleurs scores. Attention aux personnes anxieuses.",
+    quiz_progress_bars_text: "La barre de progression montre combien de questions il reste.",
+    quiz_animations_text: "Les animations célèbrent vos bonnes réponses. C'est amusant et motivant.",
+    quiz_power_ups_text: "Les power-ups sont des bonus. Par exemple : plus de temps ou un indice.",
+    quiz_streaks_quiz_text: "Chaque bonne réponse de suite prolonge votre série. Cela récompense la régularité.",
+    quiz_sound_effects_text: "Des sons jouent quand vous répondez. C'est utile pour les personnes malvoyantes.",
+    quiz_achievements_text: "Les réalisations sont des badges spéciaux. Par exemple : « 100% de bonnes réponses ».",
+
+    // Applications numériques
+    app_learning_desc: "Des applications pour vous aider dans vos études : prendre des notes, faire vos devoirs, et réviser.",
+    app_communication_desc: "Des applications pour communiquer avec les autres étudiants et travailler ensemble.",
+    app_executive_desc: "Des applications pour gérer votre temps, rester concentré, et organiser votre travail.",
+
+    app_myhomework_desc: "myHomework vous aide à noter vos devoirs et vos dates limites. Vous recevez des rappels.",
+    app_penultimate_desc: "Penultimate permet d'écrire à la main sur iPad. C'est comme un cahier numérique.",
+    app_evernote_desc: "Evernote garde toutes vos notes au même endroit. Vous pouvez chercher et retrouver facilement.",
+    app_onenote_desc: "OneNote est un cahier numérique de Microsoft. Vous pouvez travailler dessus avec d'autres personnes.",
+    app_anki_desc: "Anki fait des cartes de révision. L'application vous montre les cartes que vous devez revoir.",
+    app_quizlet_desc: "Quizlet permet de créer des cartes de révision et des quiz. Vous pouvez utiliser celles des autres.",
+    app_notion_desc: "Notion organise tout : notes, calendrier, projets. Tout est au même endroit.",
+    app_zotero_desc: "Zotero garde vos sources et références. Il fait les bibliographies automatiquement.",
+    app_mendeley_desc: "Mendeley aide à gérer vos articles de recherche. Vous pouvez aussi trouver de nouvelles publications.",
+    app_feynman_desc: "Feynman vous aide à apprendre en expliquant les choses avec vos propres mots.",
+
+    app_sitwithus_desc: "Sit with Us aide à trouver quelqu'un avec qui manger à la cafétéria.",
+    app_circleof6_desc: "Circle of 6 vous connecte avec 6 amis de confiance. Vous pouvez leur demander de l'aide rapidement.",
+    app_slack_desc: "Slack permet de discuter en groupe pour les projets. Vous pouvez créer des discussions par sujet.",
+    app_discord_desc: "Discord permet de discuter par texte, voix et vidéo. C'est gratuit et facile à utiliser.",
+    app_teams_desc: "Teams est l'outil Microsoft pour les réunions vidéo et les discussions de groupe.",
+    app_zoom_desc: "Zoom permet de faire des cours et des réunions en vidéo.",
+    app_googlemeet_desc: "Google Meet est un outil de visioconférence. Il est lié à Google Classroom.",
+    app_canva_desc: "Canva aide à créer des présentations et des affiches facilement. Pas besoin d'être un designer.",
+    app_padlet_desc: "Padlet est un tableau où tout le monde peut partager ses idées. C'est bon pour le travail en groupe.",
+    app_miro_desc: "Miro est un grand tableau blanc en ligne. Vous pouvez y dessiner et organiser vos idées ensemble.",
+
+    app_habitica_desc: "Habitica transforme vos tâches en jeu. Vous gagnez des points quand vous faites vos devoirs.",
+    app_befocused_desc: "Be Focused utilise un minuteur. Vous travaillez 25 minutes, puis vous faites une pause.",
+    app_forest_desc: "Forest plante un arbre virtuel quand vous vous concentrez. Si vous quittez, l'arbre meurt.",
+    app_rescuetime_desc: "RescueTime mesure le temps que vous passez sur chaque application. Vous voyez ce qui prend du temps.",
+    app_todoist_desc: "Todoist aide à faire des listes de tâches. Vous pouvez noter les dates limites et les priorités.",
+    app_toggl_desc: "Toggl mesure le temps passé sur chaque tâche. Cela aide à mieux gérer son temps.",
+    app_brainfocus_desc: "Brain Focus est un minuteur avec des sons de fond. Il vous aide à rester concentré.",
+    app_mystudylife_desc: "My Study Life organise vos cours, devoirs et examens dans un calendrier.",
+    app_clockify_desc: "Clockify est un minuteur gratuit. Il crée des rapports sur votre temps de travail.",
+    app_coldturkey_desc: "Cold Turkey bloque les sites et applications qui vous distraient pendant l'étude.",
+
+    // IA
+    ia_desc: "Comment utiliser l'intelligence artificielle pour aider tous les étudiants",
+    ia_practices_title: "Comment bien utiliser l'IA pour enseigner et apprendre",
+    ia_practices_desc: "Des conseils pour utiliser l'IA dans vos cours",
+    ia_tools_title: "10 outils d'IA pour réussir vos études",
+    ia_tools_desc: "Des outils d'IA pour vous aider à écrire, comprendre, et travailler mieux",
+
+    ia_practice_content_desc: "L'IA peut créer du contenu de cours pour vous. Par exemple : des exercices, des exemples, des explications.",
+    ia_practice_feedback_desc: "L'IA peut lire les travaux des étudiants et donner un retour personnel à chacun.",
+    ia_practice_adaptive_desc: "L'IA adapte le cours à chaque étudiant. Chacun avance à son rythme.",
+    ia_practice_quiz_desc: "L'IA peut créer des questions de quiz à partir de votre cours.",
+    ia_practice_accessibility_desc: "L'IA peut rendre les cours plus accessibles. Par exemple : faire des résumés simples ou décrire les images.",
+    ia_practice_differentiation_desc: "L'IA peut faire plusieurs versions d'un même cours. Chaque version est adaptée à un niveau différent.",
+    ia_practice_summarization_desc: "L'IA peut résumer vos cours longs en textes courts pour réviser.",
+    ia_practice_examples_desc: "L'IA peut inventer des exemples concrets pour expliquer vos idées.",
+    ia_practice_study_planning_desc: "L'IA peut créer un planning de révision adapté à chaque étudiant.",
+    ia_practice_detection_desc: "L'IA peut repérer les étudiants qui ont des difficultés pour les aider plus tôt.",
+
+    ia_chatgpt_desc: "ChatGPT est un assistant qui répond à vos questions. Il peut vous aider à écrire, expliquer et trouver des idées.",
+    ia_claude_desc: "Claude est un assistant qui peut lire des textes longs. Il est bon pour les recherches complexes.",
+    ia_perplexity_desc: "Perplexity cherche des informations sur internet. Il donne les sources de ses réponses.",
+    ia_grammarly_desc: "Grammarly corrige vos fautes d'orthographe et de grammaire. Il rend vos textes plus clairs.",
+    ia_quillbot_desc: "Quillbot reformule vos phrases. Il aide à dire les choses autrement.",
+    ia_copilot_desc: "Copilot est l'assistant de Microsoft. Il vous aide dans Word, PowerPoint et Excel.",
+    ia_gamma_desc: "Gamma crée des présentations à partir de vos notes. C'est rapide et facile.",
+    ia_midjourney_desc: "Midjourney crée des images à partir de vos descriptions. C'est utile pour les présentations.",
+    ia_tutoring_desc: "Ce tuteur IA vous explique les cours et vérifie si vous avez compris.",
+    ia_consensus_desc: "Consensus cherche des articles scientifiques. Il résume ce que la recherche dit sur un sujet.",
+
+    // Engagement
+    engage_desc: "Des idées pour motiver vos étudiants",
+    engagement_gamification_desc: "Comment utiliser les jeux pour motiver les étudiants",
+    engagement_quiz_desc: "Comment faire des quiz utiles pour apprendre",
+
+    // Comparaison
+    comparison_title: "Comparer deux applications",
+    comparison_select_apps: "Choisissez deux applications à comparer",
+
+    // Accessibilité
+    falc: "FALC (texte facile à lire)",
+
+    // Sources
+    sources_button: "📚 Sources",
+
+    // Auth
+    auth_login: "Connexion",
+    auth_logout: "Quitter",
+    auth_login_title: "Connexion",
+    auth_login_subtitle: "Allez sur votre compte",
+    auth_google: "Aller avec Google",
+    auth_or: "ou",
+    auth_email: "Email",
+    auth_password: "Mot de passe",
+    auth_login_btn: "Se connecter",
+    auth_forgot: "Mot de passe oublié ?",
+    auth_no_account: "Pas de compte ?",
+    auth_create_account: "Créer un compte",
+    auth_register_title: "Créer un compte",
+    auth_register_subtitle: "Rejoignez UniAccess",
+    auth_firstname: "Prénom",
+    auth_lastname: "Nom",
+    auth_birthdate: "Date de naissance",
+    auth_register_btn: "Créer mon compte",
+    auth_has_account: "Vous avez un compte ?",
+    auth_login_link: "Se connecter",
+
+    // Badges
+    auth_badges: "Badges",
+    badges_title: "Mes Badges",
+    badges_subtitle: "Gagnez des récompenses en notant les outils",
+    badges_unlocked: "Gagnés",
+    badges_total: "Total",
+    badges_ratings_given: "Notes données",
+    badges_login_required: "Connectez-vous pour voir vos badges",
+    badge_first_name: "Première note",
+    badge_first_desc: "Donnez une note à un outil",
+    badge_zizou_name: "Le Zizou",
+    badge_zizou_desc: "Donnez une note à 10 outils",
+    badge_reco_first_name: "Nouveau recommandeur",
+    badge_reco_first_desc: "Proposez un outil",
+    badge_reco_zizou_name: "Le Zizou de la reco",
+    badge_reco_zizou_desc: "Proposez 10 outils",
+    badge_atypique_name: "As'typique",
+    badge_atypique_desc: "Proposez un outil avec le label Atypie Friendly",
+    badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
+    badge_atypie_zizou_desc: "Proposez 10 outils Atypie Friendly",
+
+    // Propose tool
+    propose_btn: "Proposer un outil",
+    propose_title: "Proposer un outil",
+    propose_subtitle: "Partagez un outil avec les autres",
+    propose_name: "Nom de l'outil *",
+    propose_price: "Prix",
+    propose_free: "Gratuit",
+    propose_paid: "Payant",
+    propose_desc: "Description (10 lignes max)",
+    propose_access: "Accessibilité (10 lignes max)",
+    propose_submit: "Envoyer",
+    propose_success: "Merci ! C'est envoyé.",
+    propose_error_name: "Le nom est obligatoire.",
+    propose_atypie: "Cet outil a le label Atypie Friendly",
+
+    // Atypie page
+    atypie_title: "Label Atypie Friendly",
+    atypie_subtitle: "Cet outil est validé par le programme Atypie-Friendly",
+    atypie_what_title: "C'est quoi le Label Atypie Friendly ?",
+    atypie_what_desc: "Le label Atypie Friendly montre que cet outil est bon pour les étudiants qui ont des difficultés. Par exemple : l'autisme, le TDAH, ou les troubles dys.",
+    atypie_program_title: "Le programme Atypie-Friendly",
+    atypie_program_desc: "Atypie-Friendly aide les universités à accueillir tous les étudiants. Plus de 70 universités en France participent.",
+    atypie_resources_title: "Des aides pour tous",
+    atypie_students_title: "Pour les étudiants",
+    atypie_students_1: "Des ateliers pour apprendre",
+    atypie_students_2: "De l'aide en ligne",
+    atypie_students_3: "Des jeux et des documents",
+    atypie_staff_title: "Pour les établissements",
+    atypie_staff_1: "Des formations",
+    atypie_staff_2: "Des outils de suivi",
+    atypie_staff_3: "Des ressources pour enseigner",
+    atypie_network_title: "Un grand réseau",
+    atypie_network_desc: "Des experts créent des ressources. Des équipes les utilisent dans les universités. Une équipe nationale coordonne tout.",
+    atypie_visit: "Aller sur atypie-friendly.fr →",
+
+    // Recommendations page
+    auth_recommendations: "Recommandations",
+    recos_title: "Mes Recommandations",
+    recos_subtitle: "Les outils que vous avez proposés",
+    recos_count_label: "Propositions envoyées",
+    recos_empty: "Vous n'avez pas encore proposé d'outil.",
+    recos_empty_hint: "Cliquez sur Proposer un outil sur les pages du site.",
+    recos_login_required: "Connectez-vous pour voir vos recommandations",
   },
 };
 
@@ -1598,22 +2122,36 @@ function changeLanguage(lang) {
   currentLanguage = lang;
   localStorage.setItem("language", lang);
   
+  const isFALC = document.body.classList.contains("falc-mode");
+  
   // Update all elements with data-i18n attribute
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.getAttribute("data-i18n");
-    if (translations[lang] && translations[lang][key]) {
+    
+    // Try FALC version first if active, then fall back to current language
+    let text = null;
+    if (isFALC && translations.falc && translations.falc[key]) {
+      text = translations.falc[key];
+    } else if (translations[lang] && translations[lang][key]) {
+      text = translations[lang][key];
+    }
+    
+    if (text) {
       if (element.tagName === "SELECT") {
-        // For select options
         element.querySelectorAll("option").forEach(option => {
           const optKey = option.getAttribute("data-i18n");
-          if (optKey && translations[lang][optKey]) {
-            option.textContent = translations[lang][optKey];
+          let optText = null;
+          if (isFALC && translations.falc && translations.falc[optKey]) {
+            optText = translations.falc[optKey];
+          } else if (translations[lang] && translations[lang][optKey]) {
+            optText = translations[lang][optKey];
           }
+          if (optText) option.textContent = optText;
         });
       } else if (element.tagName === "OPTION") {
-        element.textContent = translations[lang][key];
+        element.textContent = text;
       } else {
-        element.textContent = translations[lang][key];
+        element.textContent = text;
       }
     }
   });

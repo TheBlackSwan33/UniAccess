@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UniAccess - Intelligence artificielle</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <!-- IMMEDIATE ACCESSIBILITY RESTORATION - Prevents layout jumps -->
@@ -85,6 +89,32 @@
           </div>
         </div>
         
+        <!-- AUTH BUTTON -->
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="auth_login">Connexion</span>
+        </button>
+        <div id="authUserMenu" class="auth-user-menu" style="display:none">
+          <button class="auth-user-btn" onclick="authToggleUserMenu(event)">
+            <span class="auth-user-avatar"></span>
+            <span class="auth-user-name"></span>
+          </button>
+          <div id="authUserDropdown" class="auth-user-dropdown">
+            <a href="badges.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span data-i18n="auth_badges">Badges</span>
+            </a>
+            <a href="recommandations.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <button onclick="authLogout()" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span data-i18n="auth_logout">Déconnexion</span>
+            </button>
+          </div>
+        </div>
+
         <!-- HAMBURGER MENU BUTTON -->
         <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
           <span class="hamburger-line"></span>
@@ -415,10 +445,83 @@
     </div>
   </footer>
 
-  <script src="i18n.js"></script>
-  <script src="accessibility-rating.js"></script>
-  <script src="ia-data.js"></script>
-  <script src="script.js"></script>
-  <script src="mobile-carousel.js"></script>
+  <script src="i18n.js?v=9"></script>
+  <script src="accessibility-rating.js?v=9"></script>
+  <script src="ia-data.js?v=9"></script>
+  <script src="script.js?v=9"></script>
+  <script src="mobile-carousel.js?v=9"></script>
+  <script src="section-export.js?v=9"></script>
+
+  <!-- AUTH MODALS -->
+  <div id="authLoginModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authLoginModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_login_title">Connexion</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_login_subtitle">Connectez-vous à votre compte UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-field">
+        <label for="loginEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="loginEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('loginPassword', this)">👁</button>
+        </div>
+      </div>
+      <p id="loginError" class="auth-error" style="display:none"></p>
+      <button id="loginSubmitBtn" class="auth-submit-btn" onclick="authLogin()" data-i18n="auth_login_btn">Se connecter</button>
+      <button class="auth-forgot-btn" onclick="authForgotPassword()" data-i18n="auth_forgot">Mot de passe oublié ?</button>
+      <p class="auth-switch"><span data-i18n="auth_no_account">Vous n'avez pas de compte ?</span> <a href="#" onclick="authShowRegister(); return false" data-i18n="auth_create_account">Créer un compte</a></p>
+    </div>
+  </div>
+
+  <div id="authRegisterModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authRegisterModal')">&times;</button>
+      <h2 class="auth-modal-title" data-i18n="auth_register_title">Créer un compte</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_register_subtitle">Rejoignez UniAccess gratuitement</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.9 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.3 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.7 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.7l-6.2-5.2C29.2 35.9 26.7 36 24 36c-5.3 0-9.9-2.9-11.3-8H6.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.7 39.3 44 34 44 24c0-1.3-.2-2.7-.4-3.9z"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-form-row">
+        <div class="auth-field">
+          <label for="registerFirstName" data-i18n="auth_firstname">Prénom</label>
+          <input type="text" id="registerFirstName" class="auth-input" placeholder="Prénom" autocomplete="given-name">
+        </div>
+        <div class="auth-field">
+          <label for="registerLastName" data-i18n="auth_lastname">Nom</label>
+          <input type="text" id="registerLastName" class="auth-input" placeholder="Nom" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerEmail" data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="registerEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label for="registerPassword" data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="registerPassword" class="auth-input" placeholder="Minimum 8 caractères" autocomplete="new-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('registerPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="registerBirthdate" data-i18n="auth_birthdate">Date de naissance</label>
+        <input type="date" id="registerBirthdate" class="auth-input" autocomplete="bday">
+      </div>
+      <p id="registerError" class="auth-error" style="display:none"></p>
+      <button id="registerSubmitBtn" class="auth-submit-btn" onclick="authRegister()" data-i18n="auth_register_btn">Créer mon compte</button>
+      <p class="auth-switch"><span data-i18n="auth_has_account">Vous avez déjà un compte ?</span> <a href="#" onclick="authShowLogin(); return false" data-i18n="auth_login_link">Se connecter</a></p>
+    </div>
+  </div>
+
+  <script src="auth.js?v=9"></script>
 </body>
 </html>

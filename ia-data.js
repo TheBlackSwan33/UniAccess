@@ -151,25 +151,32 @@ function displayIAToolContent(toolId, contentDiv) {
     scoreBadgeHTML = createScoreBadge(toolId);
   }
   
+  // Generate Atypie Friendly label if applicable
+  let atypieLabelHTML = '';
+  if (toolData.atypieLabel) {
+    atypieLabelHTML = '<a href="atypie-friendly.html" class="atypie-label" title="Atypie Friendly"><img src="atypie-logo.png" alt="Atypie Friendly" width="34" height="34"></a>';
+  }
+
   const html = `
     <div class="advice-item active">
       <div class="advice-illustration">
+        ${atypieLabelHTML}
         ${toolData.icon}
       </div>
       <div class="advice-text">
-        <div class="app-title-header">
-          <h3 data-i18n="${titleKey}"></h3>
-          ${scoreBadgeHTML}
-        </div>
+        <h3 data-i18n="${titleKey}"></h3>
         <p data-i18n="${descKey}"></p>
-        <div class="app-footer">
-          <div class="app-meta">
-            <span class="app-price">💳 ${price}</span>
-          </div>
-          <a href="${website}" target="_blank" class="app-cta-btn" rel="noopener noreferrer">
-            Découvrir &rarr;
-          </a>
+      </div>
+      <div class="app-actions">
+        ${scoreBadgeHTML}
+      </div>
+      <div class="app-footer">
+        <div class="app-meta">
+          <span class="app-price">💳 ${price}</span>
         </div>
+        <a href="${website}" target="_blank" class="app-cta-btn" rel="noopener noreferrer">
+          Découvrir &rarr;
+        </a>
       </div>
     </div>
   `;
@@ -202,11 +209,11 @@ function displayPracticeContent(practiceId, contentDiv) {
         ${practice.icon}
       </div>
       <div class="advice-text">
-        <div class="app-title-header">
-          <h3 data-i18n="${titleKey}"></h3>
-          ${scoreBadgeHTML}
-        </div>
+        <h3 data-i18n="${titleKey}"></h3>
         <p data-i18n="${descKey}"></p>
+      </div>
+      <div class="app-actions">
+        ${scoreBadgeHTML}
       </div>
     </div>
   `;
