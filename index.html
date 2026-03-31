@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UniAccess - Accueil</title>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎓</text></svg>">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -76,21 +77,21 @@
         <div class="language-selector">
           <div class="custom-select" id="languageSelect">
             <button class="select-toggle" onclick="toggleLanguageDropdown()">
-              <span class="select-label" id="languageLabel">Français</span>
+              <span class="select-label" id="languageLabel">Fr</span>
               <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
             <div class="select-dropdown" id="languageDropdown">
-              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
-              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
-              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+              <button class="select-option active" onclick="selectLanguage('fr', 'Fr')">Fr</button>
+              <button class="select-option" onclick="selectLanguage('en', 'En')">En</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Es')">Es</button>
             </div>
           </div>
         </div>
         
         <!-- AUTH BUTTON -->
-        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion" style="display:none">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-i18n="auth_login">Connexion</span>
         </button>
@@ -107,6 +108,10 @@
             <a href="recommandations.html" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <a href="favoris.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span data-i18n="auth_favorites">Favoris</span>
             </a>
             <button onclick="authLogout()" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -248,6 +253,53 @@
   <div class="main-layout">
     <!-- MAIN CONTENT -->
     <main class="main-content">
+      <!-- HERO CAROUSEL -->
+      <section class="hero-carousel" id="heroCarousel">
+        <div class="hero-track" id="carouselTrack">
+          <div class="hero-slide" data-index="0">
+            <img src="Images/Universite%20inclusive%20.png" alt="Université inclusive" loading="eager">
+          </div>
+          <div class="hero-slide" data-index="1">
+            <img src="Images/EnseignantReflexion.png" alt="Enseignant en réflexion" loading="eager">
+          </div>
+          <div class="hero-slide" data-index="2">
+            <img src="Images/univbdx.jpg" alt="Université de Bordeaux" loading="eager">
+          </div>
+        </div>
+        <button class="hero-arrow hero-prev" id="carouselPrev" aria-label="Image précédente">‹</button>
+        <button class="hero-arrow hero-next" id="carouselNext" aria-label="Image suivante">›</button>
+        <div class="hero-dots" id="carouselDots">
+          <button class="hero-dot active" data-slide="0" aria-label="Image 1"></button>
+          <button class="hero-dot" data-slide="1" aria-label="Image 2"></button>
+          <button class="hero-dot" data-slide="2" aria-label="Image 3"></button>
+        </div>
+      </section>
+
+      <!-- QUIZ DU JOUR -->
+      <section class="content-section quiz-section" id="quizDuJour">
+        <div class="quiz-header">
+          <div class="quiz-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" fill="var(--accent)" opacity="0.1"/>
+              <text x="24" y="32" text-anchor="middle" font-size="28" fill="var(--accent)">?</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="section-title" data-i18n="quiz_title">Le Quiz du Jour</h1>
+            <p class="section-description" data-i18n="quiz_subtitle">Testez vos connaissances sur l'inclusion universitaire</p>
+          </div>
+        </div>
+
+        <div id="quizContainer">
+          <div id="quizPlay" class="quiz-card">
+            <p class="quiz-question" id="quizQuestion"></p>
+            <div class="quiz-choices" id="quizChoices"></div>
+            <div id="quizFeedback" class="quiz-feedback" style="display:none"></div>
+            <div id="quizComeback" class="quiz-comeback" style="display:none"><span>🕐</span> Revenez demain pour une nouvelle question !</div>
+          </div>
+        </div>
+      </section>
+
       <section class="content-section">
         <h1 class="section-title" data-i18n="home_title">Bienvenue sur UniAccess</h1>
         <p class="section-description" data-i18n="home_description">Construire une université inclusive pour tous</p>
@@ -511,5 +563,379 @@
   </div>
 
   <script src="auth.js?v=9"></script>
+  <script src="favorites.js?v=1"></script>
+  <script>
+  // ─── Hero Carousel ───
+  (function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    if (!slides.length) return;
+
+    const total = slides.length;
+    let current = 0;
+    let autoplayTimer = null;
+    let isTransitioning = false;
+
+    function updateSlides() {
+      slides.forEach(function(slide) {
+        slide.classList.remove('active', 'prev', 'next');
+      });
+      dots.forEach(function(dot) { dot.classList.remove('active'); });
+
+      var prevIndex = (current - 1 + total) % total;
+      var nextIndex = (current + 1) % total;
+
+      slides[current].classList.add('active');
+      slides[prevIndex].classList.add('prev');
+      slides[nextIndex].classList.add('next');
+
+      dots[current].classList.add('active');
+    }
+
+    function goTo(index) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      current = ((index % total) + total) % total;
+      updateSlides();
+      resetAutoplay();
+      setTimeout(function() { isTransitioning = false; }, 600);
+    }
+
+    function goNext() { goTo(current + 1); }
+    function goPrev() { goTo(current - 1); }
+
+    function startAutoplay() {
+      autoplayTimer = setInterval(goNext, 5000);
+    }
+    function resetAutoplay() {
+      clearInterval(autoplayTimer);
+      startAutoplay();
+    }
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        goTo(parseInt(this.dataset.slide));
+      });
+    });
+
+    // Click on side slides to navigate
+    slides.forEach(function(slide) {
+      slide.addEventListener('click', function() {
+        if (this.classList.contains('prev')) goPrev();
+        else if (this.classList.contains('next')) goNext();
+      });
+    });
+
+    // Swipe support
+    var touchStartX = 0;
+    var trackEl = document.getElementById('carouselTrack');
+    trackEl.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    trackEl.addEventListener('touchend', function(e) {
+      var diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        diff > 0 ? goPrev() : goNext();
+      }
+    }, { passive: true });
+
+    // Pause on hover
+    var carousel = document.getElementById('heroCarousel');
+    carousel.addEventListener('mouseenter', function() { clearInterval(autoplayTimer); });
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    updateSlides();
+    startAutoplay();
+  })();
+  </script>
+
+  <script>
+  // ─── Quiz du Jour ───
+  (function() {
+    var quizQuestions = [
+      // Pédagogie — PowerPoint
+      { q: "Quelle taille de police minimum est recommandée pour les diapositives PowerPoint accessibles ?",
+        choices: ["12 points", "14 points", "18 points", "24 points"], answer: 2,
+        explanation: "Une taille de police d'au moins 18 points assure la lisibilité pour les étudiants ayant des difficultés visuelles ou de lecture.",
+        link: "pedagogie.html", linkSection: "#powerpoint" },
+      { q: "Pourquoi faut-il inclure un sommaire dans une présentation PowerPoint ?",
+        choices: ["Pour remplir une diapositive", "Pour réduire l'anxiété et aider à la planification mentale", "Pour impressionner l'audience", "C'est une obligation légale"],
+        answer: 1, explanation: "Le sommaire permet aux étudiants TSA de se repérer dans la structure et réduit l'anxiété liée à l'incertitude.",
+        link: "pedagogie.html", linkSection: "#powerpoint" },
+      { q: "Quel type de police est recommandé pour les présentations accessibles ?",
+        choices: ["Serif (Times New Roman)", "Cursive", "Sans serif (Arial, Calibri)", "Monospace (Courier)"], answer: 2,
+        explanation: "Les polices sans serif sont plus lisibles et facilitent la lecture pour les personnes ayant des troubles visuels ou de l'apprentissage.",
+        link: "pedagogie.html", linkSection: "#powerpoint" },
+      { q: "Pourquoi éviter la superposition des éléments sur une diapositive ?",
+        choices: ["Cela prend trop de mémoire", "Cela crée une surcharge visuelle perturbante pour les étudiants TSA", "Les imprimantes ne gèrent pas les superpositions", "C'est uniquement une question esthétique"],
+        answer: 1, explanation: "La superposition crée une surcharge visuelle particulièrement perturbante pour les étudiants ayant un trouble du spectre de l'autisme.",
+        link: "pedagogie.html", linkSection: "#powerpoint" },
+      { q: "Que signifie l'acronyme TSA ?",
+        choices: ["Trouble Sévère de l'Apprentissage", "Trouble du Spectre de l'Autisme", "Technique de Soutien Académique", "Trouble Social et Attentionnel"],
+        answer: 1, explanation: "TSA signifie Trouble du Spectre de l'Autisme, un trouble du neurodéveloppement affectant la communication et les interactions sociales.",
+        link: "pedagogie.html", linkSection: "#powerpoint" },
+      // Pédagogie — Règles du cours
+      { q: "Pourquoi est-il important de communiquer les changements d'horaires le plus tôt possible aux étudiants TSA ?",
+        choices: ["Pour des raisons administratives", "Les modifications imprévues génèrent un stress important", "C'est une simple politesse", "Pour éviter les retards"],
+        answer: 1, explanation: "Les étudiants TSA ont besoin de prévisibilité, les changements imprévus de planning peuvent générer un stress très important.",
+        link: "pedagogie.html", linkSection: "#regles" },
+      { q: "Permettre aux étudiants de quitter le cours sans demander la permission est une mesure qui vise à :",
+        choices: ["Encourager l'absentéisme", "Faciliter la gestion de besoins sensoriels ou médicaux", "Réduire l'effectif du cours", "Punir les étudiants perturbateurs"],
+        answer: 1, explanation: "Cette accommodation réduit l'anxiété et facilite la gestion des besoins sensoriels, importants pour les personnes autistes ou avec TDAH.",
+        link: "pedagogie.html", linkSection: "#regles" },
+      { q: "Pourquoi autoriser le port d'un casque anti-bruit en cours ?",
+        choices: ["Pour écouter de la musique", "Pour aider les personnes sensibles aux bruits à se concentrer", "Pour s'isoler du groupe", "Uniquement pendant les examens"],
+        answer: 1, explanation: "Le casque anti-bruit aide les personnes ayant une sensibilité sensorielle au bruit à mieux se concentrer, c'est une stratégie d'adaptation essentielle.",
+        link: "pedagogie.html", linkSection: "#regles" },
+      { q: "Pourquoi indiquer que les questions par mail sont possibles ?",
+        choices: ["Pour réduire les questions en cours", "Certains étudiants TSA sont plus à l'aise pour communiquer par écrit", "Pour éviter tout contact", "Pour vérifier l'identité des étudiants"],
+        answer: 1, explanation: "Certains étudiants TSA sont plus à l'aise à l'écrit, ce qui leur permet de formuler leurs questions sans la pression de l'instant.",
+        link: "pedagogie.html", linkSection: "#regles" },
+      { q: "Clarifier dès le début si on tutoie ou vouvoie en cours permet de :",
+        choices: ["Montrer son autorité", "Réduire l'ambiguïté sociale pour les personnes ayant des difficultés avec les codes implicites", "Gagner du temps", "Satisfaire uniquement les étudiants étrangers"],
+        answer: 1, explanation: "Cette clarification réduit l'ambiguïté sociale et est bénéfique pour les personnes ayant des difficultés avec les codes sociaux implicites.",
+        link: "pedagogie.html", linkSection: "#regles" },
+      // Pédagogie — Contenu du cours
+      { q: "Pourquoi présenter le plan du cours en début de chaque séance ?",
+        choices: ["C'est obligatoire dans le règlement intérieur", "Pour permettre aux étudiants TSA de se préparer mentalement et réduire l'anxiété", "Pour vérifier que le programme est complet", "Pour impressionner les étudiants"],
+        answer: 1, explanation: "Le plan de séance permet aux étudiants TSA de se préparer mentalement à la structure de la session et réduit l'anxiété liée à l'imprévisibilité.",
+        link: "pedagogie.html", linkSection: "#contenu" },
+      { q: "Quel est l'avantage d'envoyer le PowerPoint avant le cours ?",
+        choices: ["Les étudiants n'ont plus besoin de venir en cours", "Cela permet aux étudiants TSA de se familiariser avec le contenu et réduire la surcharge cognitive", "C'est uniquement utile pour les absents", "Cela remplace le cours magistral"],
+        answer: 1, explanation: "L'envoi anticipé permet aux étudiants TSA de se familiariser avec le contenu, préparer des questions et réduire la surcharge cognitive pendant le cours.",
+        link: "pedagogie.html", linkSection: "#contenu" },
+      { q: "La classe inversée est bénéfique pour les étudiants TSA car :",
+        choices: ["Elle supprime les cours magistraux", "Elle offre plus de temps de traitement et réduit la surcharge en présentiel", "Elle est moins chère à mettre en place", "Elle ne nécessite pas de professeur"],
+        answer: 1, explanation: "La classe inversée permet aux étudiants de découvrir le contenu à leur rythme, offrant plus de temps de traitement et réduisant la surcharge en présentiel.",
+        link: "pedagogie.html", linkSection: "#contenu" },
+      // Engagement — Gamification
+      { q: "Qu'est-ce que la gamification dans l'enseignement ?",
+        choices: ["Jouer à des jeux vidéo en cours", "L'utilisation de mécaniques de jeu pour favoriser l'engagement", "Remplacer les examens par des jeux", "Créer des jeux éducatifs"],
+        answer: 1, explanation: "La gamification consiste à utiliser des mécaniques de jeu (points, badges, niveaux) dans un contexte pédagogique pour stimuler l'engagement et la motivation.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Quel outil de quiz interactif utilise un système d'économie virtuelle ?",
+        choices: ["Kahoot!", "Gimkit", "Quizlet Live", "Blooket"], answer: 1,
+        explanation: "Gimkit se distingue par son système d'économie virtuelle où les étudiants gagnent de la monnaie virtuelle en répondant correctement.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Kahoot! est un outil qui permet de :",
+        choices: ["Créer des jeux de rôle en ligne", "Lancer des quiz en temps réel avec résultats instantanés", "Gérer les notes des étudiants", "Créer des forums de discussion"],
+        answer: 1, explanation: "Kahoot! permet de créer et lancer des quiz interactifs en temps réel avec affichage des résultats instantanés et classement.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Quel est le principal avantage des barres de progression dans la gamification ?",
+        choices: ["Elles sont décoratives", "Elles permettent aux étudiants de visualiser leur avancement", "Elles remplacent les notes", "Elles accélèrent les cours"],
+        answer: 1, explanation: "Les barres de progression offrent une visualisation claire de l'avancement, ce qui aide les étudiants neurodivergents à se situer et à rester motivés.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Le système de streaks (séries) dans la gamification encourage :",
+        choices: ["La compétition entre étudiants", "La régularité et l'engagement quotidien", "L'apprentissage par cœur", "Le travail de groupe"],
+        answer: 1, explanation: "Les streaks encouragent la régularité en récompensant les actions consécutives, favorisant ainsi un engagement quotidien dans l'apprentissage.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Classcraft utilise un système inspiré de :",
+        choices: ["Les jeux de société", "Les jeux de rôle (RPG)", "Les jeux de cartes", "Les jeux sportifs"],
+        answer: 1, explanation: "Classcraft transforme l'expérience d'apprentissage en un jeu de rôle (RPG) où les étudiants incarnent des personnages et progressent ensemble.",
+        link: "engagement.html", linkSection: "" },
+      { q: "Quel élément de gamification permet de représenter visuellement les accomplissements des étudiants ?",
+        choices: ["Les niveaux", "Les badges", "Les quêtes", "Les boosts"],
+        answer: 1, explanation: "Les badges sont des symboles visuels d'accomplissement qui valorisent les efforts des étudiants et leur donnent un sentiment de reconnaissance.",
+        link: "engagement.html", linkSection: "" }
+    ];
+
+    var STORAGE_KEY_BASE = 'uniaccess_quiz';
+    var currentUid = null;
+
+    function getStorageKey() {
+      return currentUid ? STORAGE_KEY_BASE + '_' + currentUid : STORAGE_KEY_BASE + '_anon';
+    }
+
+    function getTodayStr() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    function getTodayIndex() {
+      var d = new Date();
+      var dayNum = Math.floor(d.getTime() / 86400000);
+      return dayNum % quizQuestions.length;
+    }
+
+    function getQuizState() {
+      try {
+        return JSON.parse(localStorage.getItem(getStorageKey())) || {};
+      } catch(e) { return {}; }
+    }
+
+    function saveQuizState(state) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(state));
+    }
+
+    function renderQuestion(question, qIndex, answered, userChoice) {
+      document.getElementById('quizQuestion').textContent = question.q;
+      var choicesEl = document.getElementById('quizChoices');
+      choicesEl.innerHTML = '';
+
+      question.choices.forEach(function(choice, i) {
+        var btn = document.createElement('button');
+        btn.className = 'quiz-choice-btn';
+        btn.textContent = choice;
+        if (answered) {
+          btn.disabled = true;
+          if (i === question.answer) btn.classList.add('correct');
+          else if (i === userChoice && userChoice !== question.answer) btn.classList.add('wrong');
+        } else {
+          btn.addEventListener('click', function() { handleAnswer(i, qIndex); });
+        }
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function showFeedback(question, isCorrect) {
+      var fb = document.getElementById('quizFeedback');
+      var cls = isCorrect ? 'correct' : 'wrong';
+      var icon = isCorrect ? '🎉' : '😕';
+      var text = isCorrect
+        ? 'Bravo ! Bonne réponse !'
+        : 'Pas tout à fait… La bonne réponse était : ' + question.choices[question.answer];
+      var html = '<div class="quiz-feedback-icon">' + icon + '</div>'
+        + '<p class="quiz-feedback-text ' + cls + '">' + text + '</p>'
+        + '<p class="quiz-feedback-explanation">' + question.explanation + '</p>';
+      if (!isCorrect && question.link) {
+        html += '<a href="' + question.link + (question.linkSection || '') + '" class="quiz-feedback-link">En savoir plus →</a>';
+      }
+      fb.className = 'quiz-feedback ' + cls;
+      fb.innerHTML = html;
+      fb.style.display = 'block';
+    }
+
+    function initQuiz() {
+      var state = getQuizState();
+      var today = getTodayStr();
+      var qIndex = getTodayIndex();
+      var question = quizQuestions[qIndex];
+      var playEl = document.getElementById('quizPlay');
+      playEl.style.display = 'block';
+
+      if (state.lastPlayed === today) {
+        var userChoice = typeof state.lastAnswer === 'number' ? state.lastAnswer : question.answer;
+        renderQuestion(question, qIndex, true, userChoice);
+        var isCorrect = userChoice === question.answer;
+        showFeedback(question, isCorrect);
+        document.getElementById('quizComeback').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizComeback').style.display = 'none';
+      renderQuestion(question, qIndex, false, null);
+    }
+
+    function handleAnswer(choiceIndex, qIndex) {
+      var question = quizQuestions[qIndex];
+      var isCorrect = choiceIndex === question.answer;
+      var state = getQuizState();
+      var today = getTodayStr();
+
+      state.lastPlayed = today;
+      state.lastAnswer = choiceIndex;
+      if (!state.correctCount) state.correctCount = 0;
+      if (isCorrect) state.correctCount++;
+      saveQuizState(state);
+
+      // Update Firestore for badges
+      function saveToFirestore(uid) {
+        var db = firebase.firestore();
+        var docRef = db.collection('quizResults').doc(uid);
+        docRef.get().then(function(doc) {
+          if (doc.exists) {
+            var data = doc.data();
+            var newCorrect = (data.correctCount || 0) + (isCorrect ? 1 : 0);
+            var newTotal = (data.totalCount || 0) + 1;
+            return docRef.update({ correctCount: newCorrect, totalCount: newTotal });
+          } else {
+            return docRef.set({ correctCount: isCorrect ? 1 : 0, totalCount: 1 });
+          }
+        }).catch(function(err) {
+          console.error('Quiz Firestore save failed:', err);
+        });
+      }
+
+      if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0) {
+        if (currentUid) {
+          saveToFirestore(currentUid);
+        } else {
+          var unsub = firebase.auth().onAuthStateChanged(function(u) {
+            unsub();
+            if (u) saveToFirestore(u.uid);
+          });
+        }
+      } else {
+        // Firebase not yet ready — wait for it
+        document.addEventListener('firebaseReady', function handler() {
+          document.removeEventListener('firebaseReady', handler);
+          var user = firebase.auth().currentUser;
+          if (user) {
+            saveToFirestore(user.uid);
+          } else {
+            var unsub2 = firebase.auth().onAuthStateChanged(function(u) {
+              unsub2();
+              if (u) saveToFirestore(u.uid);
+            });
+          }
+        });
+      }
+
+      // Highlight choices
+      var btns = document.querySelectorAll('.quiz-choice-btn');
+      btns.forEach(function(btn, i) {
+        btn.disabled = true;
+        if (i === question.answer) btn.classList.add('correct');
+        else if (i === choiceIndex && !isCorrect) btn.classList.add('wrong');
+      });
+
+      showFeedback(question, isCorrect);
+      document.getElementById('quizComeback').style.display = 'block';
+    }
+
+    // Sync localStorage quiz count to Firestore (catch-up for missed saves)
+    function syncQuizToFirestore(uid) {
+      var db = firebase.firestore();
+      var state = getQuizState();
+      var localCount = state.correctCount || 0;
+      if (localCount < 1) return;
+      var docRef = db.collection('quizResults').doc(uid);
+      docRef.get().then(function(doc) {
+        var remoteCorrect = (doc.exists && doc.data().correctCount) ? doc.data().correctCount : 0;
+        if (localCount > remoteCorrect) {
+          return docRef.set({ correctCount: localCount, totalCount: localCount }, { merge: true });
+        }
+      }).catch(function() {});
+    }
+
+    // Listen for auth changes to switch quiz state per user
+    function setupAuthListener() {
+      firebase.auth().onAuthStateChanged(function(user) {
+        currentUid = user ? user.uid : null;
+        initQuiz();
+        if (user) syncQuizToFirestore(user.uid);
+      });
+    }
+
+    if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0) {
+      setupAuthListener();
+    } else {
+      // Firebase not yet initialized — wait for auth.js to fire firebaseReady
+      document.addEventListener('firebaseReady', setupAuthListener);
+    }
+
+    // Initial render (for anonymous or before Firebase loads)
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initQuiz);
+    } else {
+      initQuiz();
+    }
+  })();
+  </script>
 </body>
 </html>

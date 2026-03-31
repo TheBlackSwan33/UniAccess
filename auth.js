@@ -31,7 +31,16 @@ const firebaseConfig = {
       firebaseReady = true;
 
       auth.onAuthStateChanged(function(user) {
-        updateAuthUI(user);
+        if (user) {
+          updateAuthUI(user);
+        } else {
+          // Short delay to let Firebase restore cached session before showing login
+          setTimeout(function() {
+            if (!auth.currentUser) {
+              updateAuthUI(null);
+            }
+          }, 300);
+        }
       });
 
       // Set language to match site
@@ -328,8 +337,6 @@ const firebaseConfig = {
   // ─── Init ───
   function init() {
     initFirebase();
-    // If no Firebase, still show the UI
-    updateAuthUI(null);
   }
 
   if (document.readyState === 'loading') {

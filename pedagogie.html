@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UniAccess - Pédagogie inclusive</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎓</text></svg>">
   <link rel="stylesheet" href="styles.css?v=9">
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -76,21 +77,21 @@
         <div class="language-selector">
           <div class="custom-select" id="languageSelect">
             <button class="select-toggle" onclick="toggleLanguageDropdown()">
-              <span class="select-label" id="languageLabel">Français</span>
+              <span class="select-label" id="languageLabel">Fr</span>
               <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
             <div class="select-dropdown" id="languageDropdown">
-              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
-              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
-              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+              <button class="select-option active" onclick="selectLanguage('fr', 'Fr')">Fr</button>
+              <button class="select-option" onclick="selectLanguage('en', 'En')">En</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Es')">Es</button>
             </div>
           </div>
         </div>
         
         <!-- AUTH BUTTON -->
-        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion" style="display:none">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-i18n="auth_login">Connexion</span>
         </button>
@@ -107,6 +108,10 @@
             <a href="recommandations.html" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <a href="favoris.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span data-i18n="auth_favorites">Favoris</span>
             </a>
             <button onclick="authLogout()" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -257,64 +262,345 @@
         
         <div class="advice-container">
           <!-- LEFT COLUMN - ADVICE LIST -->
-          <div class="advice-list">
-            <button class="advice-btn active" onclick="selectAdvice('pagenum', this)" data-i18n="ppt_advice_pagenum">
-              1. Insérer le numéro de page
-            </button>
-            <button class="advice-btn" onclick="selectAdvice('breadcrumb', this)" data-i18n="ppt_advice_breadcrumb">
-              2. Insérer un fil d'Ariane
-            </button>
-            <button class="advice-btn" onclick="selectAdvice('image', this)" data-i18n="ppt_advice_image">
-              3. Insérer une seule image par slide
-            </button>
+          <div class="advice-list scrollable-list">
+            <button class="advice-btn active" onclick="selectAdvice('fontsize', this)" data-i18n="ppt_advice_fontsize">1. Taille de caractères lisible</button>
+            <button class="advice-btn" onclick="selectAdvice('summary', this)" data-i18n="ppt_advice_summary">2. Présence d'un sommaire</button>
+            <button class="advice-btn" onclick="selectAdvice('no-overlap', this)" data-i18n="ppt_advice_no_overlap">3. Pas de superposition des éléments</button>
+            <button class="advice-btn" onclick="selectAdvice('explicit', this)" data-i18n="ppt_advice_explicit">4. Formulations explicites</button>
+            <button class="advice-btn" onclick="selectAdvice('colors', this)" data-i18n="ppt_advice_colors">5. Couleurs accessibles</button>
+            <button class="advice-btn" onclick="selectAdvice('contrast', this)" data-i18n="ppt_advice_contrast">6. Contraste texte / fond</button>
+            <button class="advice-btn" onclick="selectAdvice('acronyms', this)" data-i18n="ppt_advice_acronyms">7. Définition des acronymes</button>
+            <button class="advice-btn" onclick="selectAdvice('charter', this)" data-i18n="ppt_advice_charter">8. Charte graphique homogène</button>
+            <button class="advice-btn" onclick="selectAdvice('limited-info', this)" data-i18n="ppt_advice_limited_info">9. Informations limitées par diapositive</button>
+            <button class="advice-btn" onclick="selectAdvice('decompose', this)" data-i18n="ppt_advice_decompose">10. Décomposition des infos complexes</button>
+            <button class="advice-btn" onclick="selectAdvice('pagenum', this)" data-i18n="ppt_advice_pagenum">11. Numérotation des diapositives</button>
+            <button class="advice-btn" onclick="selectAdvice('subtitles', this)" data-i18n="ppt_advice_subtitles">12. Sous-titrage des vidéos</button>
+            <button class="advice-btn" onclick="selectAdvice('sans-serif', this)" data-i18n="ppt_advice_sans_serif">13. Police sans serif</button>
+            <button class="advice-btn" onclick="selectAdvice('glossary', this)" data-i18n="ppt_advice_glossary">14. Présence d'un glossaire</button>
+            <button class="advice-btn" onclick="selectAdvice('background', this)" data-i18n="ppt_advice_background">15. Fond uni</button>
+            <button class="advice-btn" onclick="selectAdvice('breadcrumb', this)" data-i18n="ppt_advice_breadcrumb">16. Fil d'Ariane</button>
+            <button class="advice-btn" onclick="selectAdvice('total-slides', this)" data-i18n="ppt_advice_total_slides">17. Nombre total de diapositives</button>
+            <button class="advice-btn" onclick="selectAdvice('image', this)" data-i18n="ppt_advice_image">18. Une seule image par diapositive</button>
           </div>
           
           <!-- RIGHT COLUMN - ADVICE CONTENT -->
           <div class="advice-content">
-            <!-- Advice 1: Page Number -->
-            <div id="advice-pagenum" class="advice-item active">
+            <!-- 1. Font Size -->
+            <div id="advice-fontsize" class="advice-item active">
               <div class="advice-text">
-                <h3 data-i18n="ppt_pagenum_title">Numéro de page</h3>
-                <p data-i18n="ppt_pagenum_text">Insérer un numéro de page à chaque slide aide les étudiants à savoir où ils en sont dans la présentation. Cela est particulièrement utile pour les personnes ayant des troubles de l'attention ou de la mémoire de travail.</p>
+                <h3 data-i18n="ppt_fontsize_title">Taille de caractères lisible</h3>
+                <p data-i18n="ppt_fontsize_text">Utiliser une taille de police d'au moins 18 points pour assurer la lisibilité. Les étudiants ayant des troubles visuels ou des difficultés de lecture bénéficient grandement de caractères suffisamment grands.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
                   <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
-                  <text x="100" y="60" font-size="24" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Slide Title</text>
-                  <circle cx="175" cy="125" r="8" fill="#1B4F8A" class="page-number-pulse"/>
-                  <text x="175" y="128" font-size="10" fill="white" text-anchor="middle">1</text>
+                  <text x="60" y="75" font-size="14" fill="#ccc" text-anchor="middle">Aa</text>
+                  <text x="140" y="85" font-size="36" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Aa</text>
+                  <text x="140" y="105" font-size="10" fill="#1B4F8A" text-anchor="middle">18pt+</text>
                 </svg>
               </div>
             </div>
-            
-            <!-- Advice 2: Breadcrumb -->
-            <div id="advice-breadcrumb" class="advice-item">
+
+            <!-- 2. Summary -->
+            <div id="advice-summary" class="advice-item">
               <div class="advice-text">
-                <h3 data-i18n="ppt_breadcrumb_title">Fil d'Ariane</h3>
-                <p data-i18n="ppt_breadcrumb_text">Un fil d'Ariane (ex: "Section 3 > Sous-section 2") permet de toujours savoir où on est dans la structure de la présentation. Cela réduit la charge cognitive et aide à la navigation.</p>
+                <h3 data-i18n="ppt_summary_title">Sommaire de la présentation</h3>
+                <p data-i18n="ppt_summary_text">Inclure un sommaire en début de présentation permet aux étudiants de se repérer dans la structure du cours. Cela réduit l'anxiété liée à l'incertitude et aide à la planification mentale.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
                   <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
-                  <text x="30" y="45" font-size="11" fill="#1B4F8A" class="breadcrumb-path">Section 1 > Slide 3</text>
+                  <text x="100" y="42" font-size="12" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Sommaire</text>
+                  <line x1="50" y1="50" x2="150" y2="50" stroke="#ddd" stroke-width="1"/>
+                  <circle cx="55" cy="65" r="3" fill="#1B4F8A"/><text x="65" y="68" font-size="9" fill="#555">Section 1</text>
+                  <circle cx="55" cy="80" r="3" fill="#1B4F8A"/><text x="65" y="83" font-size="9" fill="#555">Section 2</text>
+                  <circle cx="55" cy="95" r="3" fill="#1B4F8A"/><text x="65" y="98" font-size="9" fill="#555">Section 3</text>
+                  <circle cx="55" cy="110" r="3" fill="#1B4F8A"/><text x="65" y="113" font-size="9" fill="#555">Section 4</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3. No Overlap -->
+            <div id="advice-no-overlap" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_no_overlap_title">Éviter la superposition</h3>
+                <p data-i18n="ppt_no_overlap_text">Ne pas superposer les éléments textuels et visuels sur les diapositives. La superposition crée une surcharge visuelle qui peut être particulièrement perturbante pour les étudiants ayant un trouble du spectre de l'autisme.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="70" height="50" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="2"/>
+                  <rect x="110" y="20" width="70" height="50" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="2"/>
+                  <rect x="20" y="85" width="70" height="40" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="2"/>
+                  <rect x="110" y="85" width="70" height="40" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="2"/>
+                  <text x="100" y="145" font-size="9" fill="#2D6A4F" text-anchor="middle">✓ Éléments bien séparés</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 4. Explicit -->
+            <div id="advice-explicit" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_explicit_title">Formulations explicites</h3>
+                <p data-i18n="ppt_explicit_text">Utiliser des formulations claires et explicites, en évitant les sous-entendus, le second degré ou les expressions ambiguës. La clarté du langage facilite la compréhension pour tous les étudiants.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="40" y="40" width="120" height="25" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="3"/>
+                  <text x="100" y="57" font-size="10" fill="#1B4F8A" text-anchor="middle">Consigne claire ✓</text>
+                  <rect x="40" y="80" width="120" height="25" fill="#fff0f0" stroke="#cc0000" stroke-width="1" rx="3" stroke-dasharray="4,2"/>
+                  <text x="100" y="97" font-size="10" fill="#cc0000" text-anchor="middle">Sous-entendu ✗</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 5. Colors -->
+            <div id="advice-colors" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_colors_title">Couleurs accessibles</h3>
+                <p data-i18n="ppt_colors_text">Choisir des couleurs visibles par tous, y compris les personnes daltoniennes. Éviter de transmettre de l'information uniquement par la couleur et privilégier des combinaisons contrastées et universellement lisibles.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <circle cx="70" cy="65" r="18" fill="#1B4F8A"/>
+                  <circle cx="100" cy="65" r="18" fill="#2D6A4F"/>
+                  <circle cx="130" cy="65" r="18" fill="#D4A843"/>
+                  <text x="100" y="110" font-size="9" fill="#555" text-anchor="middle">Couleurs contrastées et distinctes</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 6. Contrast -->
+            <div id="advice-contrast" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_contrast_title">Contraste texte / fond</h3>
+                <p data-i18n="ppt_contrast_text">Assurer un contraste suffisant entre la couleur du texte et le fond de la diapositive. Un bon contraste améliore la lisibilité pour tous et est indispensable pour les personnes ayant des sensibilités visuelles.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="25" width="70" height="100" fill="#1B4F8A" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="55" y="70" font-size="20" fill="white" text-anchor="middle" font-weight="bold">Aa</text>
+                  <text x="55" y="95" font-size="8" fill="#8cb8e0" text-anchor="middle">✓ Bon contraste</text>
+                  <rect x="110" y="25" width="70" height="100" fill="#e0e0e0" stroke="#ccc" stroke-width="2" rx="4"/>
+                  <text x="145" y="70" font-size="20" fill="#d0d0d0" text-anchor="middle" font-weight="bold">Aa</text>
+                  <text x="145" y="95" font-size="8" fill="#999" text-anchor="middle">✗ Mauvais</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 7. Acronyms -->
+            <div id="advice-acronyms" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_acronyms_title">Définition des acronymes</h3>
+                <p data-i18n="ppt_acronyms_text">Définir systématiquement les acronymes et abréviations lors de leur première apparition. Cela réduit la charge cognitive et évite la confusion, en particulier pour les étudiants ayant des difficultés de mémoire de travail.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="55" font-size="18" fill="#1B4F8A" text-anchor="middle" font-weight="bold">TSA</text>
+                  <line x1="60" y1="65" x2="140" y2="65" stroke="#1B4F8A" stroke-width="1"/>
+                  <text x="100" y="85" font-size="9" fill="#555" text-anchor="middle">Trouble du Spectre</text>
+                  <text x="100" y="98" font-size="9" fill="#555" text-anchor="middle">de l'Autisme</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 8. Charter -->
+            <div id="advice-charter" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_charter_title">Charte graphique homogène</h3>
+                <p data-i18n="ppt_charter_text">Maintenir une cohérence visuelle tout au long de la présentation (mêmes couleurs, polices, dispositions). L'homogénéité graphique crée un environnement prévisible qui réduit l'anxiété et facilite le traitement de l'information.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="15" y="25" width="50" height="40" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <rect x="75" y="25" width="50" height="40" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <rect x="135" y="25" width="50" height="40" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <rect x="20" y="32" width="40" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="80" y="32" width="40" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="140" y="32" width="40" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="20" y="42" width="35" height="3" fill="#ccc" rx="1"/>
+                  <rect x="80" y="42" width="35" height="3" fill="#ccc" rx="1"/>
+                  <rect x="140" y="42" width="35" height="3" fill="#ccc" rx="1"/>
+                  <text x="100" y="100" font-size="9" fill="#2D6A4F" text-anchor="middle">= Mise en page cohérente =</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 9. Limited Info -->
+            <div id="advice-limited-info" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_limited_info_title">Informations limitées par diapositive</h3>
+                <p data-i18n="ppt_limited_info_text">Limiter la quantité d'informations sur chaque diapositive pour éviter la surcharge cognitive. Privilégier des diapositives aérées avec quelques points clés plutôt que des slides denses et chargées.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <circle cx="45" cy="55" r="4" fill="#1B4F8A"/>
+                  <rect x="55" y="52" width="80" height="6" fill="#ccc" rx="2"/>
+                  <circle cx="45" cy="75" r="4" fill="#1B4F8A"/>
+                  <rect x="55" y="72" width="65" height="6" fill="#ccc" rx="2"/>
+                  <circle cx="45" cy="95" r="4" fill="#1B4F8A"/>
+                  <rect x="55" y="92" width="90" height="6" fill="#ccc" rx="2"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 10. Decompose -->
+            <div id="advice-decompose" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_decompose_title">Décomposition des informations complexes</h3>
+                <p data-i18n="ppt_decompose_text">Découper les concepts complexes en informations plus simples et progressives. Cette approche permet de construire la compréhension étape par étape et réduit la surcharge cognitive.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="30" width="60" height="40" fill="#ffdddd" stroke="#cc0000" stroke-width="1.5" rx="3"/>
+                  <text x="60" y="55" font-size="9" fill="#cc0000" text-anchor="middle">Complexe</text>
+                  <text x="105" y="55" font-size="16" fill="#1B4F8A">→</text>
+                  <rect x="120" y="20" width="55" height="25" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <text x="147" y="37" font-size="8" fill="#1B4F8A" text-anchor="middle">Simple 1</text>
+                  <rect x="120" y="52" width="55" height="25" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <text x="147" y="69" font-size="8" fill="#1B4F8A" text-anchor="middle">Simple 2</text>
+                  <rect x="120" y="84" width="55" height="25" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <text x="147" y="101" font-size="8" fill="#1B4F8A" text-anchor="middle">Simple 3</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 11. Page Number -->
+            <div id="advice-pagenum" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_pagenum_title">Numérotation des diapositives</h3>
+                <p data-i18n="ppt_pagenum_text">Insérer un numéro de page à chaque diapositive aide les étudiants à se repérer dans la présentation. Cela est particulièrement utile pour les personnes ayant des troubles de l'attention ou de la mémoire de travail.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="65" font-size="18" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Contenu du slide</text>
+                  <circle cx="170" cy="120" r="10" fill="#1B4F8A"/>
+                  <text x="170" y="124" font-size="11" fill="white" text-anchor="middle">5</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 12. Subtitles -->
+            <div id="advice-subtitles" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_subtitles_title">Sous-titrage des vidéos</h3>
+                <p data-i18n="ppt_subtitles_text">Sous-titrer toutes les vidéos intégrées aux présentations. Les sous-titres aident les personnes ayant des difficultés de traitement auditif et permettent un meilleur suivi du contenu.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="15" width="140" height="85" fill="#222" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <polygon points="90,45 90,70 110,57" fill="white"/>
+                  <rect x="40" y="85" width="120" height="20" fill="rgba(0,0,0,0.8)" rx="2"/>
+                  <text x="100" y="99" font-size="9" fill="white" text-anchor="middle">Sous-titre de la vidéo</text>
+                  <rect x="145" y="115" width="25" height="14" fill="#1B4F8A" rx="3"/>
+                  <text x="157" y="125" font-size="9" fill="white" text-anchor="middle">CC</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 13. Sans Serif -->
+            <div id="advice-sans-serif" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_sans_serif_title">Police sans serif</h3>
+                <p data-i18n="ppt_sans_serif_text">Utiliser des polices sans empattement (sans serif) comme Arial, Verdana ou Calibri. Ces polices sont généralement plus faciles à lire pour les personnes ayant des troubles de la lecture ou des difficultés visuelles.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="25" width="70" height="100" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="55" y="68" font-size="24" fill="#1B4F8A" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold">Aa</text>
+                  <text x="55" y="95" font-size="8" fill="#2D6A4F" text-anchor="middle">Sans serif ✓</text>
+                  <rect x="110" y="25" width="70" height="100" fill="#fff0f0" stroke="#cc0000" stroke-width="2" rx="4" stroke-dasharray="4,2"/>
+                  <text x="145" y="68" font-size="24" fill="#cc0000" text-anchor="middle" font-family="Times, serif" font-weight="bold">Aa</text>
+                  <text x="145" y="95" font-size="8" fill="#cc0000" text-anchor="middle">Serif ✗</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 14. Glossary -->
+            <div id="advice-glossary" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_glossary_title">Glossaire</h3>
+                <p data-i18n="ppt_glossary_text">Intégrer un glossaire des termes techniques utilisés dans la présentation. Cela permet aux étudiants de retrouver facilement les définitions et réduit la charge cognitive liée au vocabulaire spécialisé.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="50" y="20" width="100" height="110" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="3"/>
+                  <text x="100" y="42" font-size="11" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Glossaire</text>
+                  <line x1="60" y1="48" x2="140" y2="48" stroke="#1B4F8A" stroke-width="1"/>
+                  <text x="65" y="65" font-size="8" fill="#555" font-weight="bold">A</text><text x="75" y="65" font-size="8" fill="#555">- définition...</text>
+                  <text x="65" y="80" font-size="8" fill="#555" font-weight="bold">B</text><text x="75" y="80" font-size="8" fill="#555">- définition...</text>
+                  <text x="65" y="95" font-size="8" fill="#555" font-weight="bold">C</text><text x="75" y="95" font-size="8" fill="#555">- définition...</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 15. Background -->
+            <div id="advice-background" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_background_title">Fond uni</h3>
+                <p data-i18n="ppt_background_text">Utiliser un fond uni et simple (par exemple blanc ou clair) pour les diapositives. Les fonds texturés ou avec des images peuvent créer des distractions visuelles et réduire la lisibilité du contenu.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="25" width="70" height="100" fill="white" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="55" y="68" font-size="10" fill="#1B4F8A" text-anchor="middle">Fond uni</text>
+                  <text x="55" y="90" font-size="12" fill="#2D6A4F" text-anchor="middle">✓</text>
+                  <rect x="110" y="25" width="70" height="100" fill="#e0e0e0" stroke="#cc0000" stroke-width="2" rx="4" stroke-dasharray="4,2"/>
+                  <circle cx="120" cy="40" r="5" fill="#ccc"/><circle cx="140" cy="50" r="4" fill="#ccc"/><circle cx="160" cy="35" r="6" fill="#ccc"/>
+                  <circle cx="125" cy="70" r="4" fill="#ccc"/><circle cx="150" cy="80" r="5" fill="#ccc"/><circle cx="170" cy="65" r="3" fill="#ccc"/>
+                  <text x="145" y="110" font-size="8" fill="#cc0000" text-anchor="middle">Texturé ✗</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 16. Breadcrumb -->
+            <div id="advice-breadcrumb" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_breadcrumb_title">Fil d'Ariane</h3>
+                <p data-i18n="ppt_breadcrumb_text">Un fil d'Ariane (ex: "Section 3 > Sous-section 2") permet de toujours savoir où l'on se trouve dans la structure de la présentation. Cela réduit la charge cognitive et aide à la navigation.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="30" y="45" font-size="11" fill="#1B4F8A">Section 1 > Slide 3</text>
                   <line x1="30" y1="55" x2="170" y2="55" stroke="#ddd" stroke-width="1"/>
                   <text x="100" y="80" font-size="18" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Contenu</text>
                 </svg>
               </div>
             </div>
-            
-            <!-- Advice 3: One Image Per Slide -->
-            <div id="advice-image" class="advice-item">
+
+            <!-- 17. Total Slides -->
+            <div id="advice-total-slides" class="advice-item">
               <div class="advice-text">
-                <h3 data-i18n="ppt_image_title">Une image par slide</h3>
-                <p data-i18n="ppt_image_text">Limiter le nombre d'images à une par slide évite la surcharge visuelle et améliore la compréhension. Les images doivent être pertinentes et avoir une description textuelle.</p>
+                <h3 data-i18n="ppt_total_slides_title">Nombre total de diapositives</h3>
+                <p data-i18n="ppt_total_slides_text">Indiquer le nombre total de diapositives (ex: "5/20") permet aux étudiants d'anticiper la durée restante. Cette information réduit l'anxiété et aide à la gestion de l'attention.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
                   <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
-                  <rect x="40" y="35" width="120" height="70" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" stroke-dasharray="5,5" rx="2" class="image-fade"/>
-                  <circle cx="100" cy="65" r="15" fill="#1B4F8A" class="image-icon"/>
-                  <text x="100" y="70" font-size="20" fill="white" text-anchor="middle">🖼</text>
+                  <text x="100" y="70" font-size="18" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Contenu</text>
+                  <rect x="130" y="110" width="45" height="16" fill="#1B4F8A" rx="3"/>
+                  <text x="152" y="122" font-size="10" fill="white" text-anchor="middle">5 / 20</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 18. Single Image -->
+            <div id="advice-image" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="ppt_image_title">Une seule image par diapositive</h3>
+                <p data-i18n="ppt_image_text">Limiter le nombre d'images ou graphiques à un par diapositive évite la surcharge visuelle et améliore la compréhension. Les images doivent être pertinentes et accompagnées d'une description textuelle.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="20" width="160" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="50" y="35" width="100" height="70" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" stroke-dasharray="5,5" rx="2"/>
+                  <circle cx="100" cy="65" r="15" fill="#1B4F8A"/>
+                  <text x="100" y="70" font-size="16" fill="white" text-anchor="middle">📷</text>
                 </svg>
               </div>
             </div>
@@ -329,72 +615,288 @@
         
         <div class="advice-container">
           <!-- LEFT COLUMN - RULES LIST -->
-          <div class="advice-list">
-            <button class="advice-btn active" onclick="selectAdvice('rules-leave', this)" data-i18n="rules_advice_leave">
-              1. Sortir de cours sans le demander
-            </button>
-            <button class="advice-btn" onclick="selectAdvice('rules-headphones', this)" data-i18n="rules_advice_headphones">
-              2. Porter un casque audio de protection
-            </button>
-            <button class="advice-btn" onclick="selectAdvice('rules-vouvoiement', this)" data-i18n="rules_advice_vouvoiement">
-              3. Préciser vouvoiement/tutoiement
-            </button>
+          <div class="advice-list scrollable-list">
+            <button class="advice-btn active" onclick="selectAdvice('rules-schedule', this)" data-i18n="rules_advice_schedule">1. Changements d'horaires</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-deadlines', this)" data-i18n="rules_advice_deadlines">2. Dates de rendus</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-lms', this)" data-i18n="rules_advice_lms">3. Système de Gestion de l'Apprentissage</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-absences', this)" data-i18n="rules_advice_absences">4. Conséquences des absences</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-grading', this)" data-i18n="rules_advice_grading">5. Notation du cours</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-leave', this)" data-i18n="rules_advice_leave">6. Quitter le cours sans le demander</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-email', this)" data-i18n="rules_advice_email">7. Questions par mail</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-breaks', this)" data-i18n="rules_advice_breaks">8. Pause à chaque heure</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-intro', this)" data-i18n="rules_advice_intro">9. Présentation de l'enseignant</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-headphones', this)" data-i18n="rules_advice_headphones">10. Casque ou lunettes de soleil</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-feedback', this)" data-i18n="rules_advice_feedback">11. Retour sur la qualité du cours</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-recording', this)" data-i18n="rules_advice_recording">12. Enregistrer le cours</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-environment', this)" data-i18n="rules_advice_environment">13. Luminosité et bruits</button>
+            <button class="advice-btn" onclick="selectAdvice('rules-vouvoiement', this)" data-i18n="rules_advice_vouvoiement">14. Tutoiement / vouvoiement</button>
           </div>
           
           <!-- RIGHT COLUMN - RULES CONTENT -->
           <div class="advice-content">
-            <!-- Rule 1: Leave without asking -->
-            <div id="advice-rules-leave" class="advice-item active">
+            <!-- 1. Schedule Changes -->
+            <div id="advice-rules-schedule" class="advice-item active">
               <div class="advice-text">
-                <h3 data-i18n="rules_leave_title">Liberté de mouvement</h3>
-                <p data-i18n="rules_leave_text">Permettre aux étudiants de sortir sans demander réduit l'anxiété et facilite la gestion de besoins sensoriels ou médicaux. C'est une accommodation importante pour les personnes avec troubles de l'attention ou autisme.</p>
+                <h3 data-i18n="rules_schedule_title">Changements d'horaires</h3>
+                <p data-i18n="rules_schedule_text">Informer les étudiants le plus tôt possible de tout changement d'horaire. Les modifications de planning imprévues peuvent générer un stress important chez les étudiants TSA, qui ont souvent besoin de prévisibilité.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="70" r="45" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2"/>
+                  <line x1="100" y1="70" x2="100" y2="40" stroke="#1B4F8A" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="100" y1="70" x2="125" y2="70" stroke="#1B4F8A" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="100" cy="70" r="3" fill="#1B4F8A"/>
+                  <text x="100" y="130" font-size="9" fill="#1B4F8A" text-anchor="middle">⚠ Prévenir en avance</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 2. Deadlines -->
+            <div id="advice-rules-deadlines" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_deadlines_title">Dates de rendus</h3>
+                <p data-i18n="rules_deadlines_text">Communiquer clairement les dates de rendus dès le début du semestre. Les étudiants TSA ont besoin de planifier leur travail à l'avance et l'incertitude sur les échéances peut être source d'anxiété.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="40" y="20" width="120" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="40" y="20" width="120" height="25" fill="#1B4F8A" rx="4"/>
+                  <text x="100" y="37" font-size="11" fill="white" text-anchor="middle" font-weight="bold">Calendrier</text>
+                  <text x="60" y="65" font-size="9" fill="#555">Lun</text><text x="85" y="65" font-size="9" fill="#555">Mar</text><text x="110" y="65" font-size="9" fill="#555">Mer</text><text x="135" y="65" font-size="9" fill="#555">Jeu</text>
+                  <rect x="78" y="75" width="20" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="88" y="86" font-size="8" fill="#1B4F8A" text-anchor="middle">📅</text>
+                  <rect x="128" y="95" width="20" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="138" y="106" font-size="8" fill="#1B4F8A" text-anchor="middle">📅</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3. LMS -->
+            <div id="advice-rules-lms" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_lms_title">Système de Gestion de l'Apprentissage</h3>
+                <p data-i18n="rules_lms_text">Présenter le fonctionnement de la plateforme d'apprentissage en ligne (Moodle, Canvas, etc.) dès le premier cours. Une bonne compréhension de l'outil numérique réduit le stress lié à la navigation et à l'organisation.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="25" width="140" height="90" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="30" y="25" width="140" height="20" fill="#1B4F8A" rx="4"/>
+                  <text x="100" y="39" font-size="10" fill="white" text-anchor="middle">Plateforme LMS</text>
+                  <rect x="40" y="55" width="55" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="67" y="66" font-size="7" fill="#1B4F8A" text-anchor="middle">Cours</text>
+                  <rect x="105" y="55" width="55" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="132" y="66" font-size="7" fill="#1B4F8A" text-anchor="middle">Ressources</text>
+                  <rect x="40" y="80" width="55" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="67" y="91" font-size="7" fill="#1B4F8A" text-anchor="middle">Devoirs</text>
+                  <rect x="105" y="80" width="55" height="15" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <text x="132" y="91" font-size="7" fill="#1B4F8A" text-anchor="middle">Notes</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 4. Absences -->
+            <div id="advice-rules-absences" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_absences_title">Conséquences des absences</h3>
+                <p data-i18n="rules_absences_text">Expliquer clairement les règles concernant les absences et leurs conséquences. Les étudiants TSA ont besoin de connaître les règles explicites pour réduire l'anxiété liée aux imprévus.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="25" width="140" height="100" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="48" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Politique d'absences</text>
+                  <line x1="40" y1="55" x2="160" y2="55" stroke="#ddd" stroke-width="1"/>
+                  <text x="50" y="72" font-size="8" fill="#555">• Absence justifiée : ...</text>
+                  <text x="50" y="87" font-size="8" fill="#555">• Absence injustifiée : ...</text>
+                  <text x="50" y="102" font-size="8" fill="#555">• Rattrapage possible : ...</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 5. Grading -->
+            <div id="advice-rules-grading" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_grading_title">Notation du cours</h3>
+                <p data-i18n="rules_grading_text">Détailler le système de notation et les critères d'évaluation dès le début. Savoir précisément comment on sera évalué permet de mieux orienter ses efforts et réduit l'incertitude.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="20" width="140" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="42" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Barème</text>
+                  <line x1="40" y1="50" x2="160" y2="50" stroke="#ddd" stroke-width="1"/>
+                  <text x="50" y="68" font-size="8" fill="#555">Examen final</text><text x="150" y="68" font-size="8" fill="#1B4F8A" text-anchor="end">40%</text>
+                  <text x="50" y="83" font-size="8" fill="#555">Projet</text><text x="150" y="83" font-size="8" fill="#1B4F8A" text-anchor="end">30%</text>
+                  <text x="50" y="98" font-size="8" fill="#555">Contrôle continu</text><text x="150" y="98" font-size="8" fill="#1B4F8A" text-anchor="end">20%</text>
+                  <text x="50" y="113" font-size="8" fill="#555">Participation</text><text x="150" y="113" font-size="8" fill="#1B4F8A" text-anchor="end">10%</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 6. Leave -->
+            <div id="advice-rules-leave" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_leave_title">Quitter le cours sans le demander</h3>
+                <p data-i18n="rules_leave_text">Permettre aux étudiants de sortir sans demander réduit l'anxiété et facilite la gestion de besoins sensoriels ou médicaux. C'est une accommodation importante pour les personnes autistes ou avec troubles de l'attention.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
                   <rect x="30" y="40" width="50" height="70" fill="#1B4F8A" stroke="#1B4F8A" stroke-width="2" rx="2"/>
                   <circle cx="55" cy="80" r="3" fill="#f0f0f0"/>
                   <rect x="40" y="50" width="30" height="40" fill="#e8f0f8" rx="2"/>
-                  <circle cx="100" cy="70" r="12" fill="#1B4F8A" class="person-pulse"/>
-                  <rect x="95" y="85" width="10" height="30" fill="#1B4F8A"/>
-                  <rect x="105" y="85" width="10" height="30" fill="#1B4F8A"/>
-                  <path d="M 110 75 L 125 70 M 110 75 L 120 85" stroke="#1B4F8A" stroke-width="2" fill="none" class="person-arrow"/>
+                  <circle cx="110" cy="70" r="12" fill="#1B4F8A"/>
+                  <rect x="105" y="85" width="10" height="25" fill="#1B4F8A" rx="2"/>
+                  <text x="135" y="68" font-size="16" fill="#2D6A4F">→</text>
+                  <text x="100" y="130" font-size="9" fill="#2D6A4F" text-anchor="middle">Libre de sortir</text>
                 </svg>
               </div>
             </div>
-            
-            <!-- Rule 2: Protection headphones -->
-            <div id="advice-rules-headphones" class="advice-item">
+
+            <!-- 7. Email -->
+            <div id="advice-rules-email" class="advice-item">
               <div class="advice-text">
-                <h3 data-i18n="rules_headphones_title">Casque de protection auditive</h3>
-                <p data-i18n="rules_headphones_text">Autoriser l'usage d'un casque audio ou de bouchons auditifs aide les personnes sensibles aux bruits à mieux se concentrer. C'est une stratégie d'adaptation sensorielle essentielle pour les neurodivergents.</p>
+                <h3 data-i18n="rules_email_title">Questions par mail</h3>
+                <p data-i18n="rules_email_text">Indiquer que les étudiants peuvent poser des questions par mail. Certains étudiants TSA peuvent être plus à l'aise pour communiquer par écrit, ce qui leur permet de formuler leurs questions sans la pression de l'instant.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
-                  <circle cx="100" cy="60" r="18" fill="#1B4F8A" class="head-circle"/>
-                  <path d="M 75 60 Q 75 35 100 35 Q 125 35 125 60" stroke="#2D6A4F" stroke-width="4" fill="none" class="headphones-arc"/>
-                  <rect x="70" y="55" width="12" height="18" fill="#2D6A4F" rx="2"/>
-                  <rect x="118" y="55" width="12" height="18" fill="#2D6A4F" rx="2"/>
-                  <text x="100" y="65" font-size="16" fill="white" text-anchor="middle">🎧</text>
-                  <path d="M 50 90 L 150 90" stroke="#1B4F8A" stroke-width="2" stroke-dasharray="3,3" class="sound-wave"/>
+                  <rect x="40" y="35" width="120" height="80" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <polyline points="40,35 100,80 160,35" fill="none" stroke="#1B4F8A" stroke-width="2"/>
+                  <text x="100" y="130" font-size="9" fill="#1B4F8A" text-anchor="middle">✉ Questions bienvenues par email</text>
                 </svg>
               </div>
             </div>
-            
-            <!-- Rule 3: Formal/Casual address -->
+
+            <!-- 8. Breaks -->
+            <div id="advice-rules-breaks" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_breaks_title">Pause à chaque heure</h3>
+                <p data-i18n="rules_breaks_text">Prévoir une pause à chaque heure de cours. Les pauses régulières permettent de gérer la fatigue sensorielle et cognitive, et aident à maintenir la concentration sur la durée.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="50" width="45" height="18" fill="#1B4F8A" rx="3"/>
+                  <text x="42" y="63" font-size="8" fill="white" text-anchor="middle">Cours</text>
+                  <rect x="75" y="50" width="30" height="18" fill="#2D6A4F" rx="3"/>
+                  <text x="90" y="63" font-size="7" fill="white" text-anchor="middle">Pause</text>
+                  <rect x="115" y="50" width="45" height="18" fill="#1B4F8A" rx="3"/>
+                  <text x="137" y="63" font-size="8" fill="white" text-anchor="middle">Cours</text>
+                  <text x="100" y="100" font-size="9" fill="#555" text-anchor="middle">⏱ Toutes les heures</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 9. Teacher Intro -->
+            <div id="advice-rules-intro" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_intro_title">Présentation de l'enseignant</h3>
+                <p data-i18n="rules_intro_text">Se présenter lors du premier cours (parcours, spécialités, coordonnées). Cela permet aux étudiants de mieux situer l'enseignant et facilite la prise de contact ultérieure.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="50" r="25" fill="#1B4F8A"/>
+                  <text x="100" y="55" font-size="20" fill="white" text-anchor="middle">👤</text>
+                  <rect x="50" y="85" width="100" height="45" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="4"/>
+                  <text x="100" y="100" font-size="8" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Pr. Dupont</text>
+                  <text x="100" y="113" font-size="7" fill="#555" text-anchor="middle">contact@univ.fr</text>
+                  <text x="100" y="124" font-size="7" fill="#555" text-anchor="middle">Bureau 204</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 10. Headphones -->
+            <div id="advice-rules-headphones" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_headphones_title">Casque ou lunettes de soleil</h3>
+                <p data-i18n="rules_headphones_text">Informer que le port d'un casque de réduction de bruits ou de lunettes de soleil est autorisé en cours. Ces aménagements sensoriels sont essentiels pour les personnes hypersensibles aux stimuli visuels ou auditifs.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="70" cy="55" r="18" fill="#1B4F8A"/>
+                  <path d="M 48 55 Q 48 32 70 32 Q 92 32 92 55" stroke="#2D6A4F" stroke-width="4" fill="none"/>
+                  <rect x="43" y="50" width="12" height="16" fill="#2D6A4F" rx="2"/>
+                  <rect x="85" y="50" width="12" height="16" fill="#2D6A4F" rx="2"/>
+                  <circle cx="130" cy="55" r="18" fill="#1B4F8A"/>
+                  <rect x="112" y="50" width="36" height="12" fill="#333" rx="6"/>
+                  <circle cx="122" cy="56" r="7" fill="#555" stroke="#333" stroke-width="1"/>
+                  <circle cx="138" cy="56" r="7" fill="#555" stroke="#333" stroke-width="1"/>
+                  <text x="100" y="110" font-size="9" fill="#2D6A4F" text-anchor="middle">✓ Autorisé en cours</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 11. Feedback -->
+            <div id="advice-rules-feedback" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_feedback_title">Retour sur la qualité du cours</h3>
+                <p data-i18n="rules_feedback_text">Indiquer que les étudiants peuvent faire un retour sur la qualité du cours. Cette possibilité permet aux étudiants de s'exprimer sur leurs besoins et contribue à l'amélioration continue de l'enseignement.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="40" y="30" width="120" height="80" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="50" font-size="9" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Feedback</text>
+                  <text x="55" y="72" font-size="18">😐</text>
+                  <text x="85" y="72" font-size="18">🙂</text>
+                  <text x="115" y="72" font-size="18">😊</text>
+                  <text x="55" y="95" font-size="8" fill="#555">○</text>
+                  <text x="85" y="95" font-size="8" fill="#555">○</text>
+                  <text x="115" y="95" font-size="8" fill="#1B4F8A">●</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 12. Recording -->
+            <div id="advice-rules-recording" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_recording_title">Enregistrer le cours</h3>
+                <p data-i18n="rules_recording_text">Préciser si les étudiants peuvent enregistrer le cours (audio ou vidéo). L'enregistrement permet de réécouter le contenu à son rythme, ce qui est particulièrement utile pour le traitement de l'information.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="100" cy="65" r="35" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2"/>
+                  <circle cx="100" cy="65" r="12" fill="#cc0000"/>
+                  <text x="100" y="69" font-size="10" fill="white" text-anchor="middle">REC</text>
+                  <text x="100" y="120" font-size="9" fill="#555" text-anchor="middle">🎙 Enregistrement autorisé ?</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 13. Environment -->
+            <div id="advice-rules-environment" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="rules_environment_title">Luminosité et bruits</h3>
+                <p data-i18n="rules_environment_text">Demander aux étudiants si le niveau de luminosité ou de bruit dans la salle est adapté. Cette attention à l'environnement sensoriel montre une prise en compte des besoins des personnes hypersensibles.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <circle cx="70" cy="60" r="20" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                  <line x1="70" y1="30" x2="70" y2="22" stroke="#FFA500" stroke-width="2"/>
+                  <line x1="70" y1="90" x2="70" y2="98" stroke="#FFA500" stroke-width="2"/>
+                  <line x1="40" y1="60" x2="32" y2="60" stroke="#FFA500" stroke-width="2"/>
+                  <line x1="100" y1="60" x2="108" y2="60" stroke="#FFA500" stroke-width="2"/>
+                  <text x="70" y="64" font-size="12" fill="#333" text-anchor="middle">💡</text>
+                  <rect x="120" y="40" width="50" height="40" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="1.5" rx="3"/>
+                  <text x="145" y="55" font-size="8" fill="#1B4F8A" text-anchor="middle">Volume</text>
+                  <text x="145" y="72" font-size="14" fill="#1B4F8A" text-anchor="middle">🔊</text>
+                  <text x="100" y="125" font-size="8" fill="#555" text-anchor="middle">Vérifier le confort sensoriel</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 14. Interaction mode -->
             <div id="advice-rules-vouvoiement" class="advice-item">
               <div class="advice-text">
-                <h3 data-i18n="rules_vouvoiement_title">Clarifier le ton</h3>
+                <h3 data-i18n="rules_vouvoiement_title">Tutoiement / vouvoiement</h3>
                 <p data-i18n="rules_vouvoiement_text">Clarifier dès le début si on vouvoie ou on tutoie réduit l'ambiguïté sociale. Cette clarification est bénéfique pour les personnes ayant des difficultés avec les codes sociaux implicites.</p>
               </div>
               <div class="advice-illustration">
                 <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
                   <circle cx="60" cy="70" r="15" fill="#1B4F8A"/>
-                  <rect x="50" y="90" width="20" height="25" fill="#1B4F8A"/>
+                  <rect x="50" y="90" width="20" height="25" fill="#1B4F8A" rx="3"/>
                   <circle cx="140" cy="70" r="15" fill="#2D6A4F"/>
-                  <rect x="130" y="90" width="20" height="25" fill="#2D6A4F"/>
-                  <path d="M 75 65 Q 100 50 125 65" stroke="#1B4F8A" stroke-width="2" fill="none" class="dialogue-line"/>
+                  <rect x="130" y="90" width="20" height="25" fill="#2D6A4F" rx="3"/>
+                  <path d="M 75 65 Q 100 50 125 65" stroke="#1B4F8A" stroke-width="2" fill="none"/>
                   <text x="65" y="55" font-size="12" fill="#1B4F8A" text-anchor="middle" font-weight="bold">TU</text>
                   <text x="135" y="55" font-size="12" fill="#2D6A4F" text-anchor="middle" font-weight="bold">VOUS</text>
+                  <text x="100" y="135" font-size="8" fill="#555" text-anchor="middle">? Préciser le mode d'interaction</text>
                 </svg>
               </div>
             </div>
@@ -407,8 +909,331 @@
         <h1 class="section-title" data-i18n="pedagogy_content">Contenu du cours</h1>
         <p class="section-description" data-i18n="pedagogy_content_desc">Structurer le contenu de manière inclusive</p>
         
-        <div class="section-content">
-          <!-- Contenu à remplir -->
+        <div class="advice-container">
+          <!-- LEFT COLUMN - CONTENT LIST -->
+          <div class="advice-list scrollable-list">
+            <button class="advice-btn active" onclick="selectAdvice('content-plan', this)" data-i18n="content_advice_plan">1. Plan du cours à chaque séance</button>
+            <button class="advice-btn" onclick="selectAdvice('content-prerequisites', this)" data-i18n="content_advice_prerequisites">2. Prérequis avant le début du cours</button>
+            <button class="advice-btn" onclick="selectAdvice('content-ppt-before', this)" data-i18n="content_advice_ppt_before">3. PowerPoint détaillé avant la séance</button>
+            <button class="advice-btn" onclick="selectAdvice('content-recap', this)" data-i18n="content_advice_recap">4. Rappel des concepts en fin de cours</button>
+            <button class="advice-btn" onclick="selectAdvice('content-work-links', this)" data-i18n="content_advice_work_links">5. Liens avec le monde du travail</button>
+            <button class="advice-btn" onclick="selectAdvice('content-videos', this)" data-i18n="content_advice_videos">6. Conseils de vidéos en lien avec le cours</button>
+            <button class="advice-btn" onclick="selectAdvice('content-books', this)" data-i18n="content_advice_books">7. Conseils de livres en lien avec le cours</button>
+            <button class="advice-btn" onclick="selectAdvice('content-project-topics', this)" data-i18n="content_advice_project_topics">8. Choix des sujets des projets</button>
+            <button class="advice-btn" onclick="selectAdvice('content-individual-group', this)" data-i18n="content_advice_individual_group">9. Projets individuels ou en groupe</button>
+            <button class="advice-btn" onclick="selectAdvice('content-remote', this)" data-i18n="content_advice_remote">10. Participation à distance via Zoom</button>
+            <button class="advice-btn" onclick="selectAdvice('content-themes', this)" data-i18n="content_advice_themes">11. Choix des thématiques du cours</button>
+            <button class="advice-btn" onclick="selectAdvice('content-eval-methods', this)" data-i18n="content_advice_eval_methods">12. Choix des méthodes d'évaluations</button>
+            <button class="advice-btn" onclick="selectAdvice('content-projects', this)" data-i18n="content_advice_projects">13. Mise en place de projets</button>
+            <button class="advice-btn" onclick="selectAdvice('content-flipped', this)" data-i18n="content_advice_flipped">14. Mise en place d'une classe inversée</button>
+          </div>
+          
+          <!-- RIGHT COLUMN - CONTENT DETAILS -->
+          <div class="advice-content">
+            <!-- 1. Plan du cours -->
+            <div id="advice-content-plan" class="advice-item active">
+              <div class="advice-text">
+                <h3 data-i18n="content_plan_title">Présentation du plan du cours à chaque séance</h3>
+                <p data-i18n="content_plan_text">Présenter le plan du cours en début de chaque séance. Cela permet aux étudiants TSA de se préparer mentalement à la structure de la session et réduit l'anxiété liée à l'imprévisibilité.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="15" width="160" height="120" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="38" font-size="11" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Plan de la séance</text>
+                  <line x1="40" y1="45" x2="160" y2="45" stroke="#ddd" stroke-width="1"/>
+                  <text x="50" y="62" font-size="9" fill="#555">1. Introduction</text>
+                  <text x="50" y="77" font-size="9" fill="#555">2. Partie théorique</text>
+                  <text x="50" y="92" font-size="9" fill="#555">3. Exercices pratiques</text>
+                  <text x="50" y="107" font-size="9" fill="#555">4. Questions / Synthèse</text>
+                  <rect x="42" y="54" width="4" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="42" y="69" width="4" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="42" y="84" width="4" height="4" fill="#1B4F8A" rx="1"/>
+                  <rect x="42" y="99" width="4" height="4" fill="#1B4F8A" rx="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 2. Prérequis -->
+            <div id="advice-content-prerequisites" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_prerequisites_title">Présentation des prérequis avant le début du cours</h3>
+                <p data-i18n="content_prerequisites_text">Communiquer les prérequis nécessaires avant le cours permet aux étudiants de se préparer et d'évaluer leurs connaissances. Cela réduit le stress lié au sentiment de ne pas être au niveau.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="20" width="150" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="42" font-size="11" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Prérequis</text>
+                  <line x1="40" y1="48" x2="160" y2="48" stroke="#ddd" stroke-width="1"/>
+                  <circle cx="50" cy="65" r="6" fill="#2D6A4F"/>
+                  <text x="50" y="68" font-size="8" fill="white" text-anchor="middle">✓</text>
+                  <text x="65" y="68" font-size="9" fill="#555">Bases de statistiques</text>
+                  <circle cx="50" cy="85" r="6" fill="#2D6A4F"/>
+                  <text x="50" y="88" font-size="8" fill="white" text-anchor="middle">✓</text>
+                  <text x="65" y="88" font-size="9" fill="#555">Algèbre linéaire</text>
+                  <circle cx="50" cy="105" r="6" fill="#D4A843"/>
+                  <text x="50" y="108" font-size="8" fill="white" text-anchor="middle">~</text>
+                  <text x="65" y="108" font-size="9" fill="#555">Programmation Python</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3. PowerPoint avant la séance -->
+            <div id="advice-content-ppt-before" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_ppt_before_title">Envoi d'un PowerPoint détaillé avant la séance</h3>
+                <p data-i18n="content_ppt_before_text">Envoyer le support de cours à l'avance permet aux étudiants TSA de se familiariser avec le contenu, de préparer des questions et de réduire la surcharge cognitive pendant le cours.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="30" width="60" height="80" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="35" y="37" width="50" height="8" fill="#1B4F8A" rx="1"/>
+                  <rect x="35" y="50" width="45" height="4" fill="#ccc" rx="1"/>
+                  <rect x="35" y="58" width="40" height="4" fill="#ccc" rx="1"/>
+                  <rect x="35" y="66" width="48" height="4" fill="#ccc" rx="1"/>
+                  <text x="100" y="75" font-size="20" fill="#2D6A4F">→</text>
+                  <rect x="120" y="40" width="50" height="60" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="3"/>
+                  <text x="145" y="65" font-size="8" fill="#1B4F8A" text-anchor="middle">📧 Envoyé</text>
+                  <text x="145" y="80" font-size="8" fill="#555" text-anchor="middle">J-1</text>
+                  <text x="100" y="130" font-size="9" fill="#1B4F8A" text-anchor="middle">Envoi avant la séance</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 4. Rappel des concepts -->
+            <div id="advice-content-recap" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_recap_title">Rappel des concepts traités à la fin du cours</h3>
+                <p data-i18n="content_recap_text">Faire un récapitulatif des concepts abordés en fin de séance aide à consolider l'apprentissage. Pour les étudiants TSA, cela clarifie les points essentiels et facilite l'organisation des connaissances.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="20" width="150" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="42" font-size="11" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Résumé</text>
+                  <line x1="40" y1="48" x2="160" y2="48" stroke="#ddd" stroke-width="1"/>
+                  <text x="50" y="65" font-size="9" fill="#555">• Concept A ✓</text>
+                  <text x="50" y="80" font-size="9" fill="#555">• Concept B ✓</text>
+                  <text x="50" y="95" font-size="9" fill="#555">• Concept C ✓</text>
+                  <text x="50" y="115" font-size="9" fill="#2D6A4F">Points clés à retenir</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 5. Liens monde du travail -->
+            <div id="advice-content-work-links" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_work_links_title">Liens entre le cours et le monde du travail</h3>
+                <p data-i18n="content_work_links_text">Établir des liens entre le contenu du cours et des applications concrètes dans le monde professionnel. Cela aide les étudiants TSA à donner du sens aux apprentissages et à mieux les mémoriser.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="15" y="40" width="70" height="60" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="50" y="65" font-size="9" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Cours</text>
+                  <text x="50" y="80" font-size="8" fill="#555" text-anchor="middle">Théorie</text>
+                  <path d="M 90 70 Q 100 55 110 70" stroke="#2D6A4F" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                  <rect x="115" y="40" width="70" height="60" fill="#e8f0f8" stroke="#2D6A4F" stroke-width="2" rx="4"/>
+                  <text x="150" y="65" font-size="9" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Travail</text>
+                  <text x="150" y="80" font-size="8" fill="#555" text-anchor="middle">Pratique</text>
+                  <text x="100" y="125" font-size="9" fill="#1B4F8A" text-anchor="middle">Donner du sens</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 6. Vidéos -->
+            <div id="advice-content-videos" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_videos_title">Conseils sur des vidéos à regarder en lien avec le cours</h3>
+                <p data-i18n="content_videos_text">Recommander des vidéos complémentaires permet de diversifier les supports d'apprentissage. Les étudiants TSA peuvent bénéficier de la répétition et de la possibilité de revoir le contenu à leur rythme.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="35" y="25" width="130" height="85" fill="#222" stroke="#1B4F8A" stroke-width="2" rx="6"/>
+                  <polygon points="85,55 85,80 110,67" fill="white"/>
+                  <rect x="55" y="92" width="90" height="5" fill="#555" rx="2"/>
+                  <rect x="55" y="92" width="40" height="5" fill="#1B4F8A" rx="2"/>
+                  <text x="100" y="125" font-size="9" fill="#1B4F8A" text-anchor="middle">📹 Ressources vidéo complémentaires</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 7. Livres -->
+            <div id="advice-content-books" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_books_title">Conseils de livres en lien avec le cours</h3>
+                <p data-i18n="content_books_text">Suggérer des lectures complémentaires offre aux étudiants des ressources pour approfondir les sujets. Les étudiants TSA apprécient souvent d'avoir des références écrites pour structurer leur apprentissage.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="40" y="30" width="35" height="80" fill="#1B4F8A" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <rect x="43" y="35" width="29" height="70" fill="#e8f0f8" rx="1"/>
+                  <text x="57" y="70" font-size="7" fill="#1B4F8A" text-anchor="middle" transform="rotate(-90, 57, 70)">Livre 1</text>
+                  <rect x="85" y="35" width="35" height="75" fill="#2D6A4F" stroke="#2D6A4F" stroke-width="1" rx="2"/>
+                  <rect x="88" y="40" width="29" height="65" fill="#e8f8f0" rx="1"/>
+                  <text x="102" y="72" font-size="7" fill="#2D6A4F" text-anchor="middle" transform="rotate(-90, 102, 72)">Livre 2</text>
+                  <rect x="130" y="40" width="35" height="70" fill="#D4A843" stroke="#D4A843" stroke-width="1" rx="2"/>
+                  <rect x="133" y="45" width="29" height="60" fill="#fef9e8" rx="1"/>
+                  <text x="147" y="75" font-size="7" fill="#D4A843" text-anchor="middle" transform="rotate(-90, 147, 75)">Livre 3</text>
+                  <text x="100" y="130" font-size="9" fill="#1B4F8A" text-anchor="middle">📚 Lectures recommandées</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 8. Choix sujets projets -->
+            <div id="advice-content-project-topics" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_project_topics_title">Choix des sujets des projets</h3>
+                <p data-i18n="content_project_topics_text">Permettre aux étudiants de choisir leur sujet de projet favorise l'engagement et la motivation. Pour les étudiants TSA, travailler sur un sujet d'intérêt peut considérablement améliorer la qualité du travail.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="20" width="150" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="42" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Sujets de projets</text>
+                  <line x1="40" y1="48" x2="160" y2="48" stroke="#ddd" stroke-width="1"/>
+                  <circle cx="55" cy="67" r="8" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1"/>
+                  <text x="70" y="70" font-size="8" fill="#555">Sujet A — IA & Santé</text>
+                  <circle cx="55" cy="87" r="8" fill="#1B4F8A" stroke="#1B4F8A" stroke-width="1"/>
+                  <text x="55" y="90" font-size="8" fill="white" text-anchor="middle">✓</text>
+                  <text x="70" y="90" font-size="8" fill="#1B4F8A" font-weight="bold">Sujet B — Accessibilité</text>
+                  <circle cx="55" cy="107" r="8" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1"/>
+                  <text x="70" y="110" font-size="8" fill="#555">Sujet C — Robotique</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 9. Individuel ou groupe -->
+            <div id="advice-content-individual-group" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_individual_group_title">Choix de réaliser les projets individuellement ou en groupe</h3>
+                <p data-i18n="content_individual_group_text">Laisser le choix entre travail individuel et en groupe respecte les préférences sociales de chacun. Certains étudiants TSA peuvent être plus performants en travail individuel, tandis que d'autres bénéficient de la collaboration.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="15" y="30" width="75" height="80" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <circle cx="52" cy="60" r="12" fill="#1B4F8A"/>
+                  <rect x="45" y="75" width="14" height="20" fill="#1B4F8A" rx="3"/>
+                  <text x="52" y="120" font-size="8" fill="#1B4F8A" text-anchor="middle">Individuel</text>
+                  <text x="100" y="75" font-size="14" fill="#555" text-anchor="middle">ou</text>
+                  <rect x="110" y="30" width="75" height="80" fill="#e8f0f8" stroke="#2D6A4F" stroke-width="2" rx="4"/>
+                  <circle cx="135" cy="55" r="10" fill="#2D6A4F"/>
+                  <circle cx="155" cy="55" r="10" fill="#2D6A4F"/>
+                  <circle cx="145" cy="70" r="10" fill="#2D6A4F"/>
+                  <text x="147" y="120" font-size="8" fill="#2D6A4F" text-anchor="middle">Groupe</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 10. Participation à distance -->
+            <div id="advice-content-remote" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_remote_title">Possibilité de participer au cours à distance via Zoom</h3>
+                <p data-i18n="content_remote_text">Offrir la possibilité de suivre le cours à distance permet aux étudiants qui éprouvent des difficultés sensorielles en présentiel de continuer à apprendre dans un environnement qu'ils contrôlent.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="30" y="25" width="140" height="90" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <rect x="40" y="35" width="55" height="40" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <circle cx="67" cy="50" r="8" fill="#1B4F8A"/>
+                  <rect x="60" y="60" width="14" height="10" fill="#1B4F8A" rx="2"/>
+                  <rect x="105" y="35" width="55" height="40" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="2"/>
+                  <circle cx="132" cy="50" r="8" fill="#2D6A4F"/>
+                  <rect x="125" y="60" width="14" height="10" fill="#2D6A4F" rx="2"/>
+                  <text x="100" y="100" font-size="8" fill="#1B4F8A" text-anchor="middle">🖥 Cours hybride disponible</text>
+                  <text x="100" y="130" font-size="9" fill="#555" text-anchor="middle">Présentiel + Distance</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 11. Choix thématiques -->
+            <div id="advice-content-themes" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_themes_title">Choix des thématiques du cours</h3>
+                <p data-i18n="content_themes_text">Impliquer les étudiants dans le choix de certaines thématiques abordées en cours favorise leur engagement. Les étudiants TSA peuvent avoir des intérêts spécifiques dont l'exploration enrichit l'ensemble du groupe.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="20" width="150" height="110" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="38" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Thématiques</text>
+                  <line x1="40" y1="44" x2="160" y2="44" stroke="#ddd" stroke-width="1"/>
+                  <rect x="40" y="52" width="50" height="22" fill="#1B4F8A" rx="10"/>
+                  <text x="65" y="67" font-size="8" fill="white" text-anchor="middle">Écologie</text>
+                  <rect x="95" y="52" width="60" height="22" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="10"/>
+                  <text x="125" y="67" font-size="8" fill="#1B4F8A" text-anchor="middle">Numérique</text>
+                  <rect x="45" y="80" width="55" height="22" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="10"/>
+                  <text x="72" y="95" font-size="8" fill="#1B4F8A" text-anchor="middle">Inclusion</text>
+                  <rect x="105" y="80" width="45" height="22" fill="#2D6A4F" rx="10"/>
+                  <text x="127" y="95" font-size="8" fill="white" text-anchor="middle">Santé</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 12. Méthodes d'évaluations -->
+            <div id="advice-content-eval-methods" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_eval_methods_title">Choix des étudiants des méthodes d'évaluations</h3>
+                <p data-i18n="content_eval_methods_text">Proposer différentes méthodes d'évaluation (oral, écrit, projet, portfolio) et laisser les étudiants choisir. Cela permet aux étudiants TSA de démontrer leurs compétences via le format le plus adapté à leur profil.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="25" y="15" width="150" height="120" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="35" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Évaluations au choix</text>
+                  <line x1="40" y1="42" x2="160" y2="42" stroke="#ddd" stroke-width="1"/>
+                  <rect x="40" y="50" width="55" height="30" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="3"/>
+                  <text x="67" y="69" font-size="8" fill="#1B4F8A" text-anchor="middle">📝 Écrit</text>
+                  <rect x="105" y="50" width="55" height="30" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="3"/>
+                  <text x="132" y="69" font-size="8" fill="#1B4F8A" text-anchor="middle">🗣 Oral</text>
+                  <rect x="40" y="88" width="55" height="30" fill="#1B4F8A" rx="3"/>
+                  <text x="67" y="107" font-size="8" fill="white" text-anchor="middle">💻 Projet</text>
+                  <rect x="105" y="88" width="55" height="30" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="1" rx="3"/>
+                  <text x="132" y="107" font-size="8" fill="#1B4F8A" text-anchor="middle">📂 Portfolio</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 13. Mise en place de projets -->
+            <div id="advice-content-projects" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_projects_title">Mise en place de projets</h3>
+                <p data-i18n="content_projects_text">Intégrer des projets pratiques dans le cours permet d'ancrer les apprentissages. Structurer clairement les étapes, les livrables et les échéances est essentiel pour les étudiants TSA.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="20" y="30" width="160" height="90" fill="#f0f0f0" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="100" y="50" font-size="10" fill="#1B4F8A" text-anchor="middle" font-weight="bold">Projet</text>
+                  <line x1="35" y1="57" x2="165" y2="57" stroke="#ddd" stroke-width="1"/>
+                  <rect x="35" y="65" width="35" height="20" fill="#2D6A4F" rx="3"/>
+                  <text x="52" y="79" font-size="7" fill="white" text-anchor="middle">Étape 1</text>
+                  <rect x="80" y="65" width="35" height="20" fill="#1B4F8A" rx="3"/>
+                  <text x="97" y="79" font-size="7" fill="white" text-anchor="middle">Étape 2</text>
+                  <rect x="125" y="65" width="35" height="20" fill="#D4A843" rx="3"/>
+                  <text x="142" y="79" font-size="7" fill="white" text-anchor="middle">Étape 3</text>
+                  <line x1="70" y1="75" x2="80" y2="75" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
+                  <line x1="115" y1="75" x2="125" y2="75" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
+                  <text x="100" y="105" font-size="8" fill="#555" text-anchor="middle">Jalons clairs et échéances définies</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 14. Classe inversée -->
+            <div id="advice-content-flipped" class="advice-item">
+              <div class="advice-text">
+                <h3 data-i18n="content_flipped_title">Mise en place d'une classe inversée</h3>
+                <p data-i18n="content_flipped_text">La classe inversée permet aux étudiants de découvrir le contenu à leur rythme avant le cours. Pour les étudiants TSA, cela offre plus de temps de traitement et réduit la surcharge pendant les séances en présentiel.</p>
+              </div>
+              <div class="advice-illustration">
+                <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="ppt-illustration">
+                  <rect x="10" y="30" width="80" height="60" fill="#e8f0f8" stroke="#1B4F8A" stroke-width="2" rx="4"/>
+                  <text x="50" y="50" font-size="8" fill="#1B4F8A" text-anchor="middle" font-weight="bold">🏠 Maison</text>
+                  <text x="50" y="65" font-size="7" fill="#555" text-anchor="middle">Vidéos & lectures</text>
+                  <text x="50" y="78" font-size="7" fill="#555" text-anchor="middle">À son rythme</text>
+                  <text x="100" y="65" font-size="14" fill="#2D6A4F" text-anchor="middle">⇄</text>
+                  <rect x="110" y="30" width="80" height="60" fill="#e8f0f8" stroke="#2D6A4F" stroke-width="2" rx="4"/>
+                  <text x="150" y="50" font-size="8" fill="#2D6A4F" text-anchor="middle" font-weight="bold">🏫 Classe</text>
+                  <text x="150" y="65" font-size="7" fill="#555" text-anchor="middle">Exercices pratiques</text>
+                  <text x="150" y="78" font-size="7" fill="#555" text-anchor="middle">Avec l'enseignant</text>
+                  <text x="100" y="115" font-size="9" fill="#1B4F8A" text-anchor="middle">Classe inversée</text>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -605,5 +1430,6 @@
   </div>
 
   <script src="auth.js?v=9"></script>
+  <script src="favorites.js?v=1"></script>
 </body>
 </html>

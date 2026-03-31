@@ -333,6 +333,9 @@ function restorePreferences() {
 // INITIALIZE ON PAGE LOAD
 // ════════════════════════════════════════════════
 document.addEventListener("DOMContentLoaded", function() {
+  // Suppress transitions during initial setup
+  document.body.classList.add("no-transitions");
+
   // Close sidebar modules by default
   document.querySelectorAll(".sidebar-module").forEach(module => {
     module.classList.add("collapsed");
@@ -349,6 +352,13 @@ document.addEventListener("DOMContentLoaded", function() {
   
   // Initialize collapsible sections
   initializeCollapsibleSections();
+
+  // Re-enable transitions after initial render is complete
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      document.body.classList.remove("no-transitions");
+    });
+  });
 });
 
 // ════════════════════════════════════════════════
@@ -595,10 +605,8 @@ document.addEventListener("DOMContentLoaded", function() {
 function initializeCollapsibleSections() {
   // Find all section titles (both h1 and h2) and make them clickable
   const sectionTitles = document.querySelectorAll(".content-section > h1, .content-section > h2");
-  console.log("initializeCollapsibleSections called. Found titles:", sectionTitles.length);
   
   sectionTitles.forEach(title => {
-    console.log("Processing title:", title.textContent);
     // Add accessibility attributes
     title.setAttribute("role", "button");
     title.setAttribute("tabindex", "0");
@@ -806,7 +814,6 @@ setTimeout(function() {
       icon.className = "section-toggle-icon";
       icon.innerHTML = "▼";
       title.appendChild(icon);
-      console.log("Failsafe: Added missing chevron to", title.textContent);
     }
   });
 }, 500);

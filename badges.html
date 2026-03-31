@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UniAccess - Badges</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎓</text></svg>">
   <link rel="stylesheet" href="styles.css?v=9">
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -62,20 +63,20 @@
         <div class="language-selector">
           <div class="custom-select" id="languageSelect">
             <button class="select-toggle" onclick="toggleLanguageDropdown()">
-              <span class="select-label" id="languageLabel">Français</span>
+              <span class="select-label" id="languageLabel">Fr</span>
               <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
             <div class="select-dropdown" id="languageDropdown">
-              <button class="select-option active" onclick="selectLanguage('fr', 'Français')">Français</button>
-              <button class="select-option" onclick="selectLanguage('en', 'English')">English</button>
-              <button class="select-option" onclick="selectLanguage('es', 'Español')">Español</button>
+              <button class="select-option active" onclick="selectLanguage('fr', 'Fr')">Fr</button>
+              <button class="select-option" onclick="selectLanguage('en', 'En')">En</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Es')">Es</button>
             </div>
           </div>
         </div>
 
-        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion">
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion" style="display:none">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-i18n="auth_login">Connexion</span>
         </button>
@@ -92,6 +93,10 @@
             <a href="recommandations.html" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <a href="favoris.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span data-i18n="auth_favorites">Favoris</span>
             </a>
             <button onclick="authLogout()" class="auth-dropdown-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -134,7 +139,7 @@
         </div>
         <div class="badges-stat-divider"></div>
         <div class="badges-stat">
-          <span class="badges-stat-number" id="badgesTotal">6</span>
+          <span class="badges-stat-number" id="badgesTotal">8</span>
           <span class="badges-stat-label" data-i18n="badges_total">Total</span>
         </div>
         <div class="badges-stat-divider"></div>
@@ -346,6 +351,73 @@
         </div>
       </div>
 
+      <!-- Badge 7: Premier Quiz -->
+      <div class="badge-card locked" id="badge-premier-quiz">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Question mark circle -->
+            <circle cx="60" cy="55" r="40" fill="#E8F5E9" stroke="#2D6A4F" stroke-width="3"/>
+            <text x="60" y="72" font-family="Arial" font-size="42" font-weight="bold" fill="#2D6A4F" text-anchor="middle">?</text>
+            <!-- Checkmark -->
+            <circle cx="88" cy="85" r="18" fill="#2D6A4F" stroke="white" stroke-width="2"/>
+            <path d="M80 85 L86 91 L97 80" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Sparkle -->
+            <polygon points="25,18 27,24 33,24 28,28 30,34 25,30 20,34 22,28 17,24 23,24" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_quiz_first_name">Premier Quiz</h3>
+          <p class="badge-desc" data-i18n="badge_quiz_first_desc">Répondez correctement à votre premier quiz du jour</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-premier-quiz" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-premier-quiz">0 / 1</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Badge 8: Samuel Etienne -->
+      <div class="badge-card locked" id="badge-samuel-etienne">
+        <div class="badge-icon">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Trophy -->
+            <path d="M40 30 L80 30 L78 65 Q75 80 60 85 Q45 80 42 65Z" fill="#FFD700" stroke="#D4A017" stroke-width="2"/>
+            <!-- Trophy handles -->
+            <path d="M40 38 Q22 38 22 52 Q22 62 36 62" fill="none" stroke="#D4A017" stroke-width="3" stroke-linecap="round"/>
+            <path d="M80 38 Q98 38 98 52 Q98 62 84 62" fill="none" stroke="#D4A017" stroke-width="3" stroke-linecap="round"/>
+            <!-- Base -->
+            <rect x="50" y="85" width="20" height="8" rx="2" fill="#D4A017"/>
+            <rect x="42" y="93" width="36" height="6" rx="3" fill="#D4A017"/>
+            <!-- 10 text -->
+            <text x="60" y="62" font-family="Arial" font-size="22" font-weight="bold" fill="#8B6914" text-anchor="middle">10</text>
+            <!-- Question marks -->
+            <text x="30" y="22" font-size="14" fill="#FFD700" text-anchor="middle">?</text>
+            <text x="90" y="22" font-size="14" fill="#FFD700" text-anchor="middle">?</text>
+            <!-- Stars -->
+            <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" fill="#FFD700"/>
+            <circle cx="18" cy="30" r="3" fill="#FFD700"/>
+            <circle cx="102" cy="30" r="3" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="badge-info">
+          <h3 class="badge-name" data-i18n="badge_quiz_champion_name">Samuel Étienne</h3>
+          <p class="badge-desc" data-i18n="badge_quiz_champion_desc">Répondez correctement à 10 quiz du jour</p>
+          <div class="badge-progress">
+            <div class="badge-progress-bar">
+              <div class="badge-progress-fill" id="progress-samuel-etienne" style="width: 0%"></div>
+            </div>
+            <span class="badge-progress-text" id="progress-text-samuel-etienne">0 / 10</span>
+          </div>
+        </div>
+        <div class="badge-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2D6A4F"/><path d="M7 12.5L10.5 16L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
     </div>
 
     <!-- Not logged in state -->
@@ -460,28 +532,31 @@
           if (grid) grid.style.display = '';
           if (prompt) prompt.style.display = 'none';
 
-          // Load user rating count from Firestore
-          db.collection('userRatings').doc(user.uid).get().then(function(doc) {
-            var ratingCount = 0;
-            if (doc.exists && doc.data().ratings) {
-              ratingCount = Object.keys(doc.data().ratings).length;
-            }
-            // Also load recommendation count
-            return db.collection('toolProposals').where('userId', '==', user.uid).get().then(function(snapshot) {
-              var recoCount = snapshot.size;
-              var atypieRecoCount = 0;
-              snapshot.forEach(function(doc) {
-                if (doc.data().isAtypieLabeled) atypieRecoCount++;
-              });
-              updateBadgeUI(ratingCount, recoCount, atypieRecoCount);
-            });
-          }).catch(function() {
-            updateBadgeUI(0, 0, 0);
+          // Load all badge data in parallel — each query independent so one failure doesn't reset all
+          var ratingPromise = db.collection('userRatings').doc(user.uid).get().then(function(doc) {
+            if (doc.exists && doc.data().ratings) return Object.keys(doc.data().ratings).length;
+            return 0;
+          }).catch(function() { return 0; });
+
+          var recoPromise = db.collection('toolProposals').where('userId', '==', user.uid).get().then(function(snapshot) {
+            var recoCount = snapshot.size;
+            var atypieRecoCount = 0;
+            snapshot.forEach(function(d) { if (d.data().isAtypieLabeled) atypieRecoCount++; });
+            return { recoCount: recoCount, atypieRecoCount: atypieRecoCount };
+          }).catch(function() { return { recoCount: 0, atypieRecoCount: 0 }; });
+
+          var quizPromise = db.collection('quizResults').doc(user.uid).get().then(function(quizDoc) {
+            if (quizDoc.exists) return quizDoc.data().correctCount || 0;
+            return 0;
+          }).catch(function() { return 0; });
+
+          Promise.all([ratingPromise, recoPromise, quizPromise]).then(function(results) {
+            updateBadgeUI(results[0], results[1].recoCount, results[1].atypieRecoCount, results[2]);
           });
         });
       }
 
-      function updateBadgeUI(ratingCount, recoCount, atypieRecoCount) {
+      function updateBadgeUI(ratingCount, recoCount, atypieRecoCount, quizCorrect) {
         // Update stats
         var countEl = document.getElementById('badgesRatingCount');
         if (countEl) countEl.textContent = ratingCount;
@@ -493,7 +568,9 @@
           { id: 'nouveau-reco', required: 1, count: recoCount },
           { id: 'zizou-reco', required: 10, count: recoCount },
           { id: 'atypique', required: 1, count: atypieRecoCount },
-          { id: 'atypie-zizou', required: 10, count: atypieRecoCount }
+          { id: 'atypie-zizou', required: 10, count: atypieRecoCount },
+          { id: 'premier-quiz', required: 1, count: quizCorrect },
+          { id: 'samuel-etienne', required: 10, count: quizCorrect }
         ];
 
         var unlocked = 0;

@@ -22,6 +22,12 @@ const translations = {
     lang_en: "English",
     lang_es: "Español",
     
+    // Quiz du jour
+    quiz_title: "Le Quiz du Jour",
+    quiz_subtitle: "Testez vos connaissances sur l'inclusion universitaire",
+    quiz_already_played: "Vous avez déjà répondu au quiz d'aujourd'hui ! Revenez demain pour une nouvelle question.",
+    quiz_learn_more: "En savoir plus →",
+
     // Home page
     home_title: "Bienvenue sur UniAccess",
     home_description: "Construire une université inclusive pour tous",
@@ -291,9 +297,9 @@ const translations = {
     engagement: "Engagement",
     
     // PowerPoint Advice
-    ppt_advice_pagenum: "1. Insérer le numéro de page",
-    ppt_advice_breadcrumb: "2. Insérer un fil d'Ariane",
-    ppt_advice_image: "3. Insérer une seule image par slide",
+    ppt_advice_pagenum: "11. Insérer le numéro de page",
+    ppt_advice_breadcrumb: "16. Insérer un fil d'Ariane",
+    ppt_advice_image: "18. Insérer une seule image par slide",
     ppt_pagenum_title: "Numéro de page",
     ppt_pagenum_text: "Insérer un numéro de page à chaque slide aide les étudiants à savoir où ils en sont dans la présentation. Cela est particulièrement utile pour les personnes ayant des troubles de l'attention ou de la mémoire de travail.",
     ppt_breadcrumb_title: "Fil d'Ariane",
@@ -302,9 +308,9 @@ const translations = {
     ppt_image_text: "Limiter le nombre d'images à une par slide évite la surcharge visuelle et améliore la compréhension. Les images doivent être pertinentes et avoir une description textuelle.",
     
     // Rules Advice
-    rules_advice_leave: "1. Sortir de cours sans le demander",
-    rules_advice_headphones: "2. Porter un casque audio de protection",
-    rules_advice_vouvoiement: "3. Préciser vouvoiement/tutoiement",
+    rules_advice_leave: "6. Sortir de cours sans le demander",
+    rules_advice_headphones: "10. Porter un casque audio de protection",
+    rules_advice_vouvoiement: "14. Préciser vouvoiement/tutoiement",
     rules_leave_title: "Liberté de mouvement",
     rules_leave_text: "Permettre aux étudiants de sortir sans demander réduit l'anxiété et facilite la gestion de besoins sensoriels ou médicaux. C'est une accommodation importante pour les personnes avec troubles de l'attention ou autisme.",
     rules_headphones_title: "Casque de protection auditive",
@@ -312,6 +318,50 @@ const translations = {
     rules_vouvoiement_title: "Clarifier le ton",
     rules_vouvoiement_text: "Clarifier dès le début si on vouvoie ou on tutoie réduit l'ambiguïté sociale. Cette clarification est bénéfique pour les personnes ayant des difficultés avec les codes sociaux implicites.",
     
+    // Course Content Advice
+    content_advice_plan: "1. Plan du cours à chaque séance",
+    content_advice_prerequisites: "2. Prérequis avant le début du cours",
+    content_advice_ppt_before: "3. PowerPoint détaillé avant la séance",
+    content_advice_recap: "4. Rappel des concepts en fin de cours",
+    content_advice_work_links: "5. Liens avec le monde du travail",
+    content_advice_videos: "6. Conseils de vidéos en lien avec le cours",
+    content_advice_books: "7. Conseils de livres en lien avec le cours",
+    content_advice_project_topics: "8. Choix des sujets des projets",
+    content_advice_individual_group: "9. Projets individuels ou en groupe",
+    content_advice_remote: "10. Participation à distance via Zoom",
+    content_advice_themes: "11. Choix des thématiques du cours",
+    content_advice_eval_methods: "12. Choix des méthodes d'évaluations",
+    content_advice_projects: "13. Mise en place de projets",
+    content_advice_flipped: "14. Mise en place d'une classe inversée",
+    content_plan_title: "Présentation du plan du cours à chaque séance",
+    content_plan_text: "Présenter le plan du cours en début de chaque séance. Cela permet aux étudiants TSA de se préparer mentalement à la structure de la session et réduit l'anxiété liée à l'imprévisibilité.",
+    content_prerequisites_title: "Présentation des prérequis avant le début du cours",
+    content_prerequisites_text: "Communiquer les prérequis nécessaires avant le cours permet aux étudiants de se préparer et d'évaluer leurs connaissances. Cela réduit le stress lié au sentiment de ne pas être au niveau.",
+    content_ppt_before_title: "Envoi d'un PowerPoint détaillé avant la séance",
+    content_ppt_before_text: "Envoyer le support de cours à l'avance permet aux étudiants TSA de se familiariser avec le contenu, de préparer des questions et de réduire la surcharge cognitive pendant le cours.",
+    content_recap_title: "Rappel des concepts traités à la fin du cours",
+    content_recap_text: "Faire un récapitulatif des concepts abordés en fin de séance aide à consolider l'apprentissage. Pour les étudiants TSA, cela clarifie les points essentiels et facilite l'organisation des connaissances.",
+    content_work_links_title: "Liens entre le cours et le monde du travail",
+    content_work_links_text: "Établir des liens entre le contenu du cours et des applications concrètes dans le monde professionnel. Cela aide les étudiants TSA à donner du sens aux apprentissages et à mieux les mémoriser.",
+    content_videos_title: "Conseils sur des vidéos à regarder en lien avec le cours",
+    content_videos_text: "Recommander des vidéos complémentaires permet de diversifier les supports d'apprentissage. Les étudiants TSA peuvent bénéficier de la répétition et de la possibilité de revoir le contenu à leur rythme.",
+    content_books_title: "Conseils de livres en lien avec le cours",
+    content_books_text: "Suggérer des lectures complémentaires offre aux étudiants des ressources pour approfondir les sujets. Les étudiants TSA apprécient souvent d'avoir des références écrites pour structurer leur apprentissage.",
+    content_project_topics_title: "Choix des sujets des projets",
+    content_project_topics_text: "Permettre aux étudiants de choisir leur sujet de projet favorise l'engagement et la motivation. Pour les étudiants TSA, travailler sur un sujet d'intérêt peut considérablement améliorer la qualité du travail.",
+    content_individual_group_title: "Choix de réaliser les projets individuellement ou en groupe",
+    content_individual_group_text: "Laisser le choix entre travail individuel et en groupe respecte les préférences sociales de chacun. Certains étudiants TSA peuvent être plus performants en travail individuel, tandis que d'autres bénéficient de la collaboration.",
+    content_remote_title: "Possibilité de participer au cours à distance via Zoom",
+    content_remote_text: "Offrir la possibilité de suivre le cours à distance permet aux étudiants qui éprouvent des difficultés sensorielles en présentiel de continuer à apprendre dans un environnement qu'ils contrôlent.",
+    content_themes_title: "Choix des thématiques du cours",
+    content_themes_text: "Impliquer les étudiants dans le choix de certaines thématiques abordées en cours favorise leur engagement. Les étudiants TSA peuvent avoir des intérêts spécifiques dont l'exploration enrichit l'ensemble du groupe.",
+    content_eval_methods_title: "Choix des étudiants des méthodes d'évaluations",
+    content_eval_methods_text: "Proposer différentes méthodes d'évaluation (oral, écrit, projet, portfolio) et laisser les étudiants choisir. Cela permet aux étudiants TSA de démontrer leurs compétences via le format le plus adapté à leur profil.",
+    content_projects_title: "Mise en place de projets",
+    content_projects_text: "Intégrer des projets pratiques dans le cours permet d'ancrer les apprentissages. Structurer clairement les étapes, les livrables et les échéances est essentiel pour les étudiants TSA.",
+    content_flipped_title: "Mise en place d'une classe inversée",
+    content_flipped_text: "La classe inversée permet aux étudiants de découvrir le contenu à leur rythme avant le cours. Pour les étudiants TSA, cela offre plus de temps de traitement et réduit la surcharge pendant les séances en présentiel.",
+
     // Digital Applications Page
     digital_apps: "Applications numériques",
     app_learning_title: "Outils numériques pour l'apprentissage",
@@ -573,6 +623,10 @@ const translations = {
     badge_atypique_desc: "Recommandez un outil avec le label Atypie Friendly",
     badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
     badge_atypie_zizou_desc: "Effectuez 10 recommandations sur des outils avec le label Atypie Friendly",
+    badge_quiz_first_name: "Premier Quiz",
+    badge_quiz_first_desc: "Répondez correctement à votre premier quiz du jour",
+    badge_quiz_champion_name: "Samuel Étienne",
+    badge_quiz_champion_desc: "Répondez correctement à 10 quiz du jour",
 
     // Propose tool
     propose_btn: "Proposer un outil",
@@ -616,6 +670,16 @@ const translations = {
     recos_count_label: "Propositions envoyées",
     recos_empty: "Vous n'avez pas encore proposé d'outil.",
     recos_empty_hint: "Utilisez le bouton « Proposer un outil » sur les pages du site pour partager vos découvertes !",
+
+    // Favorites page
+    auth_favorites: "Favoris",
+    fav_title: "Mes Favoris",
+    fav_subtitle: "Les éléments que vous avez sauvegardés",
+    fav_count_label: "favoris",
+    fav_filter_all: "Tous",
+    fav_empty: "Vous n'avez pas encore de favoris.",
+    fav_empty_hint: "Cliquez sur le ♡ sur les éléments des différentes pages pour les ajouter ici.",
+    fav_login_required: "Connectez-vous pour voir vos favoris",
     recos_login_required: "Connectez-vous pour voir vos recommandations",
   },
   
@@ -641,6 +705,12 @@ const translations = {
     lang_en: "English",
     lang_es: "Español",
     
+    // Quiz of the Day
+    quiz_title: "Quiz of the Day",
+    quiz_subtitle: "Test your knowledge on university inclusion",
+    quiz_already_played: "You have already answered today's quiz! Come back tomorrow for a new question.",
+    quiz_learn_more: "Learn more →",
+
     // Home page
     home_title: "Welcome to UniAccess",
     home_description: "Building an inclusive university for all",
@@ -887,9 +957,9 @@ const translations = {
     engagement: "Engagement",
     
     // PowerPoint Advice
-    ppt_advice_pagenum: "1. Insert page number",
-    ppt_advice_breadcrumb: "2. Insert a breadcrumb trail",
-    ppt_advice_image: "3. Insert only one image per slide",
+    ppt_advice_pagenum: "11. Insert page number",
+    ppt_advice_breadcrumb: "16. Insert a breadcrumb trail",
+    ppt_advice_image: "18. Insert only one image per slide",
     ppt_pagenum_title: "Page Number",
     ppt_pagenum_text: "Inserting a page number on each slide helps students know where they are in the presentation. This is particularly useful for people with attention disorders or working memory issues.",
     ppt_breadcrumb_title: "Breadcrumb Trail",
@@ -898,9 +968,9 @@ const translations = {
     ppt_image_text: "Limiting the number of images to one per slide prevents visual overload and improves comprehension. Images should be relevant and have text descriptions.",
     
     // Rules Advice
-    rules_advice_leave: "1. Leave class without asking",
-    rules_advice_headphones: "2. Wear protective headphones",
-    rules_advice_vouvoiement: "3. Clarify formal/casual address",
+    rules_advice_leave: "6. Leave class without asking",
+    rules_advice_headphones: "10. Wear protective headphones",
+    rules_advice_vouvoiement: "14. Clarify formal/casual address",
     rules_leave_title: "Freedom of Movement",
     rules_leave_text: "Allowing students to leave without asking reduces anxiety and facilitates managing sensory or medical needs. This is an important accommodation for people with ADHD or autism.",
     rules_headphones_title: "Hearing Protection Headphones",
@@ -908,6 +978,50 @@ const translations = {
     rules_vouvoiement_title: "Clarify Tone",
     rules_vouvoiement_text: "Clarifying from the start whether to use formal or casual address reduces social ambiguity. This clarification benefits people with difficulties understanding implicit social codes.",
     
+    // Course Content Advice
+    content_advice_plan: "1. Course plan each session",
+    content_advice_prerequisites: "2. Prerequisites before class",
+    content_advice_ppt_before: "3. Detailed slides before session",
+    content_advice_recap: "4. Concept recap at end of class",
+    content_advice_work_links: "5. Links to the professional world",
+    content_advice_videos: "6. Recommended videos",
+    content_advice_books: "7. Recommended books",
+    content_advice_project_topics: "8. Choice of project topics",
+    content_advice_individual_group: "9. Individual or group projects",
+    content_advice_remote: "10. Remote participation via Zoom",
+    content_advice_themes: "11. Choice of course themes",
+    content_advice_eval_methods: "12. Choice of assessment methods",
+    content_advice_projects: "13. Project-based learning",
+    content_advice_flipped: "14. Flipped classroom",
+    content_plan_title: "Course plan presented each session",
+    content_plan_text: "Present the course plan at the beginning of each session. This allows ASD students to mentally prepare for the session structure and reduces anxiety related to unpredictability.",
+    content_prerequisites_title: "Prerequisites presented before the course",
+    content_prerequisites_text: "Communicating necessary prerequisites before the course allows students to prepare and assess their knowledge. This reduces stress related to feeling unprepared.",
+    content_ppt_before_title: "Detailed slides sent before the session",
+    content_ppt_before_text: "Sending course materials in advance allows ASD students to familiarize themselves with content, prepare questions, and reduce cognitive overload during class.",
+    content_recap_title: "Concept recap at the end of class",
+    content_recap_text: "Summarizing concepts at the end of a session helps consolidate learning. For ASD students, this clarifies key points and facilitates knowledge organization.",
+    content_work_links_title: "Links between the course and the professional world",
+    content_work_links_text: "Establishing connections between course content and real-world applications helps ASD students find meaning in their learning and improve memorization.",
+    content_videos_title: "Recommended videos related to the course",
+    content_videos_text: "Recommending complementary videos diversifies learning materials. ASD students benefit from repetition and the ability to review content at their own pace.",
+    content_books_title: "Recommended books related to the course",
+    content_books_text: "Suggesting complementary readings provides students with resources to deepen their understanding. ASD students often appreciate having written references to structure their learning.",
+    content_project_topics_title: "Choice of project topics",
+    content_project_topics_text: "Allowing students to choose their project topic promotes engagement and motivation. For ASD students, working on a topic of interest can significantly improve work quality.",
+    content_individual_group_title: "Choice between individual and group projects",
+    content_individual_group_text: "Offering the choice between individual and group work respects each person's social preferences. Some ASD students perform better individually, while others benefit from collaboration.",
+    content_remote_title: "Option to attend class remotely via Zoom",
+    content_remote_text: "Offering remote attendance allows students experiencing sensory difficulties in person to continue learning in an environment they control.",
+    content_themes_title: "Choice of course themes",
+    content_themes_text: "Involving students in choosing some course themes promotes engagement. ASD students may have specific interests whose exploration enriches the entire group.",
+    content_eval_methods_title: "Student choice of assessment methods",
+    content_eval_methods_text: "Offering different assessment methods (oral, written, project, portfolio) and letting students choose allows ASD students to demonstrate their skills in the format best suited to their profile.",
+    content_projects_title: "Project-based learning",
+    content_projects_text: "Integrating practical projects into the course anchors learning. Clearly structuring stages, deliverables, and deadlines is essential for ASD students.",
+    content_flipped_title: "Flipped classroom implementation",
+    content_flipped_text: "The flipped classroom allows students to discover content at their own pace before class. For ASD students, this provides more processing time and reduces overload during in-person sessions.",
+
     // Digital Applications Page
     app_learning_title: "Digital Tools for Learning",
     app_learning_desc: "Discover the best applications to optimize your note-taking, homework, and studying.",
@@ -1191,6 +1305,10 @@ const translations = {
     badge_atypique_desc: "Recommend a tool with the Atypie Friendly label",
     badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
     badge_atypie_zizou_desc: "Make 10 recommendations on tools with the Atypie Friendly label",
+    badge_quiz_first_name: "First Quiz",
+    badge_quiz_first_desc: "Answer your first daily quiz correctly",
+    badge_quiz_champion_name: "Samuel Étienne",
+    badge_quiz_champion_desc: "Answer 10 daily quizzes correctly",
 
     // Propose tool
     propose_btn: "Propose a tool",
@@ -1235,6 +1353,16 @@ const translations = {
     recos_empty: "You haven't proposed any tools yet.",
     recos_empty_hint: "Use the 'Propose a tool' button on site pages to share your discoveries!",
     recos_login_required: "Log in to view your recommendations",
+
+    // Favorites page
+    auth_favorites: "Favorites",
+    fav_title: "My Favorites",
+    fav_subtitle: "Items you have saved",
+    fav_count_label: "favorites",
+    fav_filter_all: "All",
+    fav_empty: "You don't have any favorites yet.",
+    fav_empty_hint: "Click the ♡ on elements across pages to add them here.",
+    fav_login_required: "Log in to view your favorites",
   },
   
   es: {
@@ -1256,6 +1384,12 @@ const translations = {
     lang_en: "English",
     lang_es: "Español",
     
+    // Quiz del día
+    quiz_title: "Quiz del Día",
+    quiz_subtitle: "Pon a prueba tus conocimientos sobre la inclusión universitaria",
+    quiz_already_played: "¡Ya respondiste el quiz de hoy! Vuelve mañana para una nueva pregunta.",
+    quiz_learn_more: "Saber más →",
+
     // Home page
     home_title: "Bienvenido a UniAccess",
     home_description: "Construir una universidad inclusiva para todos",
@@ -1502,9 +1636,9 @@ const translations = {
     engagement: "Engagement",
     
     // PowerPoint Advice
-    ppt_advice_pagenum: "1. Insertar número de página",
-    ppt_advice_breadcrumb: "2. Insertar una ruta de navegación",
-    ppt_advice_image: "3. Insertar solo una imagen por diapositiva",
+    ppt_advice_pagenum: "11. Insertar número de página",
+    ppt_advice_breadcrumb: "16. Insertar una ruta de navegación",
+    ppt_advice_image: "18. Insertar solo una imagen por diapositiva",
     ppt_pagenum_title: "Número de página",
     ppt_pagenum_text: "Insertar un número de página en cada diapositiva ayuda a los estudiantes a saber dónde están en la presentación. Esto es particularmente útil para personas con trastornos de atención o problemas de memoria de trabajo.",
     ppt_breadcrumb_title: "Ruta de navegación",
@@ -1513,9 +1647,9 @@ const translations = {
     ppt_image_text: "Limitar el número de imágenes a una por diapositiva previene la sobrecarga visual y mejora la comprensión. Las imágenes deben ser relevantes y tener descripciones de texto.",
     
     // Rules Advice
-    rules_advice_leave: "1. Salir de clase sin pedir permiso",
-    rules_advice_headphones: "2. Usar auriculares de protección",
-    rules_advice_vouvoiement: "3. Aclarar formalidad/informalidad",
+    rules_advice_leave: "6. Salir de clase sin pedir permiso",
+    rules_advice_headphones: "10. Usar auriculares de protección",
+    rules_advice_vouvoiement: "14. Aclarar formalidad/informalidad",
     rules_leave_title: "Libertad de movimiento",
     rules_leave_text: "Permitir que los estudiantes salgan sin pedir reduce la ansiedad y facilita la gestión de necesidades sensoriales o médicas. Esta es una adaptación importante para personas con TDAH o autismo.",
     rules_headphones_title: "Auriculares de protección auditiva",
@@ -1523,6 +1657,50 @@ const translations = {
     rules_vouvoiement_title: "Aclarar el tono",
     rules_vouvoiement_text: "Aclarar desde el principio si se debe usar lenguaje formal o informal reduce la ambigüedad social. Esta clarificación beneficia a personas con dificultades para entender códigos sociales implícitos.",
     
+    // Course Content Advice
+    content_advice_plan: "1. Plan del curso en cada sesión",
+    content_advice_prerequisites: "2. Prerrequisitos antes de clase",
+    content_advice_ppt_before: "3. Diapositivas detalladas antes de la sesión",
+    content_advice_recap: "4. Repaso de conceptos al final",
+    content_advice_work_links: "5. Vínculos con el mundo laboral",
+    content_advice_videos: "6. Vídeos recomendados",
+    content_advice_books: "7. Libros recomendados",
+    content_advice_project_topics: "8. Elección de temas de proyectos",
+    content_advice_individual_group: "9. Proyectos individuales o en grupo",
+    content_advice_remote: "10. Participación a distancia vía Zoom",
+    content_advice_themes: "11. Elección de temáticas del curso",
+    content_advice_eval_methods: "12. Elección de métodos de evaluación",
+    content_advice_projects: "13. Aprendizaje basado en proyectos",
+    content_advice_flipped: "14. Clase invertida",
+    content_plan_title: "Presentación del plan del curso en cada sesión",
+    content_plan_text: "Presentar el plan del curso al inicio de cada sesión permite a los estudiantes con TEA prepararse mentalmente para la estructura y reduce la ansiedad relacionada con la imprevisibilidad.",
+    content_prerequisites_title: "Presentación de prerrequisitos antes del curso",
+    content_prerequisites_text: "Comunicar los prerrequisitos necesarios antes del curso permite a los estudiantes prepararse y evaluar sus conocimientos. Esto reduce el estrés relacionado con sentirse no preparado.",
+    content_ppt_before_title: "Envío de diapositivas detalladas antes de la sesión",
+    content_ppt_before_text: "Enviar el material del curso con antelación permite a los estudiantes con TEA familiarizarse con el contenido, preparar preguntas y reducir la sobrecarga cognitiva durante la clase.",
+    content_recap_title: "Repaso de conceptos al final de la clase",
+    content_recap_text: "Hacer un resumen de conceptos al final de la sesión ayuda a consolidar el aprendizaje. Para los estudiantes con TEA, esto clarifica los puntos esenciales y facilita la organización del conocimiento.",
+    content_work_links_title: "Vínculos entre el curso y el mundo laboral",
+    content_work_links_text: "Establecer vínculos entre el contenido del curso y aplicaciones concretas en el mundo profesional ayuda a los estudiantes con TEA a dar sentido a los aprendizajes y mejorar la memorización.",
+    content_videos_title: "Consejos sobre vídeos relacionados con el curso",
+    content_videos_text: "Recomendar vídeos complementarios permite diversificar los materiales de aprendizaje. Los estudiantes con TEA se benefician de la repetición y la posibilidad de revisar el contenido a su ritmo.",
+    content_books_title: "Consejos de libros relacionados con el curso",
+    content_books_text: "Sugerir lecturas complementarias ofrece a los estudiantes recursos para profundizar. Los estudiantes con TEA aprecian tener referencias escritas para estructurar su aprendizaje.",
+    content_project_topics_title: "Elección de temas de proyectos",
+    content_project_topics_text: "Permitir a los estudiantes elegir su tema de proyecto favorece el compromiso y la motivación. Para los estudiantes con TEA, trabajar en un tema de interés puede mejorar significativamente la calidad del trabajo.",
+    content_individual_group_title: "Proyectos individuales o en grupo",
+    content_individual_group_text: "Ofrecer la elección entre trabajo individual y en grupo respeta las preferencias sociales de cada uno. Algunos estudiantes con TEA rinden mejor individualmente, mientras que otros se benefician de la colaboración.",
+    content_remote_title: "Participación a distancia vía Zoom",
+    content_remote_text: "Ofrecer la posibilidad de asistir a distancia permite a los estudiantes con dificultades sensoriales en presencial continuar aprendiendo en un entorno que controlan.",
+    content_themes_title: "Elección de temáticas del curso",
+    content_themes_text: "Involucrar a los estudiantes en la elección de algunas temáticas del curso favorece su compromiso. Los estudiantes con TEA pueden tener intereses específicos cuya exploración enriquece a todo el grupo.",
+    content_eval_methods_title: "Elección de métodos de evaluación por los estudiantes",
+    content_eval_methods_text: "Proponer diferentes métodos de evaluación (oral, escrito, proyecto, portafolio) y dejar elegir a los estudiantes permite a los estudiantes con TEA demostrar sus competencias en el formato más adaptado a su perfil.",
+    content_projects_title: "Aprendizaje basado en proyectos",
+    content_projects_text: "Integrar proyectos prácticos en el curso permite anclar los aprendizajes. Estructurar claramente las etapas, los entregables y los plazos es esencial para los estudiantes con TEA.",
+    content_flipped_title: "Implementación de una clase invertida",
+    content_flipped_text: "La clase invertida permite a los estudiantes descubrir el contenido a su ritmo antes de la clase. Para los estudiantes con TEA, esto ofrece más tiempo de procesamiento y reduce la sobrecarga durante las sesiones presenciales.",
+
     // Digital Applications Page
     app_learning_title: "Herramientas Digitales para el Aprendizaje",
     app_learning_desc: "Descubre las mejores aplicaciones para optimizar tu toma de notas, deberes y estudio.",
@@ -1806,6 +1984,10 @@ const translations = {
     badge_atypique_desc: "Recomienda una herramienta con la etiqueta Atypie Friendly",
     badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
     badge_atypie_zizou_desc: "Realiza 10 recomendaciones sobre herramientas con la etiqueta Atypie Friendly",
+    badge_quiz_first_name: "Primer Quiz",
+    badge_quiz_first_desc: "Responde correctamente a tu primer quiz del día",
+    badge_quiz_champion_name: "Samuel Étienne",
+    badge_quiz_champion_desc: "Responde correctamente a 10 quiz del día",
 
     // Propose tool
     propose_btn: "Proponer una herramienta",
@@ -1850,6 +2032,16 @@ const translations = {
     recos_empty: "Aún no has propuesto ninguna herramienta.",
     recos_empty_hint: "¡Usa el botón 'Proponer una herramienta' en las páginas del sitio para compartir tus descubrimientos!",
     recos_login_required: "Inicia sesión para ver tus recomendaciones",
+
+    // Favorites page
+    auth_favorites: "Favoritos",
+    fav_title: "Mis Favoritos",
+    fav_subtitle: "Los elementos que has guardado",
+    fav_count_label: "favoritos",
+    fav_filter_all: "Todos",
+    fav_empty: "Aún no tienes favoritos.",
+    fav_empty_hint: "Haz clic en el ♡ en los elementos de las diferentes páginas para agregarlos aquí.",
+    fav_login_required: "Inicia sesión para ver tus favoritos",
   },
 
   // ════════════════════════════════════════════════
@@ -1862,6 +2054,12 @@ const translations = {
   //   - Exemples concrets
   // ════════════════════════════════════════════════
   falc: {
+    // Quiz du jour
+    quiz_title: "Le Quiz du Jour",
+    quiz_subtitle: "Testez ce que vous savez sur l'université accessible",
+    quiz_already_played: "Vous avez déjà joué aujourd'hui. Revenez demain pour une nouvelle question.",
+    quiz_learn_more: "Pour en savoir plus →",
+
     // Accueil
     home_title: "Bienvenue sur UniAccess",
     home_description: "Une université pour tout le monde",
@@ -1901,6 +2099,50 @@ const translations = {
     rules_leave_text: "Laissez les étudiants sortir de cours sans demander la permission. Cela aide les personnes qui ont besoin de bouger ou de se calmer.",
     rules_headphones_text: "Permettez aux étudiants de porter un casque anti-bruit. Le bruit gêne beaucoup certaines personnes pour se concentrer.",
     rules_vouvoiement_text: "Dites au début du cours si on dit « tu » ou « vous ». C'est plus clair pour tout le monde.",
+
+    // Course Content Advice
+    content_advice_plan: "1. Plan du cours à chaque séance",
+    content_advice_prerequisites: "2. Ce qu'il faut savoir avant le cours",
+    content_advice_ppt_before: "3. Diapositives envoyées avant le cours",
+    content_advice_recap: "4. Résumé à la fin du cours",
+    content_advice_work_links: "5. Liens avec le travail",
+    content_advice_videos: "6. Vidéos à regarder",
+    content_advice_books: "7. Livres à lire",
+    content_advice_project_topics: "8. Choisir son sujet de projet",
+    content_advice_individual_group: "9. Seul ou en groupe",
+    content_advice_remote: "10. Suivre le cours de chez soi",
+    content_advice_themes: "11. Choisir les sujets du cours",
+    content_advice_eval_methods: "12. Choisir comment être évalué",
+    content_advice_projects: "13. Faire des projets",
+    content_advice_flipped: "14. Classe inversée",
+    content_plan_title: "Plan du cours montré à chaque séance",
+    content_plan_text: "Le professeur montre le plan du cours au début. Vous savez ce qui va se passer. C'est rassurant.",
+    content_prerequisites_title: "Ce qu'il faut savoir avant le cours",
+    content_prerequisites_text: "Le professeur dit ce qu'il faut savoir avant de venir. Vous pouvez vous préparer à l'avance.",
+    content_ppt_before_title: "Diapositives envoyées avant le cours",
+    content_ppt_before_text: "Le professeur envoie les diapositives avant le cours. Vous pouvez les lire tranquillement chez vous.",
+    content_recap_title: "Résumé à la fin du cours",
+    content_recap_text: "À la fin du cours, le professeur fait un résumé. C'est plus facile de se rappeler des choses importantes.",
+    content_work_links_title: "Liens avec le monde du travail",
+    content_work_links_text: "Le professeur explique à quoi sert le cours dans le travail. Cela aide à comprendre pourquoi on apprend.",
+    content_videos_title: "Vidéos à regarder",
+    content_videos_text: "Le professeur conseille des vidéos. Vous pouvez les regarder à votre rythme pour mieux comprendre.",
+    content_books_title: "Livres à lire",
+    content_books_text: "Le professeur conseille des livres. Vous pouvez les lire pour en apprendre plus sur le sujet.",
+    content_project_topics_title: "Choisir son sujet de projet",
+    content_project_topics_text: "Vous pouvez choisir le sujet de votre projet. C'est plus motivant de travailler sur un sujet qui vous intéresse.",
+    content_individual_group_title: "Seul ou en groupe",
+    content_individual_group_text: "Vous pouvez choisir de travailler seul ou en groupe. Chacun travaille mieux à sa façon.",
+    content_remote_title: "Suivre le cours de chez soi",
+    content_remote_text: "Vous pouvez suivre le cours par Zoom depuis chez vous. C'est utile si le bruit ou la foule vous gêne.",
+    content_themes_title: "Choisir les sujets du cours",
+    content_themes_text: "Vous pouvez proposer des sujets pour le cours. C'est plus intéressant quand on choisit.",
+    content_eval_methods_title: "Choisir comment être évalué",
+    content_eval_methods_text: "Vous pouvez choisir entre un examen écrit, un oral, un projet ou un dossier. Chacun montre ses compétences différemment.",
+    content_projects_title: "Faire des projets",
+    content_projects_text: "Le cours propose des projets pratiques. Les étapes et les dates sont clairement expliquées.",
+    content_flipped_title: "Classe inversée",
+    content_flipped_text: "Vous lisez ou regardez le cours chez vous. En classe, vous faites des exercices avec le professeur. Vous avez plus de temps pour comprendre.",
 
     // Gamification
     gamification_definition: "La gamification, c'est utiliser des idées de jeux vidéo dans les cours. Par exemple : gagner des points, monter de niveau, ou recevoir des récompenses. Cela rend l'apprentissage plus amusant.",
@@ -2069,6 +2311,10 @@ const translations = {
     badge_atypique_desc: "Proposez un outil avec le label Atypie Friendly",
     badge_atypie_zizou_name: "Le Zizou d'Atypie Friendly",
     badge_atypie_zizou_desc: "Proposez 10 outils Atypie Friendly",
+    badge_quiz_first_name: "Premier Quiz",
+    badge_quiz_first_desc: "Répondez bien à votre premier quiz",
+    badge_quiz_champion_name: "Samuel Étienne",
+    badge_quiz_champion_desc: "Répondez bien à 10 quiz",
 
     // Propose tool
     propose_btn: "Proposer un outil",
@@ -2113,6 +2359,16 @@ const translations = {
     recos_empty: "Vous n'avez pas encore proposé d'outil.",
     recos_empty_hint: "Cliquez sur Proposer un outil sur les pages du site.",
     recos_login_required: "Connectez-vous pour voir vos recommandations",
+
+    // Favorites page
+    auth_favorites: "Favoris",
+    fav_title: "Mes Favoris",
+    fav_subtitle: "Les éléments que vous avez gardés",
+    fav_count_label: "favoris",
+    fav_filter_all: "Tous",
+    fav_empty: "Pas encore de favoris.",
+    fav_empty_hint: "Cliquez sur le ♡ pour ajouter des éléments ici.",
+    fav_login_required: "Connectez-vous pour voir vos favoris",
   },
 };
 
@@ -2165,8 +2421,8 @@ function initializeLanguage() {
   // Update custom dropdown label
   const languageLabel = document.getElementById("languageLabel");
   if (languageLabel) {
-    const langNames = { fr: "Français", en: "English", es: "Español" };
-    languageLabel.textContent = langNames[currentLanguage] || "Français";
+    const langNames = { fr: "Fr", en: "En", es: "Es" };
+    languageLabel.textContent = langNames[currentLanguage] || "Fr";
   }
   
   // Mark active option in dropdown

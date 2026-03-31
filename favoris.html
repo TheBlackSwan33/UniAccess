@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniAccess - Mes Favoris</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎓</text></svg>">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <!-- IMMEDIATE ACCESSIBILITY RESTORATION -->
+  <script>
+    (function() {
+      const fontSize = localStorage.getItem("fontSize") || "100";
+      const fontFamily = localStorage.getItem("fontFamily") || "default";
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      const falcMode = localStorage.getItem("falcMode") === "true";
+      document.documentElement.style.fontSize = (16 * fontSize / 100) + "px";
+      if (darkMode) document.body.classList.add("dark-mode");
+      if (falcMode) document.body.classList.add("falc-mode");
+      if (fontFamily !== "default") document.body.classList.add("font-" + fontFamily);
+    })();
+  </script>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><a href="index.html">UniAccess</a></div>
+
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link" data-i18n="home">Accueil & actu</a>
+        </div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="pedagogy">Pédagogie inclusive</button>
+          <div class="dropdown-menu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle">Moodle</a>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <button class="nav-link dropdown-btn" data-i18n="engagement">Engager vos étudiants</button>
+          <div class="dropdown-menu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz">Quiz</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="applications-numeriques.html" class="nav-link" data-i18n="digital_apps">Applications numériques</a>
+        </div>
+        <div class="nav-item">
+          <a href="ia.html" class="nav-link" data-i18n="ia">Intelligence artificielle</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-selector">
+          <div class="custom-select" id="languageSelect">
+            <button class="select-toggle" onclick="toggleLanguageDropdown()">
+              <span class="select-label" id="languageLabel">Fr</span>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 8l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="select-dropdown" id="languageDropdown">
+              <button class="select-option active" onclick="selectLanguage('fr', 'Fr')">Fr</button>
+              <button class="select-option" onclick="selectLanguage('en', 'En')">En</button>
+              <button class="select-option" onclick="selectLanguage('es', 'Es')">Es</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="authLoginBtn" class="auth-login-btn" onclick="authOpenLogin()" aria-label="Connexion" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="auth_login">Connexion</span>
+        </button>
+        <div id="authUserMenu" class="auth-user-menu" style="display:none">
+          <button class="auth-user-btn" onclick="authToggleUserMenu(event)">
+            <span class="auth-user-avatar"></span>
+            <span class="auth-user-name"></span>
+          </button>
+          <div id="authUserDropdown" class="auth-user-dropdown">
+            <a href="badges.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span data-i18n="auth_badges">Badges</span>
+            </a>
+            <a href="recommandations.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span data-i18n="auth_recommendations">Recommandations</span>
+            </a>
+            <a href="favoris.html" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span data-i18n="auth_favorites">Favoris</span>
+            </a>
+            <button onclick="authLogout()" class="auth-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span data-i18n="auth_logout">Déconnexion</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 data-i18n="menu">Menu</h2>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-section">
+        <h3 data-i18n="navigation">Navigation</h3>
+        <a href="index.html" class="mobile-menu-link" data-i18n="home" onclick="closeMobileMenu()">Accueil & actu</a>
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="pedagogy">Pédagogie inclusive</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="pedagogie.html#powerpoint" data-i18n="pedagogy_ppt" onclick="closeMobileMenu()">PowerPoint</a>
+            <a href="pedagogie.html#regles" data-i18n="pedagogy_rules" onclick="closeMobileMenu()">Règles du cours</a>
+            <a href="pedagogie.html#contenu" data-i18n="pedagogy_content" onclick="closeMobileMenu()">Contenu du cours</a>
+            <a href="pedagogie.html#moodle" data-i18n="pedagogy_moodle" onclick="closeMobileMenu()">Moodle</a>
+          </div>
+        </div>
+        <div class="mobile-menu-group">
+          <button class="mobile-menu-group-btn" onclick="toggleMobileMenuGroup(this)">
+            <span data-i18n="engagement">Engager vos étudiants</span>
+            <span class="group-icon">›</span>
+          </button>
+          <div class="mobile-menu-submenu">
+            <a href="engagement.html#gamification" data-i18n="engagement_gamification" onclick="closeMobileMenu()">Gamification</a>
+            <a href="engagement.html#quiz" data-i18n="engagement_quiz" onclick="closeMobileMenu()">Quiz</a>
+          </div>
+        </div>
+        <a href="applications-numeriques.html" class="mobile-menu-link" data-i18n="digital_apps" onclick="closeMobileMenu()">Applications numériques</a>
+        <a href="ia.html" class="mobile-menu-link" data-i18n="ia" onclick="closeMobileMenu()">Intelligence artificielle</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LOGIN MODAL -->
+  <div id="authLoginModal" class="auth-modal-overlay" style="display:none">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authLoginModal')">✕</button>
+      <h2 class="auth-modal-title" data-i18n="auth_login_title">Connexion</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_login_subtitle">Accédez à votre compte UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-field">
+        <label data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="loginEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('loginPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-error" id="loginError" style="display:none;"></div>
+      <button id="loginSubmitBtn" class="auth-submit-btn" onclick="authLogin()" data-i18n="auth_login_btn">Se connecter</button>
+      <button class="auth-forgot-btn" onclick="authForgotPassword()" data-i18n="auth_forgot">Mot de passe oublié ?</button>
+      <p class="auth-switch"><span data-i18n="auth_no_account">Vous n'avez pas de compte ?</span> <a href="#" onclick="authShowRegister(); return false;" data-i18n="auth_create_account">Créer un compte</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="authRegisterModal" class="auth-modal-overlay" style="display:none">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeModal('authRegisterModal')">✕</button>
+      <h2 class="auth-modal-title" data-i18n="auth_register_title">Créer un compte</h2>
+      <p class="auth-modal-subtitle" data-i18n="auth_register_subtitle">Rejoignez UniAccess</p>
+      <button class="auth-google-btn" onclick="authGoogleSignIn()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <span data-i18n="auth_google">Continuer avec Google</span>
+      </button>
+      <div class="auth-divider"><span data-i18n="auth_or">ou</span></div>
+      <div class="auth-field">
+        <label data-i18n="auth_firstname">Prénom</label>
+        <input type="text" id="registerFirstName" class="auth-input" autocomplete="given-name">
+      </div>
+      <div class="auth-field">
+        <label data-i18n="auth_lastname">Nom</label>
+        <input type="text" id="registerLastName" class="auth-input" autocomplete="family-name">
+      </div>
+      <div class="auth-field">
+        <label data-i18n="auth_email">Adresse email</label>
+        <input type="email" id="registerEmail" class="auth-input" placeholder="nom@exemple.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label data-i18n="auth_password">Mot de passe</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="registerPassword" class="auth-input" placeholder="••••••••" autocomplete="new-password">
+          <button type="button" class="auth-password-toggle" onclick="authTogglePassword('registerPassword', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label data-i18n="auth_birthdate">Date de naissance</label>
+        <input type="date" id="registerBirthdate" class="auth-input">
+      </div>
+      <div class="auth-error" id="registerError" style="display:none;"></div>
+      <button id="registerSubmitBtn" class="auth-submit-btn" onclick="authRegister()" data-i18n="auth_register_btn">Créer mon compte</button>
+      <p class="auth-switch"><span data-i18n="auth_has_account">Vous avez déjà un compte ?</span> <a href="#" onclick="authShowLogin(); return false;" data-i18n="auth_login_link">Se connecter</a></p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════ MAIN CONTENT ════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Login prompt (shown when logged out) -->
+    <div id="favLoginPrompt" class="badges-login-prompt" style="display:none">
+      <div class="badges-login-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h2 data-i18n="fav_login_required">Connectez-vous pour voir vos favoris</h2>
+      <button class="auth-submit-btn" onclick="authOpenLogin()" data-i18n="auth_login">Connexion</button>
+    </div>
+
+    <!-- Favorites content (shown when logged in) -->
+    <section class="content-section fav-section" id="favContent" style="display:none">
+      <div class="fav-page-header">
+        <div class="fav-page-icon">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="section-title" data-i18n="fav_title">Mes Favoris</h1>
+          <p class="section-description" data-i18n="fav_subtitle">Les éléments que vous avez sauvegardés</p>
+        </div>
+      </div>
+
+      <!-- Category filter tabs -->
+      <div class="fav-filters" id="favFilters">
+        <button class="fav-filter-btn active" data-filter="all" data-i18n="fav_filter_all">Tous</button>
+        <button class="fav-filter-btn" data-filter="pedagogy" data-i18n="pedagogy">Pédagogie</button>
+        <button class="fav-filter-btn" data-filter="engagement" data-i18n="engagement">Engagement</button>
+        <button class="fav-filter-btn" data-filter="digital_apps" data-i18n="digital_apps">Applications</button>
+        <button class="fav-filter-btn" data-filter="ia" data-i18n="ia">IA</button>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="fav-stats">
+        <span class="fav-stats-count"><span id="favCount">0</span> <span data-i18n="fav_count_label">favoris</span></span>
+      </div>
+
+      <!-- Carousel -->
+      <div class="fav-carousel-wrapper" id="favCarouselWrapper" style="display:none">
+        <button class="fav-carousel-arrow fav-arrow-left" id="favPrev" aria-label="Précédent">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="fav-carousel-track" id="favTrack"></div>
+        <button class="fav-carousel-arrow fav-arrow-right" id="favNext" aria-label="Suivant">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Carousel dots -->
+      <div class="fav-carousel-dots" id="favDots"></div>
+
+      <!-- Empty state -->
+      <div class="fav-empty" id="favEmpty" style="display:none">
+        <div class="fav-empty-icon">
+          <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="var(--accent-light)" stroke-width="1">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <p class="fav-empty-text" data-i18n="fav_empty">Vous n'avez pas encore de favoris.</p>
+        <p class="fav-empty-hint" data-i18n="fav_empty_hint">Cliquez sur le ♡ sur les éléments des différentes pages pour les ajouter ici.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="i18n.js?v=9"></script>
+  <script src="script.js?v=9"></script>
+  <script src="auth.js?v=9"></script>
+  <script src="favorites.js?v=1"></script>
+
+  <script>
+  (function() {
+    var categoryLabels = {
+      pedagogy: { fr: 'Pédagogie', en: 'Pedagogy', es: 'Pedagogía' },
+      engagement: { fr: 'Engagement', en: 'Engagement', es: 'Compromiso' },
+      digital_apps: { fr: 'Applications', en: 'Apps', es: 'Aplicaciones' },
+      ia: { fr: 'IA', en: 'AI', es: 'IA' },
+      home: { fr: 'Accueil', en: 'Home', es: 'Inicio' },
+      other: { fr: 'Autre', en: 'Other', es: 'Otro' }
+    };
+
+    var pageLabels = {
+      'pedagogie.html': { fr: 'Pédagogie inclusive', en: 'Inclusive Pedagogy', es: 'Pedagogía inclusiva' },
+      'engagement.html': { fr: 'Engager vos étudiants', en: 'Student Engagement', es: 'Compromiso estudiantil' },
+      'applications-numeriques.html': { fr: 'Applications numériques', en: 'Digital Apps', es: 'Aplicaciones digitales' },
+      'ia.html': { fr: 'Intelligence artificielle', en: 'Artificial Intelligence', es: 'Inteligencia artificial' },
+      'index.html': { fr: 'Accueil', en: 'Home', es: 'Inicio' }
+    };
+
+    function getLang() { return localStorage.getItem('language') || 'fr'; }
+
+    function getCatLabel(cat) {
+      var l = getLang();
+      return (categoryLabels[cat] && categoryLabels[cat][l]) || cat;
+    }
+
+    function getPageLabel(page) {
+      var l = getLang();
+      return (pageLabels[page] && pageLabels[page][l]) || page;
+    }
+
+    // Carousel state
+    var allFavorites = [];
+    var filteredFavorites = [];
+    var currentSlide = 0;
+    var cardsPerView = 3;
+    var activeFilter = 'all';
+    var touchStartX = 0;
+
+    function updateCardsPerView() {
+      var w = window.innerWidth;
+      if (w < 600) cardsPerView = 1;
+      else if (w < 900) cardsPerView = 2;
+      else cardsPerView = 3;
+    }
+
+    function buildCard(fav) {
+      var card = document.createElement('div');
+      card.className = 'fav-card';
+      card.setAttribute('data-category', fav.category);
+
+      var catBadge = document.createElement('span');
+      catBadge.className = 'fav-card-category fav-cat-' + fav.category;
+      catBadge.textContent = getCatLabel(fav.category);
+
+      var title = document.createElement('h3');
+      title.className = 'fav-card-title';
+      title.textContent = fav.name;
+
+      var pageInfo = document.createElement('p');
+      pageInfo.className = 'fav-card-page';
+      pageInfo.textContent = getPageLabel(fav.page);
+
+      var actions = document.createElement('div');
+      actions.className = 'fav-card-actions';
+
+      var viewBtn = document.createElement('a');
+      viewBtn.className = 'fav-card-view';
+      viewBtn.href = fav.page + '#' + fav.adviceId;
+      viewBtn.textContent = getLang() === 'en' ? 'View →' : getLang() === 'es' ? 'Ver →' : 'Voir →';
+
+      var removeBtn = document.createElement('button');
+      removeBtn.className = 'fav-card-remove';
+      removeBtn.setAttribute('aria-label', 'Retirer');
+      removeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      removeBtn.onclick = function() {
+        window.FavoritesAPI.remove(fav.id);
+        loadAndRender();
+      };
+
+      actions.appendChild(viewBtn);
+      actions.appendChild(removeBtn);
+
+      card.appendChild(catBadge);
+      card.appendChild(title);
+      card.appendChild(pageInfo);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    function totalPages() {
+      return Math.max(1, Math.ceil(filteredFavorites.length / cardsPerView));
+    }
+
+    function renderCarousel() {
+      var track = document.getElementById('favTrack');
+      var dotsEl = document.getElementById('favDots');
+      var wrapper = document.getElementById('favCarouselWrapper');
+      var empty = document.getElementById('favEmpty');
+      var countEl = document.getElementById('favCount');
+
+      countEl.textContent = filteredFavorites.length;
+
+      if (filteredFavorites.length === 0) {
+        wrapper.style.display = 'none';
+        dotsEl.style.display = 'none';
+        empty.style.display = '';
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrapper.style.display = '';
+
+      // Build cards
+      track.innerHTML = '';
+      filteredFavorites.forEach(function(fav) {
+        track.appendChild(buildCard(fav));
+      });
+
+      // Set card widths
+      var gap = 20;
+      var cards = track.querySelectorAll('.fav-card');
+      var trackWidth = track.parentElement.offsetWidth - 80; // minus arrows
+      var cardWidth = (trackWidth - gap * (cardsPerView - 1)) / cardsPerView;
+      cards.forEach(function(c) { c.style.width = cardWidth + 'px'; c.style.flexShrink = '0'; });
+
+      // Dots
+      var pages = totalPages();
+      dotsEl.innerHTML = '';
+      if (pages > 1) {
+        dotsEl.style.display = '';
+        for (var i = 0; i < pages; i++) {
+          var dot = document.createElement('button');
+          dot.className = 'fav-dot' + (i === currentSlide ? ' active' : '');
+          dot.setAttribute('data-slide', i);
+          dot.setAttribute('aria-label', 'Page ' + (i + 1));
+          dot.onclick = (function(idx) { return function() { goToSlide(idx); }; })(i);
+          dotsEl.appendChild(dot);
+        }
+      } else {
+        dotsEl.style.display = 'none';
+      }
+
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      var track = document.getElementById('favTrack');
+      var cards = track.querySelectorAll('.fav-card');
+      if (!cards.length) return;
+      var cardWidth = cards[0].offsetWidth;
+      var gap = 20;
+      var offset = currentSlide * cardsPerView * (cardWidth + gap);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+
+      // Update dots
+      document.querySelectorAll('.fav-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === currentSlide);
+      });
+
+      // Update arrows
+      document.getElementById('favPrev').disabled = currentSlide <= 0;
+      document.getElementById('favNext').disabled = currentSlide >= totalPages() - 1;
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(idx, totalPages() - 1));
+      updateSlidePosition();
+    }
+
+    function applyFilter(cat) {
+      activeFilter = cat;
+      currentSlide = 0;
+      if (cat === 'all') {
+        filteredFavorites = allFavorites.slice();
+      } else {
+        filteredFavorites = allFavorites.filter(function(f) { return f.category === cat; });
+      }
+      renderCarousel();
+
+      // Update filter buttons
+      document.querySelectorAll('.fav-filter-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-filter') === cat);
+      });
+    }
+
+    function loadAndRender() {
+      allFavorites = window.FavoritesAPI.getAll();
+      applyFilter(activeFilter);
+    }
+
+    // ─── Init ───
+    function initFavPage() {
+      var prompt = document.getElementById('favLoginPrompt');
+      var content = document.getElementById('favContent');
+
+      function onAuth(user) {
+        if (!user) {
+          prompt.style.display = 'flex';
+          content.style.display = 'none';
+          return;
+        }
+        prompt.style.display = 'none';
+        content.style.display = '';
+
+        window.FavoritesAPI.load(user.uid, function() {
+          updateCardsPerView();
+          loadAndRender();
+        });
+      }
+
+      function setup() {
+        firebase.auth().onAuthStateChanged(onAuth);
+      }
+
+      if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0) {
+        setup();
+      } else {
+        document.addEventListener('firebaseReady', setup);
+      }
+
+      // Event listeners
+      document.getElementById('favPrev').onclick = function() { goToSlide(currentSlide - 1); };
+      document.getElementById('favNext').onclick = function() { goToSlide(currentSlide + 1); };
+
+      document.querySelectorAll('.fav-filter-btn').forEach(function(btn) {
+        btn.onclick = function() { applyFilter(this.getAttribute('data-filter')); };
+      });
+
+      // Touch swipe
+      var track = document.getElementById('favTrack');
+      track.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      track.addEventListener('touchend', function(e) {
+        var diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          diff > 0 ? goToSlide(currentSlide - 1) : goToSlide(currentSlide + 1);
+        }
+      }, { passive: true });
+
+      // Responsive
+      window.addEventListener('resize', function() {
+        updateCardsPerView();
+        currentSlide = 0;
+        renderCarousel();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFavPage);
+    } else {
+      initFavPage();
+    }
+  })();
+  </script>
+</body>
+</html>
